@@ -18,7 +18,6 @@ const slideMeta = [
     secondaryType: "modal" as const,
     secondaryHref: "/contact",
     video: "/banner_video/mojlise_sofa.mp4",
-    poster: "/banner_images/mojlis_sofa.jpeg",
   },
   {
     id: "02",
@@ -26,7 +25,6 @@ const slideMeta = [
     secondaryType: "whatsapp" as const,
     secondaryHref: getWhatsAppUrl(),
     video: "/banner_video/wood_floor.mp4",
-    poster: "/banner_images/Gemini_Generated_Image_23f07e0e4e3bc294.jpeg",
   },
   {
     id: "03",
@@ -34,7 +32,6 @@ const slideMeta = [
     secondaryType: "link" as const,
     secondaryHref: "/working-sample",
     video: "/banner_video/curtains.mp4",
-    poster: "/banner_images/curtains_banner.jpeg",
   },
 ];
 
@@ -42,7 +39,7 @@ export function HeroSection() {
   const { openModal } = useFreeVisitModal();
   const { lang, isRTL } = useLanguage();
   const t = uiText[lang];
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [videoProgress, setVideoProgress] = useState(0);
@@ -51,18 +48,30 @@ export function HeroSection() {
   const copy = t.heroSlides[activeIndex];
 
   useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-    if (isPaused) {
-      video.pause();
-    } else {
-      video.play().catch(() => {
-        // Autoplay fallback handled by muted attribute
-      });
-    }
-  }, [isPaused, activeIndex]);
+    videoRefs.current.forEach((video, idx) => {
+      if (!video) return;
+      if (idx === activeIndex) {
+        if (isPaused) {
+          video.pause();
+        } else {
+          video.play().catch(() => {
+            // Autoplay fallback handled by muted attribute
+          });
+        }
+      } else {
+        video.pause();
+        if (video.currentTime > 0) {
+          video.currentTime = 0;
+        }
+      }
+    });
+  }, [activeIndex, isPaused]);
 
   function goToSlide(index: number) {
+    const targetVideo = videoRefs.current[index];
+    if (targetVideo) {
+      targetVideo.currentTime = 0;
+    }
     setVideoProgress(0);
     setActiveIndex(index);
   }
@@ -75,56 +84,58 @@ export function HeroSection() {
     goToSlide((activeIndex + 1) % slideMeta.length);
   }
 
-  function handleTimeUpdate() {
-    const video = videoRef.current;
+  function handleTimeUpdate(idx: number) {
+    if (idx !== activeIndex) return;
+    const video = videoRefs.current[idx];
     if (!video || !video.duration) return;
     setVideoProgress(Math.min(video.currentTime / video.duration, 1));
   }
 
-  function handleVideoEnded() {
-    if (!isPaused) {
+  function handleVideoEnded(idx: number) {
+    if (idx === activeIndex && !isPaused) {
       handleNext();
     }
   }
 
   return (
     <section className="relative h-[620px] w-full overflow-hidden bg-dark text-[#fffaf4] sm:h-[680px]">
-      {/* Crossfading Video Banner Background synced to full video duration */}
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={meta.id}
-          initial={{ opacity: 0.25 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0.25 }}
-          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute inset-0"
-        >
-          <video
-            ref={videoRef}
-            key={meta.video}
-            src={meta.video}
-            poster={meta.poster}
-            autoPlay={!isPaused}
-            muted
-            playsInline
-            preload="auto"
-            onTimeUpdate={handleTimeUpdate}
-            onEnded={handleVideoEnded}
-            className="h-full w-full object-cover"
-          />
-          <div
-            className={cn(
-              "absolute inset-0",
-              isRTL
-                ? "bg-gradient-to-l from-[#21180f]/92 via-[#21180f]/68 to-[#21180f]/25"
-                : "bg-gradient-to-r from-[#21180f]/92 via-[#21180f]/68 to-[#21180f]/25"
-            )}
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#21180f]/75 via-transparent to-[#21180f]/20" />
-        </motion.div>
-      </AnimatePresence>
+      {/* All 3 Videos Stay Mounted & Preloaded — Zero Image Flash / Zero Flicker */}
+      <div className="absolute inset-0 bg-dark">
+        {slideMeta.map((slide, idx) => {
+          const isActive = idx === activeIndex;
+          return (
+            <video
+              key={slide.id}
+              ref={(el) => {
+                videoRefs.current[idx] = el;
+              }}
+              src={slide.video}
+              autoPlay={isActive && !isPaused}
+              muted
+              playsInline
+              preload="auto"
+              onTimeUpdate={() => handleTimeUpdate(idx)}
+              onEnded={() => handleVideoEnded(idx)}
+              className={cn(
+                "absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ease-out",
+                isActive ? "z-[1] opacity-100" : "z-0 opacity-0 pointer-events-none"
+              )}
+            />
+          );
+        })}
 
-      <Container className="relative flex h-full flex-col justify-between py-12 sm:py-16">
+        <div
+          className={cn(
+            "pointer-events-none absolute inset-0 z-[2]",
+            isRTL
+              ? "bg-gradient-to-l from-[#21180f]/92 via-[#21180f]/68 to-[#21180f]/25"
+              : "bg-gradient-to-r from-[#21180f]/92 via-[#21180f]/68 to-[#21180f]/25"
+          )}
+        />
+        <div className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-t from-[#21180f]/75 via-transparent to-[#21180f]/20" />
+      </div>
+
+      <Container className="relative z-10 flex h-full flex-col justify-between py-12 sm:py-16">
         <div className="my-auto max-w-3xl">
           <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-brand-light/75">
             {t.brandName} &bull; {t.brandSub}
