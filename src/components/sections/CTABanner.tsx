@@ -1,0 +1,68 @@
+import { MessageCircle, Phone } from "lucide-react";
+import { FadeIn } from "@/components/animations/FadeIn";
+import { Button } from "@/components/ui/Button";
+import { Container } from "@/components/ui/Container";
+import { getWhatsAppUrl, siteConfig } from "@/data/site";
+
+interface CTABannerProps {
+  title?: string;
+  description?: string;
+  whatsappMessage?: string;
+}
+
+export function CTABanner({
+  title = "Ready to Refresh Your Home or Office?",
+  description = "Schedule a free on-site inspection today. We bring material samples, measure your space, and give you a transparent quote with zero obligation.",
+  whatsappMessage,
+}: CTABannerProps) {
+  return (
+    <section className="py-16 sm:py-20">
+      <Container>
+        <FadeIn>
+          <div className="relative overflow-hidden rounded-3xl bg-dark px-6 py-12 text-center text-white shadow-xl sm:px-12 sm:py-16">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -left-20 -top-20 h-64 w-64 rounded-full bg-brand/20 blur-3xl"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-24 -right-16 h-72 w-72 rounded-full bg-brand/15 blur-3xl"
+            />
+
+            <div className="relative mx-auto max-w-2xl">
+              <span className="inline-flex items-center gap-2 rounded-full border border-brand/35 bg-brand/15 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-brand-light">
+                Free Site Inspection
+              </span>
+              <h2 className="mt-4 font-serif text-3xl font-semibold sm:text-4xl">
+                {title}
+              </h2>
+              <p className="mt-4 text-sm leading-relaxed text-white/75 sm:text-base">
+                {description}
+              </p>
+
+              <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+                <Button
+                  href={getWhatsAppUrl(whatsappMessage)}
+                  variant="whatsapp"
+                  size="lg"
+                  external
+                >
+                  <MessageCircle className="h-5 w-5" />
+                  <span>Chat on WhatsApp</span>
+                </Button>
+                <Button
+                  href={siteConfig.phoneHref}
+                  variant="outline-light"
+                  size="lg"
+                >
+                  <Phone className="h-4 w-4" />
+                  <span>Call {siteConfig.phoneDisplay}</span>
+                </Button>
+              </div>
+            </div>
+          </div>
+        </FadeIn>
+      </Container>
+    </section>
+  );
+}
