@@ -61,7 +61,7 @@ export const services: Service[] = [
       "Control sunlight, heat, and privacy with tailored floor-to-ceiling curtains. From hotel-style double-layer wave curtains to motorized tracks and blackout bedroom drapes, we measure, tailor, and install everything smoothly.",
     icon: "Blinds",
     image:
-      "/working sample/WhatsApp Image 2026-12-31 at 10.48.21 AM.jpeg",
+      "/working sample/WhatsApp Image 2026-12-31 at 10.47.14 AM.jpeg",
     features: [
       "100% thermal blackout & sheer fabrics",
       "Ripple-fold wave & classic pinch pleat",

@@ -19,19 +19,22 @@ export default function HomePage() {
       <CollectionsBentoSection />
       <VisualBreakBanner
         src="/banner_images/curtains_banner.jpeg"
-        alt="Custom luxury curtains banner showcase"
+        videoSrc="/working sample/WhatsApp Video 2026-12-31 at 10.48.29 AM.mp4"
+        alt="Custom luxury curtains video showcase"
       />
       <ProcessSection />
       <VisualBreakBanner
         src="/banner_images/mojlis_sofa.jpeg"
-        alt="Custom Arabic Majlis and luxury sofa banner showcase"
+        videoSrc="/working sample/WhatsApp Video 2026-12-31 at 10.47.41 AM.mp4"
+        alt="Custom Arabic Majlis and luxury sofa video showcase"
       />
       <ShowroomSplitSection />
       <CustomWorkSplitSection />
       <ChooseServicesSection />
       <VisualBreakBanner
         src="/banner_images/Gemini_Generated_Image_23f07e0e4e3bc294.jpeg"
-        alt="Waterproof Floor SPC planks installation showcase"
+        videoSrc="/working sample/WhatsApp Video 2026-12-31 at 10.48.08 AM.mp4"
+        alt="Waterproof Floor SPC planks installation video showcase"
       />
       <PortfolioSection showFilter showViewAll variant="muted" />
       <LocationMapSection />

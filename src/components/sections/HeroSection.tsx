@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
@@ -18,21 +17,24 @@ const slideMeta = [
     primaryHref: "/services",
     secondaryType: "modal" as const,
     secondaryHref: "/contact",
-    image: "/banner_images/mojlis_sofa.jpeg",
+    video: "/working sample/WhatsApp Video 2026-12-31 at 10.47.41 AM.mp4",
+    poster: "/banner_images/mojlis_sofa.jpeg",
   },
   {
     id: "02",
     primaryHref: "/services/waterproof-floor-spc",
     secondaryType: "whatsapp" as const,
     secondaryHref: getWhatsAppUrl(),
-    image: "/banner_images/Gemini_Generated_Image_23f07e0e4e3bc294.jpeg",
+    video: "/working sample/WhatsApp Video 2026-12-31 at 10.48.08 AM.mp4",
+    poster: "/banner_images/Gemini_Generated_Image_23f07e0e4e3bc294.jpeg",
   },
   {
     id: "03",
     primaryHref: "/services/curtains",
     secondaryType: "link" as const,
     secondaryHref: "/working-sample",
-    image: "/banner_images/curtains_banner.jpeg",
+    video: "/working sample/WhatsApp Video 2026-12-31 at 10.48.29 AM.mp4",
+    poster: "/banner_images/curtains_banner.jpeg",
   },
 ];
 
@@ -47,7 +49,7 @@ export function HeroSection() {
     if (isPaused) return;
     const timer = setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % slideMeta.length);
-    }, 6000);
+    }, 8000);
     return () => clearInterval(timer);
   }, [isPaused]);
 
@@ -64,22 +66,26 @@ export function HeroSection() {
 
   return (
     <section className="relative h-[620px] w-full overflow-hidden bg-dark text-[#fffaf4] sm:h-[680px]">
+      {/* Crossfading Video Banner Background */}
       <AnimatePresence mode="wait">
         <motion.div
           key={meta.id}
-          initial={{ opacity: 0.25, scale: 1.04 }}
-          animate={{ opacity: 1, scale: 1 }}
+          initial={{ opacity: 0.25 }}
+          animate={{ opacity: 1 }}
           exit={{ opacity: 0.25 }}
-          transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
           className="absolute inset-0"
         >
-          <Image
-            src={meta.image}
-            alt={copy.eyebrow}
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover"
+          <video
+            key={meta.video}
+            src={meta.video}
+            poster={meta.poster}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            className="h-full w-full object-cover"
           />
           <div
             className={cn(
@@ -181,7 +187,7 @@ export function HeroSection() {
                   key={slide.id}
                   type="button"
                   onClick={() => setActiveIndex(idx)}
-                  className="group text-start"
+                  className="group cursor-pointer text-start"
                 >
                   <div className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.08em]">
                     <span className={isActive ? "text-highlight" : "text-white/50"}>
@@ -205,7 +211,7 @@ export function HeroSection() {
                         initial={{ scaleX: 0 }}
                         animate={{ scaleX: 1 }}
                         transition={{
-                          duration: isPaused ? 0 : 6,
+                          duration: isPaused ? 0 : 8,
                           ease: "linear",
                         }}
                         className={cn(
@@ -225,7 +231,7 @@ export function HeroSection() {
               type="button"
               onClick={handlePrev}
               aria-label="Previous slide"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/30 bg-[#19120d]/40 text-white backdrop-blur-sm transition-colors hover:border-highlight hover:text-highlight"
+              className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/30 bg-[#19120d]/40 text-white backdrop-blur-sm transition-colors hover:border-highlight hover:text-highlight"
             >
               <ArrowLeft className="h-4 w-4" />
             </button>
@@ -233,7 +239,7 @@ export function HeroSection() {
               type="button"
               onClick={() => setIsPaused((prev) => !prev)}
               aria-label={isPaused ? "Play slideshow" : "Pause slideshow"}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/30 bg-[#19120d]/40 text-white backdrop-blur-sm transition-colors hover:border-highlight hover:text-highlight"
+              className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/30 bg-[#19120d]/40 text-white backdrop-blur-sm transition-colors hover:border-highlight hover:text-highlight"
             >
               {isPaused ? (
                 <Play className="h-3.5 w-3.5" />
@@ -245,7 +251,7 @@ export function HeroSection() {
               type="button"
               onClick={handleNext}
               aria-label="Next slide"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/30 bg-[#19120d]/40 text-white backdrop-blur-sm transition-colors hover:border-highlight hover:text-highlight"
+              className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/30 bg-[#19120d]/40 text-white backdrop-blur-sm transition-colors hover:border-highlight hover:text-highlight"
             >
               <ArrowRight className="h-4 w-4" />
             </button>

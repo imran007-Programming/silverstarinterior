@@ -21,7 +21,7 @@ export const workingSampleCategories = [
 ] as const;
 
 export const workingSamples: WorkingSample[] = [
-  // Waterproof Floor SPC (10 samples)
+  // Waterproof Floor SPC (9 samples)
   {
     id: "ws-01",
     title: "Grey Oak Waterproof SPC Living Room",
@@ -45,22 +45,11 @@ export const workingSamples: WorkingSample[] = [
       "أرضيات SPC بلوط فاتح دافئ بنظام الكليك لوك تم تركيبها بنظافة للشقق العصرية.",
   },
   {
-    id: "ws-03",
-    title: "Natural Wood-Tone SPC & Bedroom Wall",
-    titleAr: "أرضيات SPC بلون خشبي طبيعي مع جدار غرفة النوم",
-    category: "Waterproof Floor SPC",
-    image: "/working sample/WhatsApp Image 2026-12-31 at 10.48.20 AM.jpeg",
-    caption:
-      "Wood-pattern waterproof flooring paired with custom upholstered bedroom wall panels.",
-    captionAr:
-      "أرضيات مقاومة للماء بنقشة خشبية متناسقة مع ألواح جدار غرفة نوم منجدة حسب الطلب.",
-  },
-  {
     id: "ws-17",
     title: "White Oak SPC with Brass Step Trim",
     titleAr: "أرضيات SPC بلوط أبيض مع حواف درج نحاسية",
     category: "Waterproof Floor SPC",
-    image: "/working sample/WhatsApp Ima.jpeg",
+    image: "/working sample/WhatsApp Image 2026-12-31 at 10.47.09 AM.jpeg",
     caption:
       "Bright white-washed SPC planks fitted around sunken living area with gold brass edging.",
     captionAr:
@@ -71,7 +60,7 @@ export const workingSamples: WorkingSample[] = [
     title: "Driftwood Grey Waterproof SPC Planks",
     titleAr: "ألواح SPC رمادي خشبي مقاومة للماء",
     category: "Waterproof Floor SPC",
-    image: "/working sample/WhatsApp Image 0.47.09 AM.jpeg",
+    image: "/working sample/WhatsApp Image 2026-12-31 at 10.47.18 AM.jpeg",
     caption:
       "Scratch-resistant driftwood grey SPC flooring with matching perimeter skirting.",
     captionAr:
@@ -133,7 +122,7 @@ export const workingSamples: WorkingSample[] = [
       "أرضيات SPC ساج شديدة التحمل ومقاومة للماء مصممة لكراسي المكاتب والحركة اليومية.",
   },
 
-  // Floor Carpet (3 samples)
+  // Floor Carpet (4 samples)
   {
     id: "ws-04",
     title: "Plush Beige Staircase Floor Carpet",
@@ -161,11 +150,22 @@ export const workingSamples: WorkingSample[] = [
     title: "Commercial Blue & Grey Carpet Tiles",
     titleAr: "بلاط سجاد تجاري باللون الأزرق والرمادي",
     category: "Floor Carpet",
-    image: "/working sample/WhatsApp ImageAM.jpeg",
+    image: "/working sample/WhatsApp Image 2026-12-31 at 10.47.16 AM (1).jpeg",
     caption:
       "Durable geometric modular office carpet tiles installed with crisp seam alignment.",
     captionAr:
       "بلاط سجاد مكتبي هندسي متين تم تركيبه بمحاذاة دقيقة وفواصل مرتبة.",
+  },
+  {
+    id: "ws-34",
+    title: "Light Grey Woven Wall-to-Wall Carpet",
+    titleAr: "موكيت رمادي فاتح منسوج من الجدار إلى الجدار",
+    category: "Floor Carpet",
+    image: "/working sample/WhatsApp Image 2026-12-31 at 10.47.20 AM.jpeg",
+    caption:
+      "Clean light-grey patterned residential carpet fitted smoothly across bedroom and hall.",
+    captionAr:
+      "موكيت سكني رمادي فاتح بنقشة هادئة تم تركيبه بسلاسة في الغرفة والصالة.",
   },
 
   // Curtains (3 samples)
@@ -182,25 +182,25 @@ export const workingSamples: WorkingSample[] = [
   },
   {
     id: "ws-07",
-    title: "Floor-to-Ceiling Corner Wave Curtains",
-    titleAr: "ستائر ويف زاوية من السقف إلى الأرض",
+    title: "Floor-to-Ceiling Warm Beige Wave Curtains",
+    titleAr: "ستائر ويف بيج دافئ من السقف إلى الأرض",
     category: "Curtains",
-    image: "/working sample/WhatsApp Image 2026-12-31 at 10.48.21 AM.jpeg",
+    image: "/working sample/WhatsApp Image 2026-12-31 at 10.47.14 AM.jpeg",
     caption:
-      "Continuous curved ceiling track with uniform ripple-fold blackout curtains.",
+      "Concealed ceiling track with uniform ripple-fold blackout curtains in a modern living room.",
     captionAr:
-      "مسار سقف منحني متصل مع ستائر بلاك أوت بتموجات ويف متناسقة ومنتظمة.",
+      "مسار سقف مخفي مع ستائر بلاك أوت بتموجات ويف متناسقة في صالة معيشة عصرية.",
   },
   {
     id: "ws-25",
-    title: "Dual-Tieback Cream Blackout & Sheer",
-    titleAr: "ستائر بلاك أوت كريمي وشيفون بربطتين جانبيتين",
+    title: "Center-Tieback Cream Blackout & Sheer",
+    titleAr: "ستائر بلاك أوت كريمي وشيفون بربطة وسطية",
     category: "Curtains",
-    image: "/working sample/WhatsApp Image 2026-12-M.jpeg",
+    image: "/working sample/WhatsApp Image 2026-12-31 at 10.47.11 AM.jpeg",
     caption:
-      "Symmetrical pleated cream blackout curtains with center white sheer and medallion tiebacks.",
+      "Symmetrical pleated cream blackout curtains layered over full-width white sheer.",
     captionAr:
-      "ستائر بلاك أوت كريمي بكسرات متناظرة مع شيفون أبيض في المنتصف وحلقات تثبيت أنيقة.",
+      "ستائر بلاك أوت كريمي بكسرات متناظرة فوق شيفون أبيض بعرض الجدار بالكامل.",
   },
 
   // Arabic Majlis Sofa (4 samples)
@@ -306,7 +306,7 @@ export const workingSamples: WorkingSample[] = [
       "هيكل سرير منجد يدوياً حسب الطلب بلوح رأسي منحني محدد بالمخمل الرمادي الناعم.",
   },
 
-  // Artificial Grass Carpet (2 samples)
+  // Artificial Grass Carpet (5 samples)
   {
     id: "ws-13",
     title: "Lush Villa Courtyard Artificial Grass",
@@ -328,6 +328,39 @@ export const workingSamples: WorkingSample[] = [
       "Seamless artificial grass carpeting wrapped neatly over raised planter curbs and walkways.",
     captionAr:
       "عشب صناعي متجانس ملفوف بدقة فوق حواف الأحواض المرتفعة والممرات الخارجية.",
+  },
+  {
+    id: "ws-35",
+    title: "Indoor Lounge & Court Artificial Grass",
+    titleAr: "عشب صناعي للجلسات والملاعب المغطاة",
+    category: "Artificial Grass Carpet",
+    image: "/working sample/WhatsApp Image 2026-12-31 at 10.47.15 AM.jpeg",
+    caption:
+      "Dense, soft multi-tone artificial grass fitted cleanly inside covered outdoor seating bays.",
+    captionAr:
+      "عشب صناعي كثيف وناعم متعدد الدرجات تم تركيبه بدقة داخل جلسات خارجية مغطاة.",
+  },
+  {
+    id: "ws-36",
+    title: "Large Outdoor Commercial Artificial Turf",
+    titleAr: "تركيب عشب صناعي لمساحات خارجية وتجارية واسعة",
+    category: "Artificial Grass Carpet",
+    image: "/working sample/WhatsApp Image 2026-12-31 at 10.48.56 AM.jpeg",
+    caption:
+      "Heavy-traffic UV-resistant artificial lawn installed across wide commercial walkways.",
+    captionAr:
+      "عشب صناعي مقاوم للشمس والحركة الكثيفة تم تركيبه على ممرات وساحات خارجية واسعة.",
+  },
+  {
+    id: "ws-37",
+    title: "Illuminated Artificial Grass Wall & Wood Slats",
+    titleAr: "جدار عشب صناعي مضاء مع شرائح بديل الخشب",
+    category: "Artificial Grass Carpet",
+    image: "/working sample/WhatsApp Image 2026-12-31 at 10.48.59 AM.jpeg",
+    caption:
+      "Evening garden patio combining vertical green turf walls, fluted wood panels, and warm lighting.",
+    captionAr:
+      "جلسة حديقة مسائية تجمع بين جدران العشب الصناعي وألواح الخشب المضلعة والإضاءة الدافئة.",
   },
 
   // Kitchen Cabinet (2 samples)
