@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
@@ -17,13 +17,30 @@ import { cn } from "@/lib/cn";
 export function Navbar() {
   const pathname = usePathname();
   const { openModal } = useFreeVisitModal();
-  const { lang } = useLanguage();
+  const { lang, setLang } = useLanguage();
   const t = uiText[lang];
   const [mobileOpen, setMobileOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    function handleScroll() {
+      setIsScrolled(window.scrollY > 24);
+    }
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-surface/95 shadow-xs backdrop-blur-md">
+    <header
+      className={cn(
+        "sticky top-0 z-50 border-b backdrop-blur-md transition-all duration-500 ease-out",
+        isScrolled
+          ? "border-[#cbb79b]/70 bg-[#ede4d8]/95 shadow-md shadow-[#2b2118]/10"
+          : "border-border bg-surface/95 shadow-xs"
+      )}
+    >
       <Container className="flex h-20 items-center justify-between gap-4">
         {/* Brand Lockup */}
         <Link href="/" className="group flex items-center gap-3">
@@ -42,7 +59,7 @@ export function Navbar() {
 
         {/* Center Single-Row Navigation */}
         <nav
-          className="hidden items-center gap-7 lg:flex"
+          className="hidden items-center gap-6 lg:flex"
           aria-label="Main navigation"
         >
           {navItems.map((item) => {
@@ -65,8 +82,8 @@ export function Navbar() {
                     className={cn(
                       "relative inline-flex items-center gap-1 py-1 text-[13.5px] font-medium transition-colors",
                       isActive
-                        ? "text-brand"
-                        : "text-foreground/85 hover:text-brand"
+                        ? "text-brand-dark"
+                        : "text-foreground/85 hover:text-brand-dark"
                     )}
                   >
                     <span>{label}</span>
@@ -124,8 +141,8 @@ export function Navbar() {
                 className={cn(
                   "relative py-1 text-[13.5px] font-medium transition-colors",
                   isActive
-                    ? "text-brand"
-                    : "text-foreground/85 hover:text-brand"
+                    ? "text-brand-dark"
+                    : "text-foreground/85 hover:text-brand-dark"
                 )}
               >
                 {label}
@@ -137,36 +154,79 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Right Service Actions */}
-        <div className="hidden items-center gap-2.5 lg:flex">
+        {/* Right Actions: AR | EN Toggle + WhatsApp + Free Visit */}
+        <div className="flex items-center gap-2 sm:gap-2.5">
+          {/* AR | EN Language Switcher Pill in Navbar */}
+          <div
+            dir="ltr"
+            role="group"
+            aria-label="Language switcher"
+            className={cn(
+              "inline-flex shrink-0 items-center rounded-full border p-0.5 text-[11px] font-semibold transition-colors duration-500",
+              isScrolled
+                ? "border-primary/25 bg-surface/80"
+                : "border-border bg-background"
+            )}
+          >
+            <button
+              type="button"
+              onClick={() => setLang("ar")}
+              className={cn(
+                "cursor-pointer rounded-full px-2.5 py-1 transition-colors",
+                lang === "ar"
+                  ? "bg-primary text-[#fffdf9]"
+                  : "text-primary/70 hover:text-primary"
+              )}
+            >
+              AR
+            </button>
+            <button
+              type="button"
+              onClick={() => setLang("en")}
+              className={cn(
+                "cursor-pointer rounded-full px-2.5 py-1 transition-colors",
+                lang === "en"
+                  ? "bg-primary text-[#fffdf9]"
+                  : "text-primary/70 hover:text-primary"
+              )}
+            >
+              EN
+            </button>
+          </div>
+
           <a
             href={getWhatsAppUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full border border-primary/25 bg-transparent px-4 py-2 text-xs font-semibold tracking-[0.04em] text-primary transition-colors hover:border-primary hover:bg-background"
+            className="hidden items-center gap-1.5 rounded-full border border-primary/25 bg-surface/70 px-3.5 py-2 text-xs font-semibold tracking-[0.04em] text-primary transition-colors hover:border-primary hover:bg-surface lg:inline-flex"
           >
             <MessageCircle className="h-3.5 w-3.5 text-[#25D366]" />
             <span>{t.whatsapp}</span>
           </a>
+
           <button
             type="button"
             onClick={() => openModal()}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-[10px] bg-primary px-4 py-2.5 text-xs font-semibold tracking-[0.04em] text-[#fffdf9] transition-colors hover:bg-primary-hover"
+            className="hidden cursor-pointer items-center gap-1.5 rounded-[10px] bg-primary px-4 py-2.5 text-xs font-semibold tracking-[0.04em] text-[#fffdf9] transition-colors hover:bg-primary-hover lg:inline-flex"
           >
             <span>{t.freeVisit}</span>
           </button>
-        </div>
 
-        {/* Mobile Menu Trigger */}
-        <button
-          type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          aria-label="Toggle navigation menu"
-          aria-expanded={mobileOpen}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border text-primary lg:hidden"
-        >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+          {/* Mobile Menu Trigger */}
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-label="Toggle navigation menu"
+            aria-expanded={mobileOpen}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-primary/20 text-primary lg:hidden"
+          >
+            {mobileOpen ? (
+              <X className="h-5 w-5" />
+            ) : (
+              <Menu className="h-5 w-5" />
+            )}
+          </button>
+        </div>
       </Container>
 
       {/* Mobile Drawer */}
@@ -194,7 +254,7 @@ export function Navbar() {
                       className={cn(
                         "rounded-xl px-4 py-3 text-sm font-medium transition-colors",
                         isActive
-                          ? "bg-background text-brand"
+                          ? "bg-background text-brand-dark"
                           : "text-primary hover:bg-background"
                       )}
                     >
