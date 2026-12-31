@@ -26,7 +26,7 @@ export const projects: BilingualProject[] = [
     category: "Waterproof Floor SPC",
     location: "Lusail Residence",
     locationAr: "سكن لوسيل",
-    image: "/working sample/WhatsApp Image 2026-12-31 at 10.47.32 AM.jpeg",
+    image: "/working sample/spc-light-natural-oak.jpeg",
     summary:
       "Waterproof click-lock SPC oak flooring with acoustic underlay and matching skirting completed in 2 days.",
     summaryAr:
@@ -39,7 +39,7 @@ export const projects: BilingualProject[] = [
     category: "Floor Carpet",
     location: "Al Waab Villa",
     locationAr: "فيلا الوعب",
-    image: "/working sample/WhatsApp Image 2026-12-30 at 6.03.09 PM.jpeg",
+    image: "/working sample/floor-carpet-plush-beige-staircase-wide.jpeg",
     summary:
       "Soft cream velvet-pile carpet installed across master suite and family hallway with dense underlay.",
     summaryAr:
@@ -52,7 +52,7 @@ export const projects: BilingualProject[] = [
     category: "Curtains",
     location: "The Pearl Apartment",
     locationAr: "شقة اللؤلؤة",
-    image: "/working sample/WhatsApp Image 2026-12-31 at 10.47.13 AM.jpeg",
+    image: "/working sample/curtains-beige-symmetrical-tieback.jpeg",
     summary:
       "Double-track motorized sheer and thermal blackout curtains tailored for panoramic living room windows.",
     summaryAr:
@@ -65,7 +65,7 @@ export const projects: BilingualProject[] = [
     category: "Arabic Majlis Sofa",
     location: "West Bay Villa",
     locationAr: "فيلا الخليج الغربي",
-    image: "/working sample/WhatsApp Image 2026-12-31 at 10.47.12 AM.jpeg",
+    image: "/working sample/arabic-majlis-tufted-velvet.jpeg",
     summary:
       "Custom 14-seater U-shape Arabic Majlis sofa with high-density orthopedic foam and embroidered cushions.",
     summaryAr:
@@ -78,7 +78,7 @@ export const projects: BilingualProject[] = [
     category: "New Modern Sofa",
     location: "Al Duhail",
     locationAr: "الدحيل",
-    image: "/working sample/WhatsApp Image 2026-12-30 at 6.03.08 PM.jpeg",
+    image: "/working sample/modern-sofa-sage-green-long.jpeg",
     summary:
       "Handcrafted contemporary L-shape sectional in stain-resistant linen upholstery with solid wood frame.",
     summaryAr:
@@ -91,7 +91,7 @@ export const projects: BilingualProject[] = [
     category: "Artificial Grass Carpet",
     location: "Al Wakrah Villa",
     locationAr: "فيلا الوكرة",
-    image: "/working sample/WhatsApp Image 2026-12-31 at 10.47.31 AM.jpeg",
+    image: "/working sample/artificial-grass-villa-courtyard.jpeg",
     summary:
       "40mm UV-stabilized natural-look artificial turf installed seamlessly across garden patio and play area.",
     summaryAr:
@@ -104,7 +104,7 @@ export const projects: BilingualProject[] = [
     category: "Kitchen Cabinet",
     location: "Msheireb Residence",
     locationAr: "سكن مشيرب",
-    image: "/working sample/WhatsApp Image 2026-12-30 at 6.03.11 PM.jpeg",
+    image: "/working sample/kitchen-cabinet-matte-white-full-height.jpeg",
     summary:
       "Moisture-resistant custom kitchen cabinetry with soft-close drawers, tall pantry, and warm LED lighting.",
     summaryAr:
@@ -117,7 +117,7 @@ export const projects: BilingualProject[] = [
     category: "Wallpaper",
     location: "Doha Residence",
     locationAr: "سكن الدوحة",
-    image: "/working sample/WhatsApp Image 2026-12-31 at 10.47.28 AM.jpeg",
+    image: "/working sample/wallpaper-3d-stone-corner-wall.jpeg",
     summary:
       "Washable Italian textured vinyl wallpaper installed seamlessly across master bedroom feature walls.",
     summaryAr:
