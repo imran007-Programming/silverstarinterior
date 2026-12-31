@@ -1,56 +1,25 @@
+"use client";
+
 import { Award, CheckCircle2, Ruler, ShieldCheck, Sparkles, Truck } from "lucide-react";
 import { FadeIn } from "@/components/animations/FadeIn";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { Container } from "@/components/ui/Container";
+import { uiText } from "@/data/translations";
 
-const quickHighlights = [
-  {
-    icon: Ruler,
-    title: "Free On-Site Measurement",
-    subtitle: "Accurate laser measurements at your home",
-  },
-  {
-    icon: Sparkles,
-    title: "Custom Sizes & Fabrics",
-    subtitle: "Sample books brought right to your door",
-  },
-  {
-    icon: CheckCircle2,
-    title: "Transparent Fixed Quotes",
-    subtitle: "Clear estimates with zero hidden charges",
-  },
-];
-
-const trustPillars = [
-  {
-    icon: ShieldCheck,
-    badge: "5Y",
-    title: "5 Years Workmanship",
-    description:
-      "Durable installations and quality-checked materials backed by dependable after-service support.",
-  },
-  {
-    icon: Award,
-    title: "Master Craftsmanship",
-    description:
-      "Dedicated specialists for SPC floors, carpets, curtains, Arabic Majlis, sofas, and kitchen cabinets.",
-  },
-  {
-    icon: Truck,
-    title: "Clean & On-Time Fitting",
-    description:
-      "Scheduled delivery and white-glove installation with full room protection and tidy handover.",
-  },
-];
+const highlightIcons = [Ruler, Sparkles, CheckCircle2];
+const pillarIcons = [ShieldCheck, Award, Truck];
 
 export function HighlightsStrip() {
+  const { lang } = useLanguage();
+  const t = uiText[lang];
+
   return (
     <>
-      {/* 3-Column Quick Highlights Bar (#fffdf9) */}
       <div className="border-b border-border bg-surface">
         <Container>
           <div className="grid divide-y divide-border md:grid-cols-3 md:divide-x md:divide-y-0">
-            {quickHighlights.map((item) => {
-              const Icon = item.icon;
+            {t.highlights.map((item, idx) => {
+              const Icon = highlightIcons[idx] ?? Ruler;
               return (
                 <div
                   key={item.title}
@@ -70,12 +39,11 @@ export function HighlightsStrip() {
         </Container>
       </div>
 
-      {/* 3-Column Trust / Warranty Strip (#faf8f4) */}
       <div className="border-b border-border bg-surface-subtle py-11 sm:py-14">
         <Container>
           <FadeIn className="grid gap-8 sm:grid-cols-3">
-            {trustPillars.map((pillar, idx) => {
-              const Icon = pillar.icon;
+            {t.trustPillars.map((pillar, idx) => {
+              const Icon = pillarIcons[idx] ?? ShieldCheck;
               return (
                 <div key={pillar.title} className="text-center">
                   <div
@@ -91,8 +59,8 @@ export function HighlightsStrip() {
                     <h3 className="text-base font-semibold tracking-[-0.01em] text-primary">
                       {pillar.title}
                     </h3>
-                    {pillar.badge && (
-                      <span className="rounded-full bg-highlight/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-secondary">
+                    {"badge" in pillar && pillar.badge && (
+                      <span className="rounded-full bg-highlight/20 px-2 py-0.5 text-[10px] font-bold text-secondary">
                         {pillar.badge}
                       </span>
                     )}

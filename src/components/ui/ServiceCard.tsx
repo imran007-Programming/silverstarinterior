@@ -4,6 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
+import { getLocalizedService, uiText } from "@/data/translations";
 import type { Service } from "@/types/service";
 
 interface ServiceCardProps {
@@ -11,6 +13,10 @@ interface ServiceCardProps {
 }
 
 export function ServiceCard({ service }: ServiceCardProps) {
+  const { lang } = useLanguage();
+  const loc = getLocalizedService(service, lang);
+  const t = uiText[lang].exploreService;
+
   return (
     <motion.div
       whileHover={{ y: -4 }}
@@ -23,7 +29,7 @@ export function ServiceCard({ service }: ServiceCardProps) {
       >
         <Image
           src={service.image}
-          alt={service.title}
+          alt={loc.title}
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
           className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
@@ -32,11 +38,11 @@ export function ServiceCard({ service }: ServiceCardProps) {
 
         <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5 text-[#fffaf4] sm:p-6">
           <div>
-            <h3 className="text-lg font-semibold leading-snug tracking-[-0.02em] sm:text-xl">
-              {service.title}
+            <h3 className="text-lg font-semibold leading-snug tracking-[-0.01em] sm:text-xl">
+              {loc.title}
             </h3>
             <p className="mt-1 line-clamp-1 text-xs text-brand-light/90 sm:text-sm">
-              {service.turnaround} &bull; Free Site Visit
+              {loc.turnaround} &bull; {t.freeSiteVisitTag}
             </p>
           </div>
           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/30 bg-white/10 backdrop-blur-sm transition-colors group-hover:border-highlight group-hover:bg-highlight group-hover:text-primary">

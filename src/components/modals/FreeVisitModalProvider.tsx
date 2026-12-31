@@ -11,8 +11,10 @@ import {
 } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { CheckCircle2, MessageCircle, Phone, Send, Sparkles, X } from "lucide-react";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { services } from "@/data/services";
 import { getWhatsAppUrl, siteConfig } from "@/data/site";
+import { getLocalizedService, uiText } from "@/data/translations";
 
 interface FreeVisitModalContextValue {
   openModal: (preselectedService?: string) => void;
@@ -29,12 +31,14 @@ export function useFreeVisitModal() {
 }
 
 export function FreeVisitModalProvider({ children }: { children: ReactNode }) {
+  const { lang } = useLanguage();
+  const t = uiText[lang].modal;
   const [isOpen, setIsOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
-    service: services[0]?.title ?? "Waterproof Floor SPC",
+    service: services[0]?.slug ?? "waterproof-floor-spc",
     location: "",
     details: "",
   });
@@ -65,7 +69,15 @@ export function FreeVisitModalProvider({ children }: { children: ReactNode }) {
     setSubmitted(true);
   }
 
-  const whatsappPrefill = `Hello! My name is ${formData.name}. I would like to book a FREE site visit for ${formData.service} in ${formData.location || "Doha"}. Phone: ${formData.phone}.${formData.details ? ` Details: ${formData.details}` : ""}`;
+  const selectedServiceObj = services.find((s) => s.slug === formData.service);
+  const selectedServiceLabel = selectedServiceObj
+    ? getLocalizedService(selectedServiceObj, lang).title
+    : t.multipleServices;
+
+  const whatsappPrefill =
+    lang === "ar"
+      ? `مرحباً! اسمي ${formData.name}. أرغب بحجز زيارة معاينة مجانية لخدمة ${selectedServiceLabel} في ${formData.location || "قطر"}. رقم الهاتف: ${formData.phone}.${formData.details ? ` ملاحظات: ${formData.details}` : ""}`
+      : `Hello! My name is ${formData.name}. I would like to book a FREE site visit for ${selectedServiceLabel} in ${formData.location || "Qatar"}. Phone: ${formData.phone}.${formData.details ? ` Details: ${formData.details}` : ""}`;
 
   return (
     <FreeVisitModalContext.Provider value={{ openModal, closeModal }}>
@@ -94,15 +106,15 @@ export function FreeVisitModalProvider({ children }: { children: ReactNode }) {
               {/* Top Espresso Header Bar */}
               <div className="flex items-start justify-between gap-4 bg-primary px-6 py-5 text-[#fffaf4]">
                 <div>
-                  <span className="inline-flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-[0.18em] text-highlight">
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.06em] text-highlight">
                     <Sparkles className="h-3.5 w-3.5" />
-                    Zero Obligation &bull; Samples Brought to You
+                    {t.badge}
                   </span>
                   <h2
                     id="free-visit-modal-title"
                     className="mt-1.5 text-xl font-semibold tracking-[-0.02em] sm:text-2xl"
                   >
-                    Book a Free Site Visit
+                    {t.title}
                   </h2>
                 </div>
                 <button
@@ -127,16 +139,14 @@ export function FreeVisitModalProvider({ children }: { children: ReactNode }) {
                       <CheckCircle2 className="h-7 w-7" />
                     </div>
                     <h3 className="text-xl font-semibold tracking-[-0.02em] text-primary">
-                      Free Visit Request Received!
+                      {t.successTitle}
                     </h3>
                     <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted">
-                      Thank you,{" "}
+                      {t.successDesc1}{" "}
                       <span className="font-semibold text-primary">
                         {formData.name}
                       </span>
-                      . Our team will contact you shortly to confirm your visit.
-                      You can also send your request directly on WhatsApp for an
-                      instant reply.
+                      . {t.successDesc2}
                     </p>
 
                     <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
@@ -144,17 +154,17 @@ export function FreeVisitModalProvider({ children }: { children: ReactNode }) {
                         href={getWhatsAppUrl(whatsappPrefill)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#1fb857]"
+                        className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#1fb857]"
                       >
                         <MessageCircle className="h-4 w-4" />
-                        <span>Send on WhatsApp</span>
+                        <span>{t.sendWhatsapp}</span>
                       </a>
                       <button
                         type="button"
                         onClick={closeModal}
-                        className="rounded-full border border-border px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.08em] text-primary transition-colors hover:border-primary"
+                        className="rounded-full border border-border px-5 py-2.5 text-xs font-semibold text-primary transition-colors hover:border-primary"
                       >
-                        Close
+                        {t.close}
                       </button>
                     </div>
                   </motion.div>
@@ -164,9 +174,9 @@ export function FreeVisitModalProvider({ children }: { children: ReactNode }) {
                       <div>
                         <label
                           htmlFor="modal-name"
-                          className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.12em] text-secondary"
+                          className="mb-1.5 block text-[11px] font-semibold text-secondary"
                         >
-                          Full Name *
+                          {t.nameLabel}
                         </label>
                         <input
                           id="modal-name"
@@ -176,7 +186,7 @@ export function FreeVisitModalProvider({ children }: { children: ReactNode }) {
                           onChange={(e) =>
                             setFormData({ ...formData, name: e.target.value })
                           }
-                          placeholder="Your name"
+                          placeholder={t.namePlaceholder}
                           className="w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-primary outline-none transition-colors focus:border-brand focus:bg-white"
                         />
                       </div>
@@ -184,13 +194,14 @@ export function FreeVisitModalProvider({ children }: { children: ReactNode }) {
                       <div>
                         <label
                           htmlFor="modal-phone"
-                          className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.12em] text-secondary"
+                          className="mb-1.5 block text-[11px] font-semibold text-secondary"
                         >
-                          Phone / WhatsApp *
+                          {t.phoneLabel}
                         </label>
                         <input
                           id="modal-phone"
                           required
+                          dir="ltr"
                           type="tel"
                           value={formData.phone}
                           onChange={(e) =>
@@ -206,9 +217,9 @@ export function FreeVisitModalProvider({ children }: { children: ReactNode }) {
                       <div>
                         <label
                           htmlFor="modal-service"
-                          className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.12em] text-secondary"
+                          className="mb-1.5 block text-[11px] font-semibold text-secondary"
                         >
-                          Select Service
+                          {t.serviceLabel}
                         </label>
                         <select
                           id="modal-service"
@@ -221,23 +232,24 @@ export function FreeVisitModalProvider({ children }: { children: ReactNode }) {
                           }
                           className="w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-primary outline-none transition-colors focus:border-brand focus:bg-white"
                         >
-                          {services.map((service) => (
-                            <option key={service.slug} value={service.title}>
-                              {service.title}
-                            </option>
-                          ))}
-                          <option value="Multiple Services">
-                            Multiple Services
-                          </option>
+                          {services.map((service) => {
+                            const loc = getLocalizedService(service, lang);
+                            return (
+                              <option key={service.slug} value={service.slug}>
+                                {loc.title}
+                              </option>
+                            );
+                          })}
+                          <option value="multiple">{t.multipleServices}</option>
                         </select>
                       </div>
 
                       <div>
                         <label
                           htmlFor="modal-location"
-                          className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.12em] text-secondary"
+                          className="mb-1.5 block text-[11px] font-semibold text-secondary"
                         >
-                          Area / Location
+                          {t.locationLabel}
                         </label>
                         <input
                           id="modal-location"
@@ -249,7 +261,7 @@ export function FreeVisitModalProvider({ children }: { children: ReactNode }) {
                               location: e.target.value,
                             })
                           }
-                          placeholder="e.g. Doha, Lusail, Al Waab"
+                          placeholder={t.locationPlaceholder}
                           className="w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-primary outline-none transition-colors focus:border-brand focus:bg-white"
                         />
                       </div>
@@ -258,9 +270,9 @@ export function FreeVisitModalProvider({ children }: { children: ReactNode }) {
                     <div>
                       <label
                         htmlFor="modal-details"
-                        className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.12em] text-secondary"
+                        className="mb-1.5 block text-[11px] font-semibold text-secondary"
                       >
-                        Notes (Optional)
+                        {t.notesLabel}
                       </label>
                       <textarea
                         id="modal-details"
@@ -269,7 +281,7 @@ export function FreeVisitModalProvider({ children }: { children: ReactNode }) {
                         onChange={(e) =>
                           setFormData({ ...formData, details: e.target.value })
                         }
-                        placeholder="Room size, preferred visit time, or color ideas..."
+                        placeholder={t.notesPlaceholder}
                         className="w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-primary outline-none transition-colors focus:border-brand focus:bg-white"
                       />
                     </div>
@@ -277,14 +289,15 @@ export function FreeVisitModalProvider({ children }: { children: ReactNode }) {
                     <div className="flex flex-col gap-3 pt-2 sm:flex-row">
                       <button
                         type="submit"
-                        className="inline-flex flex-1 items-center justify-center gap-2 rounded-[10px] bg-primary px-5 py-3 text-xs font-semibold uppercase tracking-[0.1em] text-[#fffdf9] transition-colors hover:bg-primary-hover"
+                        className="inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-[10px] bg-primary px-5 py-3 text-xs font-semibold text-[#fffdf9] transition-colors hover:bg-primary-hover"
                       >
                         <Send className="h-3.5 w-3.5" />
-                        <span>Confirm Free Visit</span>
+                        <span>{t.submit}</span>
                       </button>
 
                       <a
                         href={siteConfig.phoneHref}
+                        dir="ltr"
                         className="inline-flex items-center justify-center gap-2 rounded-[10px] border border-border bg-background px-4 py-3 text-xs font-semibold text-primary transition-colors hover:border-primary"
                       >
                         <Phone className="h-3.5 w-3.5 text-brand" />

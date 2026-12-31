@@ -4,36 +4,38 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Plus } from "lucide-react";
 import { FadeIn } from "@/components/animations/FadeIn";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { Container } from "@/components/ui/Container";
 import { EditorialLink } from "@/components/ui/EditorialLink";
-import { faqs, getWhatsAppUrl } from "@/data/site";
+import { getWhatsAppUrl } from "@/data/site";
+import { uiText } from "@/data/translations";
 import { cn } from "@/lib/cn";
 
 export function FAQSection() {
+  const { lang } = useLanguage();
+  const t = uiText[lang].faq;
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
     <section className="bg-surface-faq py-16 sm:py-24">
       <Container>
         <div className="grid items-start gap-12 lg:grid-cols-12">
-          {/* Left Sticky Editorial Column (~40%) */}
           <FadeIn className="lg:col-span-5">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-secondary">
-              A Few Helpful Answers
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-secondary">
+              {t.eyebrow}
             </p>
-            <h2 className="mt-3 text-3xl font-semibold leading-[1.05] tracking-[-0.045em] text-primary sm:text-5xl lg:text-[54px]">
-              Before you book your visit.
+            <h2 className="mt-3 text-3xl font-semibold leading-[1.1] tracking-[-0.03em] text-primary sm:text-5xl lg:text-[52px]">
+              {t.title}
             </h2>
             <div className="mt-8">
               <EditorialLink href={getWhatsAppUrl()} external>
-                More Questions? Talk To Us
+                {t.moreQuestions}
               </EditorialLink>
             </div>
           </FadeIn>
 
-          {/* Right Minimalist Hairline Accordion (~60%) */}
           <div className="border-t border-border lg:col-span-7">
-            {faqs.map((item, idx) => {
+            {t.items.map((item, idx) => {
               const isOpen = openIndex === idx;
               return (
                 <div key={item.question} className="border-b border-border">
@@ -41,7 +43,7 @@ export function FAQSection() {
                     type="button"
                     onClick={() => setOpenIndex(isOpen ? null : idx)}
                     aria-expanded={isOpen}
-                    className="flex w-full items-center justify-between gap-4 py-5 text-left"
+                    className="flex w-full cursor-pointer items-center justify-between gap-4 py-5 text-start"
                   >
                     <span className="text-base font-semibold tracking-[-0.01em] text-primary">
                       {item.question}
@@ -63,7 +65,7 @@ export function FAQSection() {
                         transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
                         className="overflow-hidden"
                       >
-                        <p className="pb-5 pr-8 text-sm leading-relaxed text-muted sm:text-[15px]">
+                        <p className="pb-5 pe-8 text-sm leading-relaxed text-muted sm:text-[15px]">
                           {item.answer}
                         </p>
                       </motion.div>

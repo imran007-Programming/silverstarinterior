@@ -1,8 +1,12 @@
+"use client";
+
 import { MessageCircle, Phone } from "lucide-react";
 import { FadeIn } from "@/components/animations/FadeIn";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { getWhatsAppUrl, siteConfig } from "@/data/site";
+import { uiText } from "@/data/translations";
 
 interface CTABannerProps {
   title?: string;
@@ -11,10 +15,13 @@ interface CTABannerProps {
 }
 
 export function CTABanner({
-  title = "Ready to Refresh Your Home or Office?",
-  description = "Schedule a free on-site inspection today. We bring material samples, measure your space, and give you a transparent quote with zero obligation.",
+  title,
+  description,
   whatsappMessage,
 }: CTABannerProps) {
+  const { lang } = useLanguage();
+  const t = uiText[lang].pages;
+
   return (
     <section className="py-16 sm:py-20">
       <Container>
@@ -30,14 +37,14 @@ export function CTABanner({
             />
 
             <div className="relative mx-auto max-w-2xl">
-              <span className="inline-flex items-center gap-2 rounded-full border border-brand/35 bg-brand/15 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-brand-light">
-                Free Site Inspection
+              <span className="inline-flex items-center gap-2 rounded-full border border-brand/35 bg-brand/15 px-3.5 py-1 text-xs font-semibold tracking-[0.1em] text-brand-light">
+                {t.ctaBadge}
               </span>
-              <h2 className="mt-4 font-serif text-3xl font-semibold sm:text-4xl">
-                {title}
+              <h2 className="mt-4 text-3xl font-semibold sm:text-4xl">
+                {title ?? t.ctaDefaultTitle}
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-white/75 sm:text-base">
-                {description}
+                {description ?? t.ctaDefaultDesc}
               </p>
 
               <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
@@ -48,7 +55,7 @@ export function CTABanner({
                   external
                 >
                   <MessageCircle className="h-5 w-5" />
-                  <span>Chat on WhatsApp</span>
+                  <span>{t.chatWhatsapp}</span>
                 </Button>
                 <Button
                   href={siteConfig.phoneHref}
@@ -56,7 +63,7 @@ export function CTABanner({
                   size="lg"
                 >
                   <Phone className="h-4 w-4" />
-                  <span>Call {siteConfig.phoneDisplay}</span>
+                  <span dir="ltr">{siteConfig.phoneDisplay}</span>
                 </Button>
               </div>
             </div>

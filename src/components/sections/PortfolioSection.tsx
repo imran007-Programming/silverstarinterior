@@ -2,13 +2,15 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { ProjectCard } from "@/components/ui/ProjectCard";
 import { Section } from "@/components/ui/Section";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { projectCategories, projects } from "@/data/projects";
+import { translateCategory, uiText } from "@/data/translations";
 import { cn } from "@/lib/cn";
 
 interface PortfolioSectionProps {
@@ -24,6 +26,8 @@ export function PortfolioSection({
   showViewAll = false,
   variant = "light",
 }: PortfolioSectionProps) {
+  const { lang, isRTL } = useLanguage();
+  const t = uiText[lang].portfolio;
   const [activeCategory, setActiveCategory] = useState<string>("All");
 
   const filtered =
@@ -37,9 +41,9 @@ export function PortfolioSection({
     <Section id="portfolio" variant={variant}>
       <Container>
         <SectionHeader
-          eyebrow="Recent Projects"
-          title="Crafted Spaces Across Villas & Offices"
-          description="Browse a selection of our recent upholstery, curtain, media wall, wallpaper, painting, and flooring installations."
+          eyebrow={t.eyebrow}
+          title={t.title}
+          description={t.description}
         />
 
         {showFilter && (
@@ -52,13 +56,13 @@ export function PortfolioSection({
                   type="button"
                   onClick={() => setActiveCategory(category)}
                   className={cn(
-                    "rounded-full px-4 py-2 text-xs font-semibold transition-all sm:text-sm",
+                    "cursor-pointer rounded-full px-4 py-2 text-xs font-semibold transition-all sm:text-sm",
                     isActive
-                      ? "bg-dark text-white shadow-sm"
+                      ? "bg-primary text-white shadow-sm"
                       : "border border-border bg-white text-muted hover:border-brand hover:text-foreground"
                   )}
                 >
-                  {category}
+                  {translateCategory(category, lang)}
                 </button>
               );
             })}
@@ -71,7 +75,13 @@ export function PortfolioSection({
         >
           <AnimatePresence mode="popLayout">
             {displayed.map((project) => (
-              <ProjectCard key={project.id} project={project} />
+              <ProjectCard
+                key={project.id}
+                project={{
+                  ...project,
+                  category: translateCategory(project.category, lang),
+                }}
+              />
             ))}
           </AnimatePresence>
         </motion.div>
@@ -79,8 +89,12 @@ export function PortfolioSection({
         {showViewAll && (
           <div className="mt-12 text-center">
             <Button href="/portfolio" variant="outline" size="lg">
-              <span>View Full Portfolio</span>
-              <ArrowRight className="h-4 w-4" />
+              <span>{t.viewFull}</span>
+              {isRTL ? (
+                <ArrowLeft className="h-4 w-4" />
+              ) : (
+                <ArrowRight className="h-4 w-4" />
+              )}
             </Button>
           </div>
         )}

@@ -10,6 +10,7 @@ import {
   MessageCircle,
   X,
 } from "lucide-react";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { Container } from "@/components/ui/Container";
 import {
   workingSampleCategories,
@@ -17,9 +18,12 @@ import {
   type WorkingSample,
 } from "@/data/workingSamples";
 import { getWhatsAppUrl } from "@/data/site";
+import { translateCategory, uiText } from "@/data/translations";
 import { cn } from "@/lib/cn";
 
 export function WorkingSampleGallery() {
+  const { lang } = useLanguage();
+  const t = uiText[lang].workingSamples;
   const [activeCategory, setActiveCategory] = useState<string>("All");
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 
@@ -46,7 +50,6 @@ export function WorkingSampleGallery() {
   return (
     <section className="bg-background py-16 sm:py-24">
       <Container>
-        {/* Filter Pills */}
         <div className="mb-10 flex flex-wrap items-center justify-center gap-2">
           {workingSampleCategories.map((category) => {
             const isActive = activeCategory === category;
@@ -65,13 +68,13 @@ export function WorkingSampleGallery() {
                   setSelectedIndex(null);
                 }}
                 className={cn(
-                  "inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-all sm:text-sm",
+                  "inline-flex cursor-pointer items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-all sm:text-sm",
                   isActive
                     ? "bg-primary text-[#fffdf9] shadow-xs"
                     : "border border-border bg-surface text-muted hover:border-brand hover:text-primary"
                 )}
               >
-                <span>{category}</span>
+                <span>{translateCategory(category, lang)}</span>
                 <span
                   className={cn(
                     "rounded-full px-1.5 py-0.5 text-[10px]",
@@ -87,7 +90,6 @@ export function WorkingSampleGallery() {
           })}
         </div>
 
-        {/* Animated Responsive Grid */}
         <motion.div
           layout
           className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
@@ -106,7 +108,7 @@ export function WorkingSampleGallery() {
                 <button
                   type="button"
                   onClick={() => setSelectedIndex(index)}
-                  className="relative aspect-[4/3] w-full overflow-hidden bg-surface-sand text-left"
+                  className="relative aspect-[4/3] w-full cursor-pointer overflow-hidden bg-surface-sand text-start"
                 >
                   <Image
                     src={sample.image}
@@ -117,21 +119,23 @@ export function WorkingSampleGallery() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#21180f]/60 via-transparent to-transparent opacity-80 transition-opacity group-hover:opacity-100" />
 
-                  <span className="absolute left-3 top-3 rounded-full bg-surface/95 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-primary backdrop-blur-sm">
-                    {sample.category}
+                  <span className="absolute start-3 top-3 rounded-full bg-surface/95 px-2.5 py-1 text-[10px] font-semibold text-primary backdrop-blur-sm">
+                    {translateCategory(sample.category, lang)}
                   </span>
 
-                  <span className="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full bg-surface/90 text-primary opacity-0 transition-all duration-200 group-hover:opacity-100">
+                  <span className="absolute bottom-3 end-3 flex h-9 w-9 items-center justify-center rounded-full bg-surface/90 text-primary opacity-0 transition-all duration-200 group-hover:opacity-100">
                     <Expand className="h-4 w-4" />
                   </span>
                 </button>
 
                 <div className="flex flex-1 flex-col p-4">
                   <h3 className="text-[15.5px] font-semibold tracking-[-0.01em] text-primary">
-                    {sample.title}
+                    {lang === "ar"
+                      ? translateCategory(sample.category, "ar")
+                      : sample.title}
                   </h3>
                   <p className="mt-1.5 flex-1 text-xs leading-relaxed text-muted">
-                    {sample.caption}
+                    {lang === "ar" ? sample.title : sample.caption}
                   </p>
                 </div>
               </motion.article>
@@ -140,7 +144,6 @@ export function WorkingSampleGallery() {
         </motion.div>
       </Container>
 
-      {/* Lightbox Preview Modal */}
       <AnimatePresence>
         {selectedSample && (
           <motion.div
@@ -162,7 +165,7 @@ export function WorkingSampleGallery() {
                 type="button"
                 onClick={() => setSelectedIndex(null)}
                 aria-label="Close preview"
-                className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur-sm transition-colors hover:bg-highlight hover:text-primary"
+                className="absolute end-4 top-4 z-10 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-black/55 text-white backdrop-blur-sm transition-colors hover:bg-highlight hover:text-primary"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -177,12 +180,12 @@ export function WorkingSampleGallery() {
                 />
 
                 {filteredSamples.length > 1 && (
-                  <>
+                  <div dir="ltr">
                     <button
                       type="button"
                       onClick={handlePrev}
                       aria-label="Previous image"
-                      className="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur-sm transition-colors hover:bg-highlight hover:text-primary"
+                      className="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/55 text-white backdrop-blur-sm transition-colors hover:bg-highlight hover:text-primary"
                     >
                       <ChevronLeft className="h-5 w-5" />
                     </button>
@@ -190,18 +193,18 @@ export function WorkingSampleGallery() {
                       type="button"
                       onClick={handleNext}
                       aria-label="Next image"
-                      className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur-sm transition-colors hover:bg-highlight hover:text-primary"
+                      className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/55 text-white backdrop-blur-sm transition-colors hover:bg-highlight hover:text-primary"
                     >
                       <ChevronRight className="h-5 w-5" />
                     </button>
-                  </>
+                  </div>
                 )}
               </div>
 
               <div className="flex flex-col justify-between gap-4 border-t border-white/10 p-5 sm:flex-row sm:items-center sm:p-6">
                 <div>
-                  <span className="inline-block rounded-full bg-highlight/20 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-highlight">
-                    {selectedSample.category}
+                  <span className="inline-block rounded-full bg-highlight/20 px-2.5 py-0.5 text-[10px] font-semibold text-highlight">
+                    {translateCategory(selectedSample.category, lang)}
                   </span>
                   <h3 className="mt-1.5 text-lg font-semibold text-[#fffaf4]">
                     {selectedSample.title}
@@ -213,14 +216,16 @@ export function WorkingSampleGallery() {
 
                 <a
                   href={getWhatsAppUrl(
-                    `Hello! I saw your working sample "${selectedSample.title}" (${selectedSample.category}) and would like a quote for similar work.`
+                    lang === "ar"
+                      ? `مرحباً! شاهدت نموذج العمل "${selectedSample.title}" (${translateCategory(selectedSample.category, "ar")}) وأرغب بعرض سعر لعمل مشابه.`
+                      : `Hello! I saw your working sample "${selectedSample.title}" (${selectedSample.category}) and would like a quote for similar work.`
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#1fb857]"
+                  className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#1fb857]"
                 >
                   <MessageCircle className="h-4 w-4" />
-                  <span>Request Similar</span>
+                  <span>{t.requestSimilar}</span>
                 </a>
               </div>
             </motion.div>

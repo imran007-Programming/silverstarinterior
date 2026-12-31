@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { Geist_Mono, Inter } from "next/font/google";
+import { Cairo, Geist_Mono, Inter } from "next/font/google";
 import { SmoothScrollProvider } from "@/components/animations/SmoothScrollProvider";
+import { LanguageProvider } from "@/components/i18n/LanguageProvider";
 import { FloatingActions } from "@/components/layout/FloatingActions";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
@@ -12,6 +13,12 @@ import "./globals.css";
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+});
+
+const cairo = Cairo({
+  variable: "--font-cairo",
+  subsets: ["arabic", "latin"],
   weight: ["400", "500", "600", "700"],
 });
 
@@ -31,19 +38,22 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
-      className={`${inter.variable} ${geistMono.variable} h-full antialiased`}
+      lang="ar"
+      dir="rtl"
+      className={`${inter.variable} ${cairo.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-background text-foreground">
-        <SmoothScrollProvider>
-          <FreeVisitModalProvider>
-            <TopBar />
-            <Navbar />
-            <main className="flex-1">{children}</main>
-            <Footer />
-            <FloatingActions />
-          </FreeVisitModalProvider>
-        </SmoothScrollProvider>
+        <LanguageProvider>
+          <SmoothScrollProvider>
+            <FreeVisitModalProvider>
+              <TopBar />
+              <Navbar />
+              <main className="flex-1">{children}</main>
+              <Footer />
+              <FloatingActions />
+            </FreeVisitModalProvider>
+          </SmoothScrollProvider>
+        </LanguageProvider>
       </body>
     </html>
   );

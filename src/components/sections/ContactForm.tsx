@@ -3,16 +3,21 @@
 import { useState, type FormEvent } from "react";
 import { motion } from "framer-motion";
 import { CheckCircle2, MessageCircle, Send } from "lucide-react";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { Button } from "@/components/ui/Button";
 import { services } from "@/data/services";
 import { getWhatsAppUrl } from "@/data/site";
+import { getLocalizedService, uiText } from "@/data/translations";
 
 export function ContactForm() {
+  const { lang } = useLanguage();
+  const tModal = uiText[lang].modal;
+  const tPage = uiText[lang].pages;
   const [submitted, setSubmitted] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
-    service: services[0]?.title ?? "Sofa Repair & Upholstery",
+    service: services[0]?.slug ?? "waterproof-floor-spc",
     location: "",
     details: "",
   });
@@ -22,8 +27,16 @@ export function ContactForm() {
     setSubmitted(true);
   }
 
+  const selectedServiceObj = services.find((s) => s.slug === formData.service);
+  const selectedServiceLabel = selectedServiceObj
+    ? getLocalizedService(selectedServiceObj, lang).title
+    : tModal.multipleServices;
+
   if (submitted) {
-    const whatsappPrefill = `Hello! My name is ${formData.name}. I requested a free inspection for ${formData.service} in ${formData.location || "my area"}. Phone: ${formData.phone}. Details: ${formData.details}`;
+    const whatsappPrefill =
+      lang === "ar"
+        ? `مرحباً! اسمي ${formData.name}. أرغب بحجز زيارة معاينة مجانية لخدمة ${selectedServiceLabel} في ${formData.location || "قطر"}. رقم الهاتف: ${formData.phone}.${formData.details ? ` ملاحظات: ${formData.details}` : ""}`
+        : `Hello! My name is ${formData.name}. I requested a free inspection for ${selectedServiceLabel} in ${formData.location || "Qatar"}. Phone: ${formData.phone}. Details: ${formData.details}`;
 
     return (
       <motion.div
@@ -34,13 +47,13 @@ export function ContactForm() {
         <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-brand/15 text-brand-dark">
           <CheckCircle2 className="h-7 w-7" />
         </div>
-        <h3 className="font-serif text-2xl font-semibold text-foreground">
-          Inspection Request Received!
+        <h3 className="text-2xl font-semibold text-foreground">
+          {tModal.successTitle}
         </h3>
         <p className="mx-auto mt-2 max-w-md text-sm text-muted">
-          Thank you, <span className="font-semibold text-foreground">{formData.name}</span>.
-          Our team will contact you shortly to confirm your free site visit. For
-          an immediate response, send your details directly on WhatsApp.
+          {tModal.successDesc1}{" "}
+          <span className="font-semibold text-foreground">{formData.name}</span>
+          . {tModal.successDesc2}
         </p>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
           <Button
@@ -49,14 +62,14 @@ export function ContactForm() {
             external
           >
             <MessageCircle className="h-4 w-4" />
-            <span>Send on WhatsApp</span>
+            <span>{tModal.sendWhatsapp}</span>
           </Button>
           <Button
             type="button"
             variant="outline"
             onClick={() => setSubmitted(false)}
           >
-            Submit Another Request
+            {tPage.formAnother}
           </Button>
         </div>
       </motion.div>
@@ -68,20 +81,18 @@ export function ContactForm() {
       onSubmit={handleSubmit}
       className="rounded-3xl border border-border bg-white p-6 shadow-sm sm:p-8"
     >
-      <h3 className="font-serif text-2xl font-semibold text-foreground">
-        Book Your Free Site Inspection
+      <h3 className="text-2xl font-semibold text-foreground">
+        {tPage.formTitle}
       </h3>
-      <p className="mt-1.5 text-sm text-muted">
-        Fill out the form below and we will get back to you within a few hours.
-      </p>
+      <p className="mt-1.5 text-sm text-muted">{tPage.formDesc}</p>
 
       <div className="mt-6 grid gap-5 sm:grid-cols-2">
         <div>
           <label
             htmlFor="name"
-            className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-foreground/80"
+            className="mb-1.5 block text-xs font-semibold text-foreground/80"
           >
-            Full Name *
+            {tModal.nameLabel}
           </label>
           <input
             id="name"
@@ -89,7 +100,7 @@ export function ContactForm() {
             type="text"
             value={formData.name}
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-            placeholder="Your name"
+            placeholder={tModal.namePlaceholder}
             className="w-full rounded-xl border border-border bg-surface/50 px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-brand focus:bg-white"
           />
         </div>
@@ -97,13 +108,14 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="phone"
-            className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-foreground/80"
+            className="mb-1.5 block text-xs font-semibold text-foreground/80"
           >
-            Phone / WhatsApp *
+            {tModal.phoneLabel}
           </label>
           <input
             id="phone"
             required
+            dir="ltr"
             type="tel"
             value={formData.phone}
             onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
@@ -115,9 +127,9 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="service"
-            className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-foreground/80"
+            className="mb-1.5 block text-xs font-semibold text-foreground/80"
           >
-            Service Needed
+            {tModal.serviceLabel}
           </label>
           <select
             id="service"
@@ -127,23 +139,24 @@ export function ContactForm() {
             }
             className="w-full rounded-xl border border-border bg-surface/50 px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-brand focus:bg-white"
           >
-            {services.map((service) => (
-              <option key={service.slug} value={service.title}>
-                {service.title}
-              </option>
-            ))}
-            <option value="Multiple / Full Home Decor">
-              Multiple / Full Home Decor
-            </option>
+            {services.map((service) => {
+              const loc = getLocalizedService(service, lang);
+              return (
+                <option key={service.slug} value={service.slug}>
+                  {loc.title}
+                </option>
+              );
+            })}
+            <option value="multiple">{tModal.multipleServices}</option>
           </select>
         </div>
 
         <div>
           <label
             htmlFor="location"
-            className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-foreground/80"
+            className="mb-1.5 block text-xs font-semibold text-foreground/80"
           >
-            Area / City
+            {tModal.locationLabel}
           </label>
           <input
             id="location"
@@ -152,7 +165,7 @@ export function ContactForm() {
             onChange={(e) =>
               setFormData({ ...formData, location: e.target.value })
             }
-            placeholder="e.g. Doha, Lusail, Al Waab"
+            placeholder={tModal.locationPlaceholder}
             className="w-full rounded-xl border border-border bg-surface/50 px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-brand focus:bg-white"
           />
         </div>
@@ -161,9 +174,9 @@ export function ContactForm() {
       <div className="mt-5">
         <label
           htmlFor="details"
-          className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-foreground/80"
+          className="mb-1.5 block text-xs font-semibold text-foreground/80"
         >
-          Project Details
+          {tModal.notesLabel}
         </label>
         <textarea
           id="details"
@@ -172,7 +185,7 @@ export function ContactForm() {
           onChange={(e) =>
             setFormData({ ...formData, details: e.target.value })
           }
-          placeholder="Tell us about your room, sofa set, curtains, or wall dimensions..."
+          placeholder={tModal.notesPlaceholder}
           className="w-full rounded-xl border border-border bg-surface/50 px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-brand focus:bg-white"
         />
       </div>
@@ -180,7 +193,7 @@ export function ContactForm() {
       <div className="mt-6">
         <Button type="submit" variant="primary" size="lg" className="w-full sm:w-auto">
           <Send className="h-4 w-4" />
-          <span>Request Free Inspection</span>
+          <span>{tPage.formSubmit}</span>
         </Button>
       </div>
     </form>
