@@ -33,7 +33,7 @@ const slideMeta = [
     primaryHref: "/services/curtains",
     secondaryType: "link" as const,
     secondaryHref: "/working-sample",
-    video: "/working sample/WhatsApp Video 2026-12-31 at 10.48.29 AM.mp4",
+    video: "/banner_video/curtains.mp4",
     poster: "/banner_images/curtains_banner.jpeg",
   },
 ];
