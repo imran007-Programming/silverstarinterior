@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
@@ -42,49 +42,74 @@ export function HeroSection() {
   const { openModal } = useFreeVisitModal();
   const { lang, isRTL } = useLanguage();
   const t = uiText[lang];
+  const videoRef = useRef<HTMLVideoElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
-
-  useEffect(() => {
-    if (isPaused) return;
-    const timer = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % slideMeta.length);
-    }, 8000);
-    return () => clearInterval(timer);
-  }, [isPaused]);
+  const [videoProgress, setVideoProgress] = useState(0);
 
   const meta = slideMeta[activeIndex];
   const copy = t.heroSlides[activeIndex];
 
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (isPaused) {
+      video.pause();
+    } else {
+      video.play().catch(() => {
+        // Autoplay fallback handled by muted attribute
+      });
+    }
+  }, [isPaused, activeIndex]);
+
+  function goToSlide(index: number) {
+    setVideoProgress(0);
+    setActiveIndex(index);
+  }
+
   function handlePrev() {
-    setActiveIndex((prev) => (prev - 1 + slideMeta.length) % slideMeta.length);
+    goToSlide((activeIndex - 1 + slideMeta.length) % slideMeta.length);
   }
 
   function handleNext() {
-    setActiveIndex((prev) => (prev + 1) % slideMeta.length);
+    goToSlide((activeIndex + 1) % slideMeta.length);
+  }
+
+  function handleTimeUpdate() {
+    const video = videoRef.current;
+    if (!video || !video.duration) return;
+    setVideoProgress(Math.min(video.currentTime / video.duration, 1));
+  }
+
+  function handleVideoEnded() {
+    if (!isPaused) {
+      handleNext();
+    }
   }
 
   return (
     <section className="relative h-[620px] w-full overflow-hidden bg-dark text-[#fffaf4] sm:h-[680px]">
-      {/* Crossfading Video Banner Background */}
+      {/* Crossfading Video Banner Background synced to full video duration */}
       <AnimatePresence mode="wait">
         <motion.div
           key={meta.id}
           initial={{ opacity: 0.25 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0.25 }}
-          transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
           className="absolute inset-0"
         >
           <video
+            ref={videoRef}
             key={meta.video}
             src={meta.video}
             poster={meta.poster}
-            autoPlay
+            autoPlay={!isPaused}
             muted
-            loop
             playsInline
-            preload="metadata"
+            preload="auto"
+            onTimeUpdate={handleTimeUpdate}
+            onEnded={handleVideoEnded}
             className="h-full w-full object-cover"
           />
           <div
@@ -177,7 +202,7 @@ export function HeroSection() {
           </AnimatePresence>
         </div>
 
-        {/* Bottom Control Bar */}
+        {/* Bottom Control Bar synced to actual video progress */}
         <div className="flex items-end justify-between gap-4 border-t border-white/15 pt-5">
           <div className="flex items-center gap-6 sm:gap-10">
             {t.heroSlides.map((slide, idx) => {
@@ -186,7 +211,7 @@ export function HeroSection() {
                 <button
                   key={slide.id}
                   type="button"
-                  onClick={() => setActiveIndex(idx)}
+                  onClick={() => goToSlide(idx)}
                   className="group cursor-pointer text-start"
                 >
                   <div className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.08em]">
@@ -206,18 +231,12 @@ export function HeroSection() {
                   </div>
                   <div className="mt-2 h-[2px] w-14 overflow-hidden bg-white/20 sm:w-28">
                     {isActive && (
-                      <motion.div
-                        key={`${meta.id}-${isPaused}`}
-                        initial={{ scaleX: 0 }}
-                        animate={{ scaleX: 1 }}
-                        transition={{
-                          duration: isPaused ? 0 : 8,
-                          ease: "linear",
-                        }}
+                      <div
                         className={cn(
-                          "h-full bg-highlight",
+                          "h-full bg-highlight transition-[transform] duration-150 ease-linear",
                           isRTL ? "origin-right" : "origin-left"
                         )}
+                        style={{ transform: `scaleX(${videoProgress})` }}
                       />
                     )}
                   </div>
@@ -238,7 +257,7 @@ export function HeroSection() {
             <button
               type="button"
               onClick={() => setIsPaused((prev) => !prev)}
-              aria-label={isPaused ? "Play slideshow" : "Pause slideshow"}
+              aria-label={isPaused ? "Play video" : "Pause video"}
               className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/30 bg-[#19120d]/40 text-white backdrop-blur-sm transition-colors hover:border-highlight hover:text-highlight"
             >
               {isPaused ? (
