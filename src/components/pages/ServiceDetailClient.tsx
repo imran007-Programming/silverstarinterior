@@ -161,7 +161,11 @@ export function ServiceDetailClient({ service }: { service: Service }) {
       </Section>
 
       <CTABanner
-        title={`${d.needServicePrefix} ${loc.title}؟`}
+        title={
+          lang === "ar"
+            ? `${d.needServicePrefix} ${loc.title}؟`
+            : `${d.needServicePrefix} ${loc.title}?`
+        }
         whatsappMessage={whatsappText}
       />
     </>

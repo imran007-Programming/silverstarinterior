@@ -130,12 +130,10 @@ export function WorkingSampleGallery() {
 
                 <div className="flex flex-1 flex-col p-4">
                   <h3 className="text-[15.5px] font-semibold tracking-[-0.01em] text-primary">
-                    {lang === "ar"
-                      ? translateCategory(sample.category, "ar")
-                      : sample.title}
+                    {lang === "ar" ? sample.titleAr : sample.title}
                   </h3>
                   <p className="mt-1.5 flex-1 text-xs leading-relaxed text-muted">
-                    {lang === "ar" ? sample.title : sample.caption}
+                    {lang === "ar" ? sample.captionAr : sample.caption}
                   </p>
                 </div>
               </motion.article>
@@ -207,10 +205,14 @@ export function WorkingSampleGallery() {
                     {translateCategory(selectedSample.category, lang)}
                   </span>
                   <h3 className="mt-1.5 text-lg font-semibold text-[#fffaf4]">
-                    {selectedSample.title}
+                    {lang === "ar"
+                      ? selectedSample.titleAr
+                      : selectedSample.title}
                   </h3>
                   <p className="mt-1 text-xs text-brand-light/80 sm:text-sm">
-                    {selectedSample.caption}
+                    {lang === "ar"
+                      ? selectedSample.captionAr
+                      : selectedSample.caption}
                   </p>
                 </div>
 

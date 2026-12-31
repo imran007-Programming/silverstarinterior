@@ -79,6 +79,10 @@ export function PortfolioSection({
                 key={project.id}
                 project={{
                   ...project,
+                  title: lang === "ar" ? project.titleAr : project.title,
+                  location:
+                    lang === "ar" ? project.locationAr : project.location,
+                  summary: lang === "ar" ? project.summaryAr : project.summary,
                   category: translateCategory(project.category, lang),
                 }}
               />
