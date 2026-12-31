@@ -17,7 +17,7 @@ const slideMeta = [
     primaryHref: "/services",
     secondaryType: "modal" as const,
     secondaryHref: "/contact",
-    video: "/working sample/WhatsApp Video 2026-12-31 at 10.47.41 AM.mp4",
+    video: "/banner_video/mojlise_sofa.mp4",
     poster: "/banner_images/mojlis_sofa.jpeg",
   },
   {
@@ -25,7 +25,7 @@ const slideMeta = [
     primaryHref: "/services/waterproof-floor-spc",
     secondaryType: "whatsapp" as const,
     secondaryHref: getWhatsAppUrl(),
-    video: "/working sample/WhatsApp Video 2026-12-31 at 10.48.08 AM.mp4",
+    video: "/banner_video/wood_floor.mp4",
     poster: "/banner_images/Gemini_Generated_Image_23f07e0e4e3bc294.jpeg",
   },
   {
