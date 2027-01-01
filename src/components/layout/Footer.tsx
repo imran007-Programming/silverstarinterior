@@ -18,17 +18,43 @@ function InstagramIcon({ className }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
       aria-hidden="true"
       className={className}
     >
-      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+      <defs>
+        <radialGradient
+          id="ig-original-grad"
+          cx="30%"
+          cy="107%"
+          r="150%"
+        >
+          <stop offset="0%" stopColor="#fdf497" />
+          <stop offset="5%" stopColor="#fdf497" />
+          <stop offset="45%" stopColor="#fd5949" />
+          <stop offset="60%" stopColor="#d6249f" />
+          <stop offset="90%" stopColor="#285AEB" />
+        </radialGradient>
+      </defs>
+      <rect width="24" height="24" rx="6" fill="url(#ig-original-grad)" />
+      <rect
+        x="4.5"
+        y="4.5"
+        width="15"
+        height="15"
+        rx="4.2"
+        fill="none"
+        stroke="#FFFFFF"
+        strokeWidth="1.8"
+      />
+      <circle
+        cx="12"
+        cy="12"
+        r="3.4"
+        fill="none"
+        stroke="#FFFFFF"
+        strokeWidth="1.8"
+      />
+      <circle cx="16.4" cy="7.6" r="1.05" fill="#FFFFFF" />
     </svg>
   );
 }
@@ -109,16 +135,16 @@ export function Footer() {
                 <ArrowUpRight className="h-3.5 w-3.5 text-[#d7b57d]" />
               </a>
 
-              {/* Circular Instagram Icon-Only Button */}
+              {/* Circular Original Instagram Logo Button */}
               <a
                 href={siteConfig.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 title={siteConfig.instagramHandle}
                 aria-label="Follow Silver Star Interior on Instagram"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#d7b57d]/45 bg-white/[0.04] text-[#d7b57d] transition-all duration-200 hover:border-[#d7b57d] hover:bg-[#d7b57d] hover:text-[#18120c]"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#d7b57d]/45 bg-white/[0.04] transition-transform duration-200 hover:scale-110 hover:border-[#d7b57d]"
               >
-                <InstagramIcon className="h-4.5 w-4.5" />
+                <InstagramIcon className="h-6 w-6 rounded-full" />
               </a>
             </div>
           </div>

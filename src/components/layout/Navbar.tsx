@@ -126,7 +126,7 @@ export function Navbar() {
             <span className="block truncate text-[11.5px] font-semibold uppercase tracking-[0.02em] text-[#fffaf4] sm:text-[15.5px] sm:tracking-[0.04em]">
               {t.brandName}
             </span>
-            <span className="mt-1 hidden text-[9px] font-medium uppercase tracking-[0.18em] text-[#d7b57d]/85 sm:block">
+            <span className="mt-0.5 block truncate text-[7.5px] font-medium uppercase tracking-[0.12em] text-[#d7b57d]/85 sm:mt-1 sm:text-[9px] sm:tracking-[0.18em]">
               {t.brandSub}
             </span>
           </div>
