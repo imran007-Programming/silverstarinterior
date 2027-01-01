@@ -39,6 +39,7 @@ export function ZoomableLightboxModal({
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const stageRef = useRef<HTMLDivElement | null>(null);
   const [stageSize, setStageSize] = useState({ width: 900, height: 520 });
+  const [naturalSize, setNaturalSize] = useState({ width: 1200, height: 800 });
   const didDragRef = useRef(false);
 
   const isOpen = currentIndex !== null && images[currentIndex] !== undefined;
@@ -113,13 +114,26 @@ export function ZoomableLightboxModal({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [isOpen, currentIndex, images.length, onClose, onChangeIndex]);
 
-  const maxPanX = Math.max(0, ((zoomLevel - 1) * stageSize.width) / 2);
-  const maxPanY = Math.max(0, ((zoomLevel - 1) * stageSize.height) / 2);
+  // Exact rendered dimensions of the object-contain image inside the stage
+  const paddedW = Math.max(1, stageSize.width - 16);
+  const paddedH = Math.max(1, stageSize.height - 16);
+  const stageRatio = paddedW / paddedH;
+  const imgRatio = naturalSize.width / Math.max(1, naturalSize.height);
+
+  const renderedW = imgRatio > stageRatio ? paddedW : paddedH * imgRatio;
+  const renderedH = imgRatio > stageRatio ? paddedW / imgRatio : paddedH;
+
+  // Clamp pan strictly to the actual zoomed image boundaries (zero extra black space)
+  const maxPanX = Math.max(0, (renderedW * zoomLevel - stageSize.width) / 2);
+  const maxPanY = Math.max(0, (renderedH * zoomLevel - stageSize.height) / 2);
+
+  const clampedPanX = Math.max(-maxPanX, Math.min(maxPanX, pan.x));
+  const clampedPanY = Math.max(-maxPanY, Math.min(maxPanY, pan.y));
 
   function handleDragEnd(_: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) {
     if (zoomLevel > 1) {
-      const nextX = Math.max(-maxPanX, Math.min(maxPanX, pan.x + info.offset.x));
-      const nextY = Math.max(-maxPanY, Math.min(maxPanY, pan.y + info.offset.y));
+      const nextX = Math.max(-maxPanX, Math.min(maxPanX, clampedPanX + info.offset.x));
+      const nextY = Math.max(-maxPanY, Math.min(maxPanY, clampedPanY + info.offset.y));
       setPan({ x: nextX, y: nextY });
     } else if (images.length > 1) {
       if (info.offset.x < -60) {
@@ -241,7 +255,7 @@ export function ZoomableLightboxModal({
                       }
                     : { left: 0, right: 0 }
                 }
-                dragElastic={zoomLevel > 1 ? 0.08 : 0.25}
+                dragElastic={zoomLevel > 1 ? 0.04 : 0.25}
                 dragMomentum={false}
                 onDragStart={() => {
                   didDragRef.current = true;
@@ -250,8 +264,8 @@ export function ZoomableLightboxModal({
                 onClick={handleStageClick}
                 animate={{
                   scale: zoomLevel,
-                  x: zoomLevel > 1 ? pan.x : 0,
-                  y: zoomLevel > 1 ? pan.y : 0,
+                  x: zoomLevel > 1 ? clampedPanX : 0,
+                  y: zoomLevel > 1 ? clampedPanY : 0,
                 }}
                 transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
                 className={`relative h-full w-full origin-center ${
@@ -266,7 +280,16 @@ export function ZoomableLightboxModal({
                   fill
                   draggable={false}
                   sizes="(max-width: 1024px) 100vw, 1000px"
-                  className="pointer-events-none object-contain p-2 sm:p-4"
+                  onLoad={(e) => {
+                    const img = e.currentTarget;
+                    if (img.naturalWidth && img.naturalHeight) {
+                      setNaturalSize({
+                        width: img.naturalWidth,
+                        height: img.naturalHeight,
+                      });
+                    }
+                  }}
+                  className="pointer-events-none object-contain p-2"
                 />
               </motion.div>
 
