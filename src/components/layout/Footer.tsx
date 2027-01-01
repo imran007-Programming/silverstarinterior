@@ -90,7 +90,7 @@ export function Footer() {
               {t.footer.description}
             </p>
 
-            <div className="mt-6 flex items-center gap-3">
+            <div className="mt-6 flex items-center gap-2.5">
               {/* Full-Rounded Green WhatsApp Icon */}
               <a
                 href={getWhatsAppUrl()}
@@ -98,9 +98,9 @@ export function Footer() {
                 rel="noopener noreferrer"
                 title={t.footer.talkWhatsapp}
                 aria-label="Talk to Silver Star Interior on WhatsApp"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#25D366] text-white shadow-sm transition-transform duration-200 hover:scale-110"
+                className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#25D366] text-white shadow-sm transition-transform duration-200 hover:scale-110"
               >
-                <WhatsAppGlyph className="h-4.5 w-4.5" />
+                <WhatsAppGlyph className="h-3.5 w-3.5" />
               </a>
 
               {/* Instagram PNG Logo */}
@@ -110,14 +110,14 @@ export function Footer() {
                 rel="noopener noreferrer"
                 title={siteConfig.instagramHandle}
                 aria-label="Follow Silver Star Interior on Instagram"
-                className="inline-flex h-7 w-7 items-center justify-center overflow-hidden rounded-full transition-transform duration-200 hover:scale-110"
+                className="inline-flex h-6 w-6 items-center justify-center overflow-hidden rounded-full transition-transform duration-200 hover:scale-110"
               >
                 <Image
                   src="/logo/instagram.png"
                   alt="Instagram"
-                  width={28}
-                  height={28}
-                  className="h-7 w-7 rounded-full object-cover"
+                  width={24}
+                  height={24}
+                  className="h-6 w-6 rounded-full object-cover"
                 />
               </a>
             </div>
