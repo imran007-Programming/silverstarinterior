@@ -22,7 +22,7 @@ export function HighlightsStrip() {
               const Icon = highlightIcons[idx] ?? Ruler;
               return (
                 <div
-                  key={item.title}
+                  key={idx}
                   className="flex items-center gap-3.5 py-5 md:justify-center md:px-6"
                 >
                   <Icon className="h-5 w-5 shrink-0 stroke-[1.5] text-secondary" />
@@ -45,7 +45,7 @@ export function HighlightsStrip() {
             {t.trustPillars.map((pillar, idx) => {
               const Icon = pillarIcons[idx] ?? ShieldCheck;
               return (
-                <div key={pillar.title} className="text-center">
+                <div key={idx} className="text-center">
                   <div
                     className={
                       idx === 0

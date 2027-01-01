@@ -45,8 +45,8 @@ export function ServiceCard({ service }: ServiceCardProps) {
               {loc.turnaround} &bull; {t.freeSiteVisitTag}
             </p>
           </div>
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/30 bg-white/10 backdrop-blur-sm transition-colors group-hover:border-highlight group-hover:bg-highlight group-hover:text-primary">
-            <ArrowUpRight className="h-4 w-4" />
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/30 bg-white/10 backdrop-blur-sm transition-all duration-300 ease-out group-hover:scale-110 group-hover:border-highlight group-hover:bg-highlight group-hover:text-primary group-active:scale-95">
+            <ArrowUpRight className="h-4 w-4 transition-transform duration-300 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:scale-110" />
           </span>
         </div>
       </Link>

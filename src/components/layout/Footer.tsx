@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
@@ -20,13 +21,24 @@ export function Footer() {
         <div className="grid gap-12 lg:grid-cols-12">
           {/* Col 1: Brand & WhatsApp */}
           <div className="lg:col-span-5">
-            <Link href="/" className="inline-block">
-              <span className="block text-xl font-semibold tracking-[-0.02em] text-[#fffaf4]">
-                {t.brandName}
-              </span>
-              <span className="mt-1 block text-[10px] font-medium uppercase tracking-[0.16em] text-brand-light/75">
-                {t.brandSub}
-              </span>
+            <Link href="/" className="inline-flex items-center gap-3">
+              <div className="relative h-11 w-11 shrink-0">
+                <Image
+                  src="/logo/Gemini_Generated_Image_dca4e560f5e45ef7.png"
+                  alt={t.brandName}
+                  fill
+                  sizes="44px"
+                  className="object-contain"
+                />
+              </div>
+              <div>
+                <span className="block text-xl font-semibold tracking-[-0.02em] text-[#fffaf4]">
+                  {t.brandName}
+                </span>
+                <span className="mt-1 block text-[10px] font-medium uppercase tracking-[0.16em] text-brand-light/75">
+                  {t.brandSub}
+                </span>
+              </div>
             </Link>
 
             <p className="mt-5 max-w-md text-sm leading-relaxed text-[#f8f5ef]/75">
@@ -92,6 +104,16 @@ export function Footer() {
                 >
                   <Phone className="h-4 w-4 shrink-0 text-brand" />
                   <span>{siteConfig.phoneDisplay}</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={siteConfig.secondaryPhoneHref}
+                  dir="ltr"
+                  className="inline-flex items-center gap-2.5 transition-colors hover:text-highlight"
+                >
+                  <Phone className="h-4 w-4 shrink-0 text-brand" />
+                  <span>{siteConfig.secondaryPhoneDisplay}</span>
                 </a>
               </li>
               <li>

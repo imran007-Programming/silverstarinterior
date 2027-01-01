@@ -33,7 +33,12 @@ export default function HomePage() {
         src="/banner_images/Gemini_Generated_Image_23f07e0e4e3bc294.jpeg"
         alt="Waterproof Floor SPC planks installation banner showcase"
       />
-      <PortfolioSection showFilter showViewAll variant="muted" />
+      <PortfolioSection
+        showFilter={false}
+        limit={6}
+        showViewAll
+        variant="muted"
+      />
       <LocationMapSection />
       <LatestJournalSection />
       <FAQSection />

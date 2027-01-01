@@ -29,7 +29,7 @@ export function CustomWorkSplitSection() {
             <div className="mt-7">
               <Link
                 href="/contact"
-                className="inline-flex items-center justify-center rounded-[6px] border border-[#cca125] bg-highlight-bright px-6 py-3 text-sm font-semibold text-primary transition-colors hover:bg-highlight"
+                className="inline-flex items-center justify-center rounded-xl bg-brand px-6 py-3 text-sm font-semibold text-primary transition-colors hover:bg-highlight-bright"
               >
                 {t.cta}
               </Link>

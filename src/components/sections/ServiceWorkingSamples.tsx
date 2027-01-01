@@ -170,7 +170,7 @@ export function ServiceWorkingSamples({ category }: ServiceWorkingSamplesProps) 
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#1fb857]"
+                  className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-brand px-5 py-2.5 text-xs font-semibold text-primary transition-colors hover:bg-highlight-bright"
                 >
                   <MessageCircle className="h-4 w-4" />
                   <span>{t.requestSimilar}</span>

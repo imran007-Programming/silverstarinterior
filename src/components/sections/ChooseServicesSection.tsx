@@ -28,7 +28,7 @@ export function ChooseServicesSection() {
             const isWhatsApp = idx % 2 === 1;
             const Chevron = isRTL ? ChevronLeft : ChevronRight;
             return (
-              <StaggerItem key={item.title} className="h-full">
+              <StaggerItem key={idx} className="h-full">
                 <div className="flex h-full flex-col items-center rounded-[12px] border border-border bg-surface p-6 text-center transition-colors hover:border-brand">
                   <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-surface-faq text-secondary">
                     <DynamicIcon

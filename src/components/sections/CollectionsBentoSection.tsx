@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { FadeIn } from "@/components/animations/FadeIn";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { Container } from "@/components/ui/Container";
@@ -69,8 +69,8 @@ function ServiceBentoCard({
             {loc.turnaround} &bull; {t.freeSiteVisitTag}
           </p>
         </div>
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/30 bg-white/10 backdrop-blur-sm transition-colors group-hover:border-highlight group-hover:bg-highlight group-hover:text-primary">
-          <ArrowUpRight className="h-4 w-4" />
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/30 bg-white/10 backdrop-blur-sm transition-all duration-300 ease-out group-hover:scale-110 group-hover:border-highlight group-hover:bg-highlight group-hover:text-primary group-active:scale-95">
+          <ArrowUpRight className="h-4 w-4 transition-transform duration-300 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:scale-110" />
         </span>
       </div>
     </Link>
@@ -78,7 +78,7 @@ function ServiceBentoCard({
 }
 
 export function CollectionsBentoSection() {
-  const { lang, isRTL } = useLanguage();
+  const { lang } = useLanguage();
   const t = uiText[lang].exploreService;
 
   const topLeft =
@@ -126,20 +126,6 @@ export function CollectionsBentoSection() {
             className="lg:col-start-3 lg:row-start-2"
           />
         </FadeIn>
-
-        <div className="mt-10 text-center">
-          <Link
-            href="/services"
-            className="inline-flex items-center gap-2 rounded-[10px] bg-primary px-7 py-3.5 text-xs font-semibold tracking-[0.06em] text-[#fffdf9] transition-colors hover:bg-primary-hover"
-          >
-            <span>{t.viewAllBtn}</span>
-            {isRTL ? (
-              <ArrowLeft className="h-4 w-4" />
-            ) : (
-              <ArrowRight className="h-4 w-4" />
-            )}
-          </Link>
-        </div>
       </Container>
     </section>
   );

@@ -43,13 +43,22 @@ export function ContactPageClient() {
                     </span>
                     <div>
                       <p className="text-xs text-muted">{t.pages.phoneLabel}</p>
-                      <a
-                        href={siteConfig.phoneHref}
-                        dir="ltr"
-                        className="font-semibold text-foreground hover:text-brand-dark"
-                      >
-                        {siteConfig.phoneDisplay}
-                      </a>
+                      <div className="mt-0.5 flex flex-col gap-0.5">
+                        <a
+                          href={siteConfig.phoneHref}
+                          dir="ltr"
+                          className="font-semibold text-foreground hover:text-brand-dark"
+                        >
+                          {siteConfig.phoneDisplay}
+                        </a>
+                        <a
+                          href={siteConfig.secondaryPhoneHref}
+                          dir="ltr"
+                          className="font-semibold text-foreground/85 hover:text-brand-dark"
+                        >
+                          {siteConfig.secondaryPhoneDisplay}
+                        </a>
+                      </div>
                     </div>
                   </li>
 

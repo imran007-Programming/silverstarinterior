@@ -35,16 +35,16 @@ export type ButtonProps = LinkButtonProps | NativeButtonProps;
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    "bg-brand text-white shadow-sm hover:bg-brand-dark focus-visible:ring-brand",
+    "bg-brand text-primary shadow-sm hover:bg-highlight-bright focus-visible:ring-brand",
   secondary:
-    "bg-dark text-white shadow-sm hover:bg-dark-elevated focus-visible:ring-dark",
+    "bg-primary text-[#fffaf4] shadow-sm hover:bg-primary-hover focus-visible:ring-primary",
   outline:
-    "border border-border bg-transparent text-foreground hover:border-brand hover:text-brand-dark focus-visible:ring-brand",
+    "border border-border bg-transparent text-primary hover:border-brand hover:text-brand-dark focus-visible:ring-brand",
   "outline-light":
-    "border border-white/25 bg-white/5 text-white backdrop-blur-sm hover:border-brand-light hover:bg-white/15 focus-visible:ring-white",
+    "border border-brand/40 bg-white/5 text-[#fffaf4] backdrop-blur-sm hover:border-brand hover:bg-white/10 focus-visible:ring-brand",
   whatsapp:
-    "bg-[#25D366] text-white shadow-sm hover:bg-[#1fb857] focus-visible:ring-[#25D366]",
-  ghost: "bg-transparent text-foreground hover:bg-surface-alt",
+    "bg-brand text-primary shadow-sm hover:bg-highlight-bright focus-visible:ring-brand",
+  ghost: "bg-transparent text-primary hover:bg-surface-alt",
 };
 
 const sizeClasses: Record<ButtonSize, string> = {

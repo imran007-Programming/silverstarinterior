@@ -1,10 +1,19 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown, Menu, MessageCircle, Phone, X } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ChevronDown,
+  Menu,
+  MessageCircle,
+  Phone,
+  X,
+} from "lucide-react";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { useFreeVisitModal } from "@/components/modals/FreeVisitModalProvider";
 import { Container } from "@/components/ui/Container";
@@ -17,7 +26,7 @@ import { cn } from "@/lib/cn";
 export function Navbar() {
   const pathname = usePathname();
   const { openModal } = useFreeVisitModal();
-  const { lang, setLang } = useLanguage();
+  const { lang, isRTL, setLang } = useLanguage();
   const t = uiText[lang];
   const [mobileOpen, setMobileOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
@@ -37,21 +46,28 @@ export function Navbar() {
       className={cn(
         "sticky top-0 z-50 border-b backdrop-blur-md transition-all duration-500 ease-out",
         isScrolled
-          ? "border-[#cbb79b]/70 bg-[#ede4d8]/95 shadow-md shadow-[#2b2118]/10"
-          : "border-border bg-surface/95 shadow-xs"
+          ? "border-[#d7b57d]/30 bg-[#2b2218]/95 shadow-xl shadow-black/25"
+          : "border-[#d7b57d]/20 bg-[#1e1812]/92 shadow-md shadow-black/15"
       )}
     >
-      <Container className="flex h-20 items-center justify-between gap-4">
-        {/* Brand Lockup */}
+      <Container className="flex h-[78px] items-center justify-between gap-4">
+        {/* Brand Lockup with Custom Gold Star Logo */}
         <Link href="/" className="group flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-brand/40 bg-primary text-sm font-semibold tracking-tight text-brand-light transition-colors group-hover:bg-primary-hover">
-            SS
-          </span>
+          <div className="relative h-10 w-10 shrink-0 transition-transform duration-300 group-hover:scale-105 sm:h-11 sm:w-11">
+            <Image
+              src="/logo/Gemini_Generated_Image_dca4e560f5e45ef7.png"
+              alt={t.brandName}
+              fill
+              sizes="44px"
+              className="object-contain"
+              priority
+            />
+          </div>
           <div className="leading-none">
-            <span className="block text-[17px] font-semibold tracking-[-0.02em] text-primary">
+            <span className="block text-[15px] font-semibold uppercase tracking-[0.04em] text-[#fffaf4] sm:text-[17px]">
               {t.brandName}
             </span>
-            <span className="mt-1 block text-[10px] font-medium uppercase tracking-[0.14em] text-secondary">
+            <span className="mt-1 block text-[9.5px] font-medium uppercase tracking-[0.18em] text-[#d7b57d]/85">
               {t.brandSub}
             </span>
           </div>
@@ -82,8 +98,8 @@ export function Navbar() {
                     className={cn(
                       "relative inline-flex items-center gap-1 py-1 text-[13.5px] font-medium transition-colors",
                       isActive
-                        ? "text-brand-dark"
-                        : "text-foreground/85 hover:text-brand-dark"
+                        ? "text-[#d7b57d]"
+                        : "text-[#f8f5ef]/85 hover:text-[#d7b57d]"
                     )}
                   >
                     <span>{label}</span>
@@ -94,7 +110,7 @@ export function Navbar() {
                       )}
                     />
                     {isActive && (
-                      <span className="absolute inset-x-0 -bottom-1 h-[2px] bg-brand" />
+                      <span className="absolute inset-x-0 -bottom-1 h-[2px] bg-[#d7b57d]" />
                     )}
                   </Link>
 
@@ -105,9 +121,9 @@ export function Navbar() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: 8 }}
                         transition={{ duration: 0.18 }}
-                        className="absolute left-1/2 top-full w-[540px] -translate-x-1/2 pt-3"
+                        className="absolute left-1/2 top-full w-[560px] -translate-x-1/2 pt-3"
                       >
-                        <div className="grid grid-cols-2 gap-1 rounded-2xl border border-border bg-surface p-3 shadow-lg shadow-primary/10">
+                        <div className="grid grid-cols-2 gap-1 rounded-2xl border border-[#d7b57d]/25 bg-[#211a13]/98 p-3 shadow-2xl shadow-black/40 backdrop-blur-xl">
                           {services.map((service) => {
                             const loc = getLocalizedService(service, lang);
                             return (
@@ -115,12 +131,12 @@ export function Navbar() {
                                 key={service.slug}
                                 href={`/services/${service.slug}`}
                                 onClick={() => setServicesOpen(false)}
-                                className="rounded-xl px-3.5 py-2.5 transition-colors hover:bg-background"
+                                className="rounded-xl px-3.5 py-2.5 transition-colors hover:bg-white/5"
                               >
-                                <p className="text-[13.5px] font-semibold text-primary">
+                                <p className="text-[13.5px] font-semibold text-[#fffaf4]">
                                   {loc.title}
                                 </p>
-                                <p className="mt-0.5 line-clamp-1 text-xs text-muted">
+                                <p className="mt-0.5 line-clamp-1 text-xs text-[#e8dac9]/65">
                                   {loc.shortDescription}
                                 </p>
                               </Link>
@@ -141,32 +157,26 @@ export function Navbar() {
                 className={cn(
                   "relative py-1 text-[13.5px] font-medium transition-colors",
                   isActive
-                    ? "text-brand-dark"
-                    : "text-foreground/85 hover:text-brand-dark"
+                    ? "text-[#d7b57d]"
+                    : "text-[#f8f5ef]/85 hover:text-[#d7b57d]"
                 )}
               >
                 {label}
                 {isActive && (
-                  <span className="absolute inset-x-0 -bottom-1 h-[2px] bg-brand" />
+                  <span className="absolute inset-x-0 -bottom-1 h-[2px] bg-[#d7b57d]" />
                 )}
               </Link>
             );
           })}
         </nav>
 
-        {/* Right Actions: AR | EN Toggle + WhatsApp + Free Visit */}
+        {/* Right Actions: AR | EN Toggle + Outlined Glass WhatsApp + Gold Book Free Visit */}
         <div className="flex items-center gap-2 sm:gap-2.5">
-          {/* AR | EN Language Switcher Pill in Navbar */}
           <div
             dir="ltr"
             role="group"
             aria-label="Language switcher"
-            className={cn(
-              "inline-flex shrink-0 items-center rounded-full border p-0.5 text-[11px] font-semibold transition-colors duration-500",
-              isScrolled
-                ? "border-primary/25 bg-surface/80"
-                : "border-border bg-background"
-            )}
+            className="inline-flex shrink-0 items-center rounded-full border border-[#d7b57d]/30 bg-black/25 p-0.5 text-[11px] font-semibold"
           >
             <button
               type="button"
@@ -174,8 +184,8 @@ export function Navbar() {
               className={cn(
                 "cursor-pointer rounded-full px-2.5 py-1 transition-colors",
                 lang === "ar"
-                  ? "bg-primary text-[#fffdf9]"
-                  : "text-primary/70 hover:text-primary"
+                  ? "bg-[#d7b57d] text-[#1c1610]"
+                  : "text-[#f8f5ef]/75 hover:text-white"
               )}
             >
               AR
@@ -186,8 +196,8 @@ export function Navbar() {
               className={cn(
                 "cursor-pointer rounded-full px-2.5 py-1 transition-colors",
                 lang === "en"
-                  ? "bg-primary text-[#fffdf9]"
-                  : "text-primary/70 hover:text-primary"
+                  ? "bg-[#d7b57d] text-[#1c1610]"
+                  : "text-[#f8f5ef]/75 hover:text-white"
               )}
             >
               EN
@@ -198,18 +208,23 @@ export function Navbar() {
             href={getWhatsAppUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden items-center gap-1.5 rounded-full border border-primary/25 bg-surface/70 px-3.5 py-2 text-xs font-semibold tracking-[0.04em] text-primary transition-colors hover:border-primary hover:bg-surface lg:inline-flex"
+            className="hidden items-center gap-1.5 rounded-xl border border-white/20 bg-white/5 px-3.5 py-2 text-xs font-medium text-[#fffaf4] transition-colors hover:border-[#d7b57d]/60 hover:bg-white/10 lg:inline-flex"
           >
-            <MessageCircle className="h-3.5 w-3.5 text-[#25D366]" />
+            <MessageCircle className="h-3.5 w-3.5 text-brand" />
             <span>{t.whatsapp}</span>
           </a>
 
           <button
             type="button"
             onClick={() => openModal()}
-            className="hidden cursor-pointer items-center gap-1.5 rounded-[10px] bg-primary px-4 py-2.5 text-xs font-semibold tracking-[0.04em] text-[#fffdf9] transition-colors hover:bg-primary-hover lg:inline-flex"
+            className="hidden cursor-pointer items-center gap-1.5 rounded-xl bg-[#d7b57d] px-4 py-2.5 text-xs font-semibold text-[#1c1610] shadow-sm transition-colors hover:bg-[#e5c795] lg:inline-flex"
           >
-            <span>{t.freeVisit}</span>
+            <span>{t.bookFreeVisit}</span>
+            {isRTL ? (
+              <ArrowLeft className="h-3.5 w-3.5" />
+            ) : (
+              <ArrowRight className="h-3.5 w-3.5" />
+            )}
           </button>
 
           {/* Mobile Menu Trigger */}
@@ -218,7 +233,7 @@ export function Navbar() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label="Toggle navigation menu"
             aria-expanded={mobileOpen}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-primary/20 text-primary lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#d7b57d]/30 text-[#fffaf4] lg:hidden"
           >
             {mobileOpen ? (
               <X className="h-5 w-5" />
@@ -237,7 +252,7 @@ export function Navbar() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="overflow-hidden border-t border-border bg-surface lg:hidden"
+            className="overflow-hidden border-t border-[#d7b57d]/20 bg-[#1e1812] lg:hidden"
           >
             <Container className="py-5">
               <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
@@ -254,8 +269,8 @@ export function Navbar() {
                       className={cn(
                         "rounded-xl px-4 py-3 text-sm font-medium transition-colors",
                         isActive
-                          ? "bg-background text-brand-dark"
-                          : "text-primary hover:bg-background"
+                          ? "bg-white/10 text-[#d7b57d]"
+                          : "text-[#f8f5ef]/85 hover:bg-white/5"
                       )}
                     >
                       {t.nav[item.href] ?? item.label}
@@ -264,30 +279,35 @@ export function Navbar() {
                 })}
               </nav>
 
-              <div className="mt-5 space-y-2.5 border-t border-border pt-5">
+              <div className="mt-5 space-y-2.5 border-t border-white/10 pt-5">
                 <button
                   type="button"
                   onClick={() => {
                     setMobileOpen(false);
                     openModal();
                   }}
-                  className="inline-flex w-full items-center justify-center rounded-[10px] bg-primary py-2.5 text-xs font-semibold text-[#fffdf9]"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#d7b57d] py-2.5 text-xs font-semibold text-[#1c1610]"
                 >
-                  {t.bookFreeVisit}
+                  <span>{t.bookFreeVisit}</span>
+                  {isRTL ? (
+                    <ArrowLeft className="h-3.5 w-3.5" />
+                  ) : (
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  )}
                 </button>
                 <div className="grid grid-cols-2 gap-3">
                   <a
                     href={siteConfig.phoneHref}
-                    className="inline-flex items-center justify-center gap-2 rounded-full border border-primary py-2.5 text-xs font-semibold text-primary"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 py-2.5 text-xs font-semibold text-[#fffaf4]"
                   >
-                    <Phone className="h-3.5 w-3.5" />
+                    <Phone className="h-3.5 w-3.5 text-[#d7b57d]" />
                     <span>{t.callNow}</span>
                   </a>
                   <a
                     href={getWhatsAppUrl()}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] py-2.5 text-xs font-semibold text-white"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand py-2.5 text-xs font-semibold text-primary"
                   >
                     <MessageCircle className="h-3.5 w-3.5" />
                     <span>{t.whatsapp}</span>

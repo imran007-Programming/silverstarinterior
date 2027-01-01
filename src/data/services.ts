@@ -10,8 +10,7 @@ export const services: Service[] = [
     description:
       "Upgrade your home or office with ultra-durable Waterproof SPC Flooring. Engineered with a rigid stone-polymer core, SPC planks resist moisture, scratches, and heavy foot traffic—installed cleanly over existing tiles in just 1–2 days.",
     icon: "Layers",
-    image:
-      "/working sample/spc-grey-oak-living-room.jpeg",
+    image: "/working sample/spc-grey-oak-living-room.jpeg",
     features: [
       "100% waterproof rigid SPC core",
       "Scratch, termite & stain resistant",
@@ -31,7 +30,7 @@ export const services: Service[] = [
     title: "Floor Carpet",
     shortTitle: "Floor Carpet",
     shortDescription:
-      "Plush wall-to-wall residential carpets, Majlis rugs, mosque carpets, and heavy-duty commercial carpet tiles fitted with precision.",
+      "Plush wall-to-wall residential carpets, Majlis rugs, staircase carpets, and heavy-duty commercial carpet tiles fitted with precision.",
     description:
       "Bring warmth, comfort, and sound insulation to every step. We supply and install soft wall-to-wall bedroom carpets, luxury Majlis carpets, and durable office carpet tiles with high-density acoustic underlay.",
     icon: "LayoutGrid",
@@ -51,26 +50,49 @@ export const services: Service[] = [
     turnaround: "1–2 Days",
   },
   {
+    slug: "mosjid-carpet",
+    title: "Mosjid Carpet",
+    shortTitle: "Mosjid Carpet",
+    shortDescription:
+      "High-density cushioned mosque & prayer hall carpets with aligned saf lines, mihrab borders, and durable anti-static Turkish fibers.",
+    description:
+      "We supply and professionally install premium Mosjid carpets engineered for daily prayers and high foot traffic. Featuring thick orthopedic cushioning, clear prayer row alignment, and stain-resistant Turkish & Belgian weaves.",
+    icon: "Landmark",
+    image: "/masjid_carpets/Gemini_Generated_Image_29d663bab266031b.jpeg",
+    features: [
+      "Aligned prayer rows (Saf) & classic Mihrab borders",
+      "Thick high-density cushioned acoustic underlay",
+      "Heavy-duty anti-static & easy-vacuum fibers",
+      "Precision laser cutting around pillars & niches",
+    ],
+    benefits: [
+      "Superior knee and foot comfort during long prayers",
+      "Maintains rich color and pile height under daily use",
+      "Available for mosques, home prayer rooms & Majlis",
+    ],
+    startingPrice: "Free Quote",
+    turnaround: "2–4 Days",
+  },
+  {
     slug: "curtains",
     title: "Curtains",
     shortTitle: "Curtains",
     shortDescription:
-      "Custom-stitched thermal blackout curtains, airy sheer wave drapes, motorized ceiling tracks, and modern window blinds.",
+      "Custom-stitched thermal blackout curtains, remote control motorized curtains, airy sheer wave drapes, and modern wooden blinds.",
     description:
-      "Control sunlight, heat, and privacy with tailored floor-to-ceiling curtains. From hotel-style double-layer wave curtains to motorized tracks and blackout bedroom drapes, we measure, tailor, and install everything smoothly.",
+      "Control sunlight, heat, and privacy effortlessly with tailored floor-to-ceiling curtains and remote control motorized tracks. From hotel-style double-layer wave curtains to smart motorized drapes and wooden blinds, we measure, tailor, and install everything smoothly.",
     icon: "Blinds",
-    image:
-      "/working sample/curtains-warm-beige-wave.jpeg",
+    image: "/working sample/curtains-warm-beige-wave.jpeg",
     features: [
-      "100% thermal blackout & sheer fabrics",
+      "Remote control & smart motorized curtain tracks",
+      "100% thermal blackout & sheer wave fabrics",
       "Ripple-fold wave & classic pinch pleat",
-      "Manual & motorized concealed ceiling tracks",
-      "Precision laser measurement & installation",
+      "Precision laser measurement & wooden blinds",
     ],
     benefits: [
+      "Open & close tall curtains effortlessly via remote control",
       "Blocks harsh sunlight and lowers indoor cooling costs",
-      "Custom-stitched to your exact window and ceiling height",
-      "Smooth, silent heavy-duty track hardware",
+      "Smooth, silent heavy-duty manual & motorized tracks",
     ],
     startingPrice: "Free Quote",
     turnaround: "2–4 Days",
@@ -84,8 +106,7 @@ export const services: Service[] = [
     description:
       "Create an inviting, regal gathering space with custom-made Arabic Majlis sofas. Whether you prefer classic low floor Majlis seating with embroidered cushions or elevated luxury wooden-frame Majlis sets, we tailor every detail to your room.",
     icon: "Crown",
-    image:
-      "/working sample/arabic-majlis-u-shape-villa.jpeg",
+    image: "/working sample/arabic-majlis-u-shape-villa.jpeg",
     features: [
       "Custom U-shape & L-shape Majlis layouts",
       "High-density long-lasting orthopedic foam",
@@ -107,11 +128,11 @@ export const services: Service[] = [
     shortDescription:
       "Made-to-order contemporary L-shape, modular, sectional, and living room sofas handcrafted with solid wood frames and stain-resistant upholstery.",
     description:
-      "Design the centerpiece of your living room with a brand-new modern sofa tailored to your exact space and color palette. We craft sleek sectionals, plush tufted sofas, and compact apartment sets using kiln-dried hardwood frames and premium fabrics.",
+      "Design the centerpiece of your living room with a brand-new modern sofa tailored to your exact space and color palette. We craft sleek sectionals, plush curved sofas, and compact apartment sets using kiln-dried hardwood frames and premium fabrics.",
     icon: "Sofa",
     image: "/working sample/modern-sofa-sculpted-beige-curved.jpeg",
     features: [
-      "Custom L-shape, U-shape & 3+2+1 sofa sets",
+      "Custom L-shape, U-shape & curved sofa sets",
       "Kiln-dried solid wood structural frames",
       "Bouclé, linen, velvet & easy-clean fabrics",
       "Ergonomic pocket-spring & soft foam seating",
@@ -125,6 +146,30 @@ export const services: Service[] = [
     turnaround: "5–7 Days",
   },
   {
+    slug: "bed",
+    title: "Custom Bed",
+    shortTitle: "Custom Bed",
+    shortDescription:
+      "Custom-made upholstered beds, tall fluted headboards, velvet bed frames, LED accent beds, and matching nightstands tailored to your bedroom.",
+    description:
+      "Transform your bedroom into a luxury hotel suite with a custom-crafted bed built to your exact mattress size and fabric choice. We build solid wood upholstered frames, floor-to-ceiling padded headboards, and kids' beds with matching side tables.",
+    icon: "BedDouble",
+    image: "/working sample/bed-tall-headboard-grey.jpeg",
+    features: [
+      "King, Queen & custom-size solid wood frames",
+      "Tall vertical fluted & tufted headboards",
+      "Soft velvet, bouclé & linen upholstery options",
+      "Optional hydraulic storage & warm LED accents",
+    ],
+    benefits: [
+      "Matched perfectly to your bedroom curtains & flooring",
+      "Sturdy squeak-free reinforced hardwood structure",
+      "Delivered and assembled cleanly right in your bedroom",
+    ],
+    startingPrice: "Free Quote",
+    turnaround: "4–6 Days",
+  },
+  {
     slug: "artificial-grass-carpet",
     title: "Artificial Grass Carpet",
     shortTitle: "Artificial Grass Carpet",
@@ -133,8 +178,7 @@ export const services: Service[] = [
     description:
       "Enjoy a lush, evergreen lawn all year round without watering or mowing. Our multi-tone UV-resistant artificial grass carpets stay soft, cool, and vibrant under harsh sun—perfect for balconies, villa yards, poolside decks, and rooftops.",
     icon: "Sprout",
-    image:
-      "/working sample/artificial-grass-villa-courtyard.jpeg",
+    image: "/working sample/artificial-grass-villa-courtyard.jpeg",
     features: [
       "UV-stabilized fade-resistant lush fibers",
       "20mm to 50mm realistic pile heights",
@@ -150,26 +194,25 @@ export const services: Service[] = [
     turnaround: "1–2 Days",
   },
   {
-    slug: "kitchen-cabinet",
-    title: "Kitchen Cabinet",
-    shortTitle: "Kitchen Cabinet",
+    slug: "cabinet",
+    title: "Cabinet",
+    shortTitle: "Cabinet",
     shortDescription:
-      "Custom modular kitchen cabinets, soft-close drawers, waterproof carcasses, acrylic/matte finishes, and smart pantry storage solutions.",
+      "Custom floor-to-ceiling cabinets, wardrobes, kitchen cabinets, glass-door LED units, soft-close drawers, and smart storage solutions.",
     description:
-      "Maximize storage and style with bespoke kitchen cabinetry built for daily cooking. We design, fabricate, and install moisture-resistant wooden and aluminum kitchen cabinets with German soft-close hinges, sleek matte or high-gloss shutters, and under-cabinet LED lighting.",
+      "Maximize storage and style across bedrooms, dressing rooms, kitchens, and halls with bespoke cabinets built to your exact wall dimensions. We fabricate moisture-resistant wooden and aluminum cabinets with soft-close hinges, matte or glass shutters, and warm LED lighting.",
     icon: "PanelTop",
-    image:
-      "/working sample/kitchen-cabinet-matte-white-full-height.jpeg",
+    image: "/working sample/kitchen-cabinet-matte-white-full-height.jpeg",
     features: [
-      "Moisture & heat-resistant cabinet carcasses",
+      "Full-height wardrobes, dressing & kitchen cabinets",
       "Soft-close hinges & smooth drawer channels",
-      "Matte, high-gloss acrylic & woodgrain doors",
-      "Corner carousels, pull-outs & pantry units",
+      "Matte, high-gloss acrylic & tinted glass doors",
+      "Built-in shelves, pull-outs & warm LED lighting",
     ],
     benefits: [
-      "Custom-planned to optimize every inch of your kitchen",
-      "Easy-to-wipe surfaces resistant to steam and grease",
-      "Complete installation including handles & LED strip lighting",
+      "Custom-planned to optimize every inch of wall space",
+      "Easy-to-wipe durable surfaces built for daily use",
+      "Complete installation including handles & LED strips",
     ],
     startingPrice: "Free Quote",
     turnaround: "7–10 Days",
@@ -179,7 +222,7 @@ export const services: Service[] = [
     title: "Wallpaper",
     shortTitle: "Wallpaper",
     shortDescription:
-      "Seamless 3D, textured linen, luxury vinyl, and custom mural wallpaper supply & installation with invisible joints.",
+      "Seamless 3D, textured linen, luxury vinyl, marble panels, and custom mural wallpaper supply & installation with invisible joints.",
     description:
       "Transform bedrooms, halls, offices, and accent walls in a single day. We offer hundreds of washable European and Korean wallpaper collections—including subtle linen textures, marble effects, geometric designs, and kids' murals—installed bubble-free.",
     icon: "Wallpaper",

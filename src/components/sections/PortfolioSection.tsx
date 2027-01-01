@@ -2,13 +2,12 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { FadeIn } from "@/components/animations/FadeIn";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
-import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { EditorialLink } from "@/components/ui/EditorialLink";
 import { ProjectCard } from "@/components/ui/ProjectCard";
 import { Section } from "@/components/ui/Section";
-import { SectionHeader } from "@/components/ui/SectionHeader";
 import { projectCategories, projects } from "@/data/projects";
 import { translateCategory, uiText } from "@/data/translations";
 import { cn } from "@/lib/cn";
@@ -26,25 +25,38 @@ export function PortfolioSection({
   showViewAll = false,
   variant = "light",
 }: PortfolioSectionProps) {
-  const { lang, isRTL } = useLanguage();
+  const { lang } = useLanguage();
   const t = uiText[lang].portfolio;
   const [activeCategory, setActiveCategory] = useState<string>("All");
 
   const filtered =
-    activeCategory === "All"
-      ? projects
-      : projects.filter((project) => project.category === activeCategory);
+    showFilter && activeCategory !== "All"
+      ? projects.filter((project) => project.category === activeCategory)
+      : projects;
 
   const displayed = limit ? filtered.slice(0, limit) : filtered;
 
   return (
     <Section id="portfolio" variant={variant}>
       <Container>
-        <SectionHeader
-          eyebrow={t.eyebrow}
-          title={t.title}
-          description={t.description}
-        />
+        <FadeIn className="mb-10 lg:mb-12">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-dark">
+            {t.eyebrow}
+          </p>
+          <div className="mt-2 flex flex-col justify-between gap-4 sm:flex-row sm:items-baseline">
+            <h2 className="text-3xl font-semibold tracking-[-0.03em] text-primary sm:text-5xl">
+              {t.title}
+            </h2>
+            {showViewAll && (
+              <div className="shrink-0">
+                <EditorialLink href="/portfolio">{t.viewFull}</EditorialLink>
+              </div>
+            )}
+          </div>
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+            {t.description}
+          </p>
+        </FadeIn>
 
         {showFilter && (
           <div className="mb-10 flex flex-wrap items-center justify-center gap-2">
@@ -89,19 +101,6 @@ export function PortfolioSection({
             ))}
           </AnimatePresence>
         </motion.div>
-
-        {showViewAll && (
-          <div className="mt-12 text-center">
-            <Button href="/portfolio" variant="outline" size="lg">
-              <span>{t.viewFull}</span>
-              {isRTL ? (
-                <ArrowLeft className="h-4 w-4" />
-              ) : (
-                <ArrowRight className="h-4 w-4" />
-              )}
-            </Button>
-          </div>
-        )}
       </Container>
     </Section>
   );

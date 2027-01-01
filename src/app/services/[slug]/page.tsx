@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { MosjidCarpetPageClient } from "@/components/pages/MosjidCarpetPageClient";
 import { ServiceDetailClient } from "@/components/pages/ServiceDetailClient";
 import { getServiceBySlug, services } from "@/data/services";
 
@@ -32,6 +33,10 @@ export default async function ServiceDetailPage({
 
   if (!service) {
     notFound();
+  }
+
+  if (service.slug === "mosjid-carpet") {
+    return <MosjidCarpetPageClient />;
   }
 
   return <ServiceDetailClient service={service} />;

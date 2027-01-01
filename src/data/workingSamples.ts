@@ -12,11 +12,13 @@ export const workingSampleCategories = [
   "All",
   "Waterproof Floor SPC",
   "Floor Carpet",
+  "Mosjid Carpet",
   "Curtains",
   "Arabic Majlis Sofa",
   "New Modern Sofa",
+  "Custom Bed",
   "Artificial Grass Carpet",
-  "Kitchen Cabinet",
+  "Cabinet",
   "Wallpaper",
 ] as const;
 
@@ -179,7 +181,75 @@ export const workingSamples: WorkingSample[] = [
       "موكيت كحلي داكن للممرات التجارية مصمم لتحمل الحركة اليومية الكثيفة.",
   },
 
-  // Curtains (6 samples)
+  // Mosjid Carpet (6 samples)
+  {
+    id: "ws-54",
+    title: "Grand Mosque Emerald & Gold Saf Carpet",
+    titleAr: "سجاد مسجد فاخر باللون الأخضر الزمردي والذهبي",
+    category: "Mosjid Carpet",
+    image: "/masjid_carpets/Gemini_Generated_Image_29d663bab266031b.jpeg",
+    caption:
+      "Full prayer hall emerald-green Turkish mosque carpet with aligned gold saf lines and cushioned underlay.",
+    captionAr:
+      "سجاد مسجد تركي فاخر باللون الأخضر الزمردي مع خطوط صفوف ذهبية متراصة ولباد مبطن.",
+  },
+  {
+    id: "ws-55",
+    title: "Aligned Saf & Mihrab Prayer Hall Carpet",
+    titleAr: "سجاد مساجد بصفوف متراصة وإطارات محراب",
+    category: "Mosjid Carpet",
+    image: "/masjid_carpets/Gemini_Generated12.jpeg",
+    caption:
+      "Symmetrical prayer hall installation featuring crisp floral gold saf borders facing the mihrab.",
+    captionAr:
+      "تركيب متناسق لقاعة الصلاة بإطارات صفوف ذهبية مزخرفة باتجاه المحراب.",
+  },
+  {
+    id: "ws-56",
+    title: "Emerald, Burgundy & Navy Mosjid Carpet Rolls",
+    titleAr: "تشكيلة رولات سجاد المساجد الأخضر والعنابي والكحلي",
+    category: "Mosjid Carpet",
+    image: "/masjid_carpets/Gemini_Generated_56.jpeg",
+    caption:
+      "Imported anti-static Turkish & Belgian mosque carpet rolls in emerald green, burgundy, and royal blue.",
+    captionAr:
+      "رولات سجاد مساجد تركية وبلجيكية مضادة للكهرباء الساكنة بألوان الأخضر والعنابي والأزرق الملكي.",
+  },
+  {
+    id: "ws-57",
+    title: "Plush Orthopedic Velvet Mosjid Carpet Weave",
+    titleAr: "نسيج سجاد مساجد مخملي مبطن عالي الكثافة",
+    category: "Mosjid Carpet",
+    image: "/masjid_carpets/Gemini_Generated.jpeg",
+    caption:
+      "Close-up of thick orthopedic velvet pile with intricate gold geometric saf border weaving.",
+    captionAr:
+      "لقطة مقربة للوبر المخملي الطبي السميك مع نسج زخرفي ذهبي متقن لخطوط الصفوف.",
+  },
+  {
+    id: "ws-46",
+    title: "Gold-Border Cushioned Mosjid & Prayer Hall Carpet",
+    titleAr: "سجاد مساجد وقاعات صلاة مبطن بإطار ذهبي",
+    category: "Mosjid Carpet",
+    image: "/working sample/floor-carpet-gold-border-corridor.jpeg",
+    caption:
+      "High-density cream prayer hall carpet with crisp gold border alignment and thick underlay.",
+    captionAr:
+      "سجاد قاعات صلاة كريمي عالي الكثافة بإطار ذهبي متقن وطبقة لباد سميكة مريحة.",
+  },
+  {
+    id: "ws-47",
+    title: "Classic Burgundy Floral Mosjid Carpet Roll",
+    titleAr: "سجاد مساجد كلاسيكي عنابي بنقشة فاخرة",
+    category: "Mosjid Carpet",
+    image: "/working sample/floor-carpet-red-floral-roll.jpeg",
+    caption:
+      "Heavy-duty Turkish woven mosque carpet roll engineered for daily prayers and easy maintenance.",
+    captionAr:
+      "رول سجاد مساجد تركي منسوج شديد التحمل مصمم للصلوات اليومية وسهولة التنظيف.",
+  },
+
+  // Curtains (8 samples — including Remote Control Motorized Curtains)
   {
     id: "ws-15",
     title: "Floor-to-Ceiling Warm Beige Wave Curtains",
@@ -190,6 +260,28 @@ export const workingSamples: WorkingSample[] = [
       "Concealed ceiling track with uniform ripple-fold blackout curtains in a modern living room.",
     captionAr:
       "مسار سقف مخفي مع ستائر بلاك أوت بتموجات ويف متناسقة في صالة معيشة عصرية.",
+  },
+  {
+    id: "ws-48",
+    title: "Remote Control Motorized Double-Window Curtains",
+    titleAr: "ستائر كهربائية بالريموت كنترول لنوافذ واسعة",
+    category: "Curtains",
+    image: "/working sample/curtains-grey-wave-double-window.jpeg",
+    caption:
+      "Silent remote-control motorized ceiling track wave curtains tailored for wide villa halls.",
+    captionAr:
+      "ستائر ويف بمسار سقف كهربائي صامت يعمل بالريموت كنترول مفصلة للصالات الواسعة.",
+  },
+  {
+    id: "ws-49",
+    title: "Remote Control Smart Motorized Wave Curtains",
+    titleAr: "ستائر ويف ذكية تعمل بالريموت كنترول",
+    category: "Curtains",
+    image: "/working sample/curtains-light-grey-tall-wave.jpeg",
+    caption:
+      "Smooth one-touch remote control motorized blackout drapes with hidden ceiling pelmet.",
+    captionAr:
+      "ستائر بلاك أوت كهربائية سلسة تعمل بضغطة زر عبر الريموت كنترول مع مجرى سقف مخفي.",
   },
   {
     id: "ws-16",
@@ -372,6 +464,52 @@ export const workingSamples: WorkingSample[] = [
       "كنب زاوية كريمي مفصل مع كراسي دائرية متناسقة مع ستائر بيج أنيقة.",
   },
 
+  // Bed (4 real custom upholstered bed samples)
+  {
+    id: "ws-50",
+    title: "Tall Vertical-Fluted Headboard Bed",
+    titleAr: "سرير تفصيل بلوح رأسي طويل مضلع",
+    category: "Custom Bed",
+    image: "/working sample/bed-tall-headboard-grey.jpeg",
+    caption:
+      "Custom king-size upholstered bed with floor-to-ceiling vertical fluted headboard and nightstands.",
+    captionAr:
+      "سرير تفصيل مقاس كينج منجد مع لوح رأسي عمودي مضلع وطاولات جانبية مطابقة.",
+  },
+  {
+    id: "ws-51",
+    title: "Custom Grey Velvet Curved Headboard Bed",
+    titleAr: "سرير منجد تفصيل بالمخمل الرمادي",
+    category: "Custom Bed",
+    image: "/working sample/bed-grey-velvet-curved.jpeg",
+    caption:
+      "Handcrafted upholstered bed frame with piped curved headboard in soft grey velvet.",
+    captionAr:
+      "هيكل سرير منجد يدوياً بلوح رأسي منحني محدد بالمخمل الرمادي الناعم.",
+  },
+  {
+    id: "ws-52",
+    title: "Modern White Upholstered Bed Frame",
+    titleAr: "سرير عصري منجد باللون الأبيض",
+    category: "Custom Bed",
+    image: "/working sample/bed-white-upholstered.jpeg",
+    caption:
+      "Crisp white cushioned platform bed frame built with solid wood base and rounded edges.",
+    captionAr:
+      "سرير عصري مبطن باللون الأبيض الناصع بقاعدة خشب صلب وحواف دائرية آمنة.",
+  },
+  {
+    id: "ws-53",
+    title: "Cream Upholstered Bed with LED Headboard",
+    titleAr: "سرير كريمي منجد مع إضاءة LED جانبية",
+    category: "Custom Bed",
+    image: "/working sample/bed-cream-upholstered-led.jpeg",
+    caption:
+      "Custom cream fabric bed frame featuring integrated vertical ambient LED headboard accents.",
+    captionAr:
+      "سرير تفصيل بقماش كريمي فاخر مع إضاءة LED عمودية مدمجة في اللوح الرأسي.",
+  },
+
   // Artificial Grass Carpet (5 samples)
   {
     id: "ws-32",
@@ -429,12 +567,12 @@ export const workingSamples: WorkingSample[] = [
       "جلسة حديقة مسائية تجمع بين جدران العشب الصناعي وألواح الخشب المضلعة والإضاءة الدافئة.",
   },
 
-  // Kitchen Cabinet (4 samples)
+  // Cabinet (4 samples)
   {
     id: "ws-37",
     title: "Full-Height Custom Matte White Cabinets",
     titleAr: "خزائن بيضاء مطفية تفصيل من الأرض للسقف",
-    category: "Kitchen Cabinet",
+    category: "Cabinet",
     image: "/working sample/kitchen-cabinet-matte-white-full-height.jpeg",
     caption:
       "Floor-to-ceiling custom cabinetry with sleek brushed handles and recessed lighting.",
@@ -445,7 +583,7 @@ export const workingSamples: WorkingSample[] = [
     id: "ws-38",
     title: "Matte White 5-Door Custom Cabinetry",
     titleAr: "خزانة بيضاء مطفية 5 أبواب تفصيل مع أدراج",
-    category: "Kitchen Cabinet",
+    category: "Cabinet",
     image: "/working sample/kitchen-cabinet-matte-white-5-door.jpeg",
     caption:
       "Clean modern built-in storage cabinets with center soft-close drawers and silver handles.",
@@ -456,7 +594,7 @@ export const workingSamples: WorkingSample[] = [
     id: "ws-39",
     title: "Glass-Door Illuminated Cabinet Unit",
     titleAr: "خزانة بأبواب زجاجية وإضاءة LED داخلية",
-    category: "Kitchen Cabinet",
+    category: "Cabinet",
     image: "/working sample/kitchen-cabinet-glass-door-led-wardrobe.jpeg",
     caption:
       "Custom tinted glass-door wooden shelving cabinet with integrated warm vertical LED strips.",
@@ -467,7 +605,7 @@ export const workingSamples: WorkingSample[] = [
     id: "ws-40",
     title: "Taupe Matte L-Shape Custom Cabinets",
     titleAr: "خزائن تفصيل حرف L باللون الرمادي الدافئ المطفي",
-    category: "Kitchen Cabinet",
+    category: "Cabinet",
     image: "/working sample/kitchen-cabinet-taupe-l-shape-wardrobe.jpeg",
     caption:
       "Floor-to-ceiling matte taupe corner cabinetry maximizing vertical storage space.",

@@ -7,12 +7,15 @@ import type {
 } from "@/types/service";
 
 export const siteConfig = {
-  name: "SilverStore Decor",
-  tagline: "Premium Home & Office Interior Services",
+  name: "Silver Star Interior",
+  siteUrl: "https://silverstarinterior.silverstarqatar.workers.dev",
+  tagline: "Premium Home, Mosque & Office Interior Services in Qatar",
   description:
-    "Transforming villas, apartments, and offices with Waterproof Floor SPC, Floor Carpet, Curtains, Arabic Majlis Sofa, New Modern Sofa, Artificial Grass Carpet, Kitchen Cabinets, and Wallpaper.",
+    "Transforming villas, apartments, mosques, and offices with Waterproof Floor SPC, Floor Carpet, Mosjid Carpet, Curtains, Arabic Majlis Sofa, New Modern Sofa, Custom Bed, Artificial Grass Carpet, Cabinet, and Wallpaper.",
   phoneDisplay: "+974 7758 5837",
   phoneHref: "tel:+97477585837",
+  secondaryPhoneDisplay: "+974 6663 1614",
+  secondaryPhoneHref: "tel:+97466631614",
   whatsappNumber: "97477585837",
   whatsappMessage:
     "Hello! I would like to book a free site inspection and get a quote for home decor services.",
@@ -31,7 +34,7 @@ export function getWhatsAppUrl(customMessage?: string) {
 }
 
 export const stats: StatItem[] = [
-  { value: "5+", label: "Years of Craftsmanship" },
+  { value: "10+", label: "Years of Craftsmanship" },
   { value: "1,200+", label: "Spaces Transformed" },
   { value: "100%", label: "Transparent Pricing" },
   { value: "24h", label: "Fast Site Inspection" },

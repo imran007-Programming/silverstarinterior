@@ -10,11 +10,13 @@ export const projectCategories = [
   "All",
   "Waterproof Floor SPC",
   "Floor Carpet",
+  "Mosjid Carpet",
   "Curtains",
   "Arabic Majlis Sofa",
   "New Modern Sofa",
+  "Custom Bed",
   "Artificial Grass Carpet",
-  "Kitchen Cabinet",
+  "Cabinet",
   "Wallpaper",
 ] as const;
 
@@ -34,29 +36,42 @@ export const projects: BilingualProject[] = [
   },
   {
     id: "p2",
-    title: "Plush Wall-to-Wall Bedroom Carpet",
-    titleAr: "سجاد وموكيت فاخر كامل لغرف النوم",
+    title: "Plush Wall-to-Wall Staircase Carpet",
+    titleAr: "سجاد وموكيت فاخر كامل للدرج",
     category: "Floor Carpet",
     location: "Al Waab Villa",
     locationAr: "فيلا الوعب",
     image: "/working sample/floor-carpet-plush-beige-staircase-wide.jpeg",
     summary:
-      "Soft cream velvet-pile carpet installed across master suite and family hallway with dense underlay.",
+      "Soft cream velvet-pile carpet installed across villa staircase and hallway with dense underlay.",
     summaryAr:
-      "موكيت مخملي ناعم باللون الكريمي تم تركيبه في الجناح الرئيسي والممر العائلي مع لباد عالي الكثافة.",
+      "موكيت مخملي ناعم باللون الكريمي تم تركيبه على درج الفيلا والممر مع لباد عالي الكثافة.",
+  },
+  {
+    id: "p9",
+    title: "Gold-Border Cushioned Mosjid Carpet",
+    titleAr: "سجاد مساجد مبطن بإطار ذهبي",
+    category: "Mosjid Carpet",
+    location: "Al Wakrah Prayer Hall",
+    locationAr: "قاعة صلاة الوكرة",
+    image: "/masjid_carpets/Gemini_Generated12.jpeg",
+    summary:
+      "High-density cushioned prayer hall carpet with crisp gold border alignment and thick underlay.",
+    summaryAr:
+      "سجاد قاعة صلاة مبطن عالي الكثافة بإطار ذهبي دقيق وطبقة لباد سميكة مريحة.",
   },
   {
     id: "p3",
-    title: "Floor-to-Ceiling Wave Blackout Curtains",
-    titleAr: "ستائر بلاك أوت ويف من السقف إلى الأرض",
+    title: "Remote Control Motorized Wave Curtains",
+    titleAr: "ستائر ويف كهربائية بالريموت كنترول",
     category: "Curtains",
     location: "The Pearl Apartment",
     locationAr: "شقة اللؤلؤة",
-    image: "/working sample/curtains-beige-symmetrical-tieback.jpeg",
+    image: "/working sample/curtains-grey-wave-double-window.jpeg",
     summary:
-      "Double-track motorized sheer and thermal blackout curtains tailored for panoramic living room windows.",
+      "Double-track remote control motorized sheer and thermal blackout curtains tailored for wide windows.",
     summaryAr:
-      "ستائر شيفون وبلاك أوت عازلة للحرارة بمسار مزدوج كهربائي مفصلة لنوافذ الصالة البانورامية.",
+      "ستائر شيفون وبلاك أوت عازلة للحرارة بمسار كهربائي يعمل بالريموت كنترول مفصلة للنوافذ الواسعة.",
   },
   {
     id: "p4",
@@ -73,16 +88,29 @@ export const projects: BilingualProject[] = [
   },
   {
     id: "p5",
-    title: "Bespoke L-Shape Modern Living Sofa",
-    titleAr: "كنب مودرن تفصيل حرف L لغرفة المعيشة",
+    title: "Bespoke Modern Living Room Sofa",
+    titleAr: "كنب مودرن تفصيل لغرفة المعيشة",
     category: "New Modern Sofa",
     location: "Al Duhail",
     locationAr: "الدحيل",
     image: "/working sample/modern-sofa-sage-green-long.jpeg",
     summary:
-      "Handcrafted contemporary L-shape sectional in stain-resistant linen upholstery with solid wood frame.",
+      "Handcrafted contemporary modern sofa in stain-resistant textured upholstery with solid wood frame.",
     summaryAr:
-      "كنب زاوية عصري حرف L مصنوع يدوياً بقماش كتان مقاوم للبقع وهيكل من الخشب الصلب.",
+      "كنب عصري مصنوع يدوياً بقماش مقاوم للبقع وهيكل من الخشب الصلب.",
+  },
+  {
+    id: "p10",
+    title: "Tall Fluted Headboard Custom Bed",
+    titleAr: "سرير تفصيل بلوح رأسي طويل مضلع",
+    category: "Custom Bed",
+    location: "Lusail Villa",
+    locationAr: "فيلا لوسيل",
+    image: "/working sample/bed-tall-headboard-grey.jpeg",
+    summary:
+      "Custom king-size upholstered bed with floor-to-ceiling vertical fluted headboard and matching nightstands.",
+    summaryAr:
+      "سرير تفصيل مقاس كينج منجد مع لوح رأسي مضلع وطاولات جانبية مطابقة.",
   },
   {
     id: "p6",
@@ -99,28 +127,28 @@ export const projects: BilingualProject[] = [
   },
   {
     id: "p7",
-    title: "Matte Sand & Oak Modular Kitchen Cabinets",
-    titleAr: "خزائن مطابخ عصرية بلون رملي مطفي وخشب البلوط",
-    category: "Kitchen Cabinet",
+    title: "Matte White Full-Height Custom Cabinets",
+    titleAr: "خزائن بيضاء مطفية تفصيل من الأرض للسقف",
+    category: "Cabinet",
     location: "Msheireb Residence",
     locationAr: "سكن مشيرب",
     image: "/working sample/kitchen-cabinet-matte-white-full-height.jpeg",
     summary:
-      "Moisture-resistant custom kitchen cabinetry with soft-close drawers, tall pantry, and warm LED lighting.",
+      "Custom floor-to-ceiling matte white cabinets with soft-close drawers and sleek brushed handles.",
     summaryAr:
-      "خزائن مطابخ تفصيل مقاومة للرطوبة مع أدراج إغلاق هادئ (سوفت كلوز) وخزانة مؤن طويلة وإضاءة LED دافئة.",
+      "خزائن تفصيل بيضاء مطفية من الأرض للسقف مع أدراج إغلاق هادئ ومقابض أنيقة.",
   },
   {
     id: "p8",
-    title: "Textured Linen Feature Wall Wallpaper",
-    titleAr: "ورق جدران بملمس الكتان لجدار الديكور",
+    title: "3D Natural Stone Feature Wall Wallpaper",
+    titleAr: "ورق جدران حجري ثلاثي الأبعاد لجدار الديكور",
     category: "Wallpaper",
     location: "Doha Residence",
     locationAr: "سكن الدوحة",
     image: "/working sample/wallpaper-3d-stone-corner-wall.jpeg",
     summary:
-      "Washable Italian textured vinyl wallpaper installed seamlessly across master bedroom feature walls.",
+      "Washable 3D textured stone wallpaper installed seamlessly across full feature walls.",
     summaryAr:
-      "ورق جدران فينيل إيطالي بملمس بارز قابل للغسل تم تركيبه بسلاسة على جدران غرفة النوم الرئيسية.",
+      "ورق جدران ثلاثي الأبعاد بنقشة الحجر قابل للغسل تم تركيبه بسلاسة على كامل جدران الديكور.",
   },
 ];

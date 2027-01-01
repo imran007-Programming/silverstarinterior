@@ -73,14 +73,24 @@ export function LocationMapSection() {
                 </p>
 
                 <div className="mt-5 space-y-2 text-sm">
-                  <a
-                    href={siteConfig.phoneHref}
-                    dir="ltr"
-                    className="inline-flex items-center gap-2 font-semibold text-primary hover:text-secondary"
-                  >
-                    <Phone className="h-4 w-4 text-brand" />
-                    <span>{siteConfig.phoneDisplay}</span>
-                  </a>
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                    <a
+                      href={siteConfig.phoneHref}
+                      dir="ltr"
+                      className="inline-flex items-center gap-2 font-semibold text-primary hover:text-secondary"
+                    >
+                      <Phone className="h-4 w-4 text-brand" />
+                      <span>{siteConfig.phoneDisplay}</span>
+                    </a>
+                    <a
+                      href={siteConfig.secondaryPhoneHref}
+                      dir="ltr"
+                      className="inline-flex items-center gap-2 font-semibold text-primary/85 hover:text-secondary"
+                    >
+                      <Phone className="h-4 w-4 text-brand" />
+                      <span>{siteConfig.secondaryPhoneDisplay}</span>
+                    </a>
+                  </div>
                   <p className="text-xs text-muted">{t.workingHours}</p>
                 </div>
 
@@ -98,7 +108,7 @@ export function LocationMapSection() {
                   rel="noopener noreferrer"
                   className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-primary/35 px-5 py-3 text-xs font-semibold text-primary transition-colors hover:border-primary hover:bg-primary hover:text-[#fffdf9]"
                 >
-                  <MessageCircle className="h-4 w-4 text-[#25D366]" />
+                  <MessageCircle className="h-4 w-4 text-brand-dark" />
                   <span>{loc.whatsappBtn}</span>
                 </a>
               </div>

@@ -40,7 +40,7 @@ export function EditorialLink({
         className={classes}
       >
         <span>{children}</span>
-        <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:scale-115" />
       </a>
     );
   }

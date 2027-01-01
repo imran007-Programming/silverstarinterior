@@ -26,9 +26,9 @@ export function AboutPageClient() {
       <Section variant="muted">
         <Container>
           <FadeIn className="grid grid-cols-2 gap-6 sm:grid-cols-4">
-            {t.pages.stats.map((stat) => (
+            {t.pages.stats.map((stat, idx) => (
               <div
-                key={stat.label}
+                key={idx}
                 className="rounded-2xl border border-border bg-white p-6 text-center shadow-sm"
               >
                 <p className="text-3xl font-bold text-brand-dark sm:text-4xl">

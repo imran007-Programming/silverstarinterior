@@ -1,6 +1,8 @@
 export type IconName =
   | "Armchair"
   | "Sofa"
+  | "BedDouble"
+  | "Landmark"
   | "Crown"
   | "Blinds"
   | "Tv"
