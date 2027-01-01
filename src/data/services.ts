@@ -10,7 +10,7 @@ export const services: Service[] = [
     description:
       "Upgrade your home or office with ultra-durable Waterproof SPC Flooring. Engineered with a rigid stone-polymer core, SPC planks resist moisture, scratches, and heavy foot traffic—installed cleanly over existing tiles in just 1–2 days.",
     icon: "Layers",
-    image: "/working sample/spc-grey-oak-living-room.jpeg",
+    image: "/floor/1798734472405.jpg.jpeg",
     features: [
       "100% waterproof rigid SPC core",
       "Scratch, termite & stain resistant",
@@ -34,7 +34,7 @@ export const services: Service[] = [
     description:
       "Bring warmth, comfort, and sound insulation to every step. We supply and install soft wall-to-wall bedroom carpets, luxury Majlis carpets, and durable office carpet tiles with high-density acoustic underlay.",
     icon: "LayoutGrid",
-    image: "/working sample/floor-carpet-plush-beige-staircase-wide.jpeg",
+    image: "/home carpet/IMG-20261231-WA0271.jpg.jpeg",
     features: [
       "Wall-to-wall plush & loop-pile carpets",
       "Commercial & office modular carpet tiles",
@@ -82,7 +82,7 @@ export const services: Service[] = [
     description:
       "Control sunlight, heat, and privacy effortlessly with tailored floor-to-ceiling curtains and remote control motorized tracks. From hotel-style double-layer wave curtains to smart motorized drapes and wooden blinds, we measure, tailor, and install everything smoothly.",
     icon: "Blinds",
-    image: "/working sample/curtains-warm-beige-wave.jpeg",
+    image: "/curtains/1798734407777.jpg.jpeg",
     features: [
       "Remote control & smart motorized curtain tracks",
       "100% thermal blackout & sheer wave fabrics",
@@ -106,7 +106,7 @@ export const services: Service[] = [
     description:
       "Create an inviting, regal gathering space with custom-made Arabic Majlis sofas. Whether you prefer classic low floor Majlis seating with embroidered cushions or elevated luxury wooden-frame Majlis sets, we tailor every detail to your room.",
     icon: "Crown",
-    image: "/working sample/arabic-majlis-u-shape-villa.jpeg",
+    image: "/arabic majlis/arabic-majlis-u-shape-villa.jpeg",
     features: [
       "Custom U-shape & L-shape Majlis layouts",
       "High-density long-lasting orthopedic foam",
@@ -130,7 +130,7 @@ export const services: Service[] = [
     description:
       "Design the centerpiece of your living room with a brand-new modern sofa tailored to your exact space and color palette. We craft sleek sectionals, plush curved sofas, and compact apartment sets using kiln-dried hardwood frames and premium fabrics.",
     icon: "Sofa",
-    image: "/working sample/modern-sofa-sculpted-beige-curved.jpeg",
+    image: "/modern sofa/1798734354041.jpg.jpeg",
     features: [
       "Custom L-shape, U-shape & curved sofa sets",
       "Kiln-dried solid wood structural frames",
@@ -154,7 +154,7 @@ export const services: Service[] = [
     description:
       "Transform your bedroom into a luxury hotel suite with a custom-crafted bed built to your exact mattress size and fabric choice. We build solid wood upholstered frames, floor-to-ceiling padded headboards, and kids' beds with matching side tables.",
     icon: "BedDouble",
-    image: "/working sample/bed-tall-headboard-grey.jpeg",
+    image: "/bed/IMG-20261225-WA0051.jpg.jpeg",
     features: [
       "King, Queen & custom-size solid wood frames",
       "Tall vertical fluted & tufted headboards",
@@ -178,7 +178,7 @@ export const services: Service[] = [
     description:
       "Enjoy a lush, evergreen lawn all year round without watering or mowing. Our multi-tone UV-resistant artificial grass carpets stay soft, cool, and vibrant under harsh sun—perfect for balconies, villa yards, poolside decks, and rooftops.",
     icon: "Sprout",
-    image: "/working sample/artificial-grass-villa-courtyard.jpeg",
+    image: "/Artificial grass carpet/IMG-20261231-WA0068.jpg.jpeg",
     features: [
       "UV-stabilized fade-resistant lush fibers",
       "20mm to 50mm realistic pile heights",
@@ -202,7 +202,7 @@ export const services: Service[] = [
     description:
       "Maximize storage and style across bedrooms, dressing rooms, kitchens, and halls with bespoke cabinets built to your exact wall dimensions. We fabricate moisture-resistant wooden and aluminum cabinets with soft-close hinges, matte or glass shutters, and warm LED lighting.",
     icon: "PanelTop",
-    image: "/working sample/kitchen-cabinet-matte-white-full-height.jpeg",
+    image: "/wall cabinet/IMG-20261224-WA0041.jpg.jpeg",
     features: [
       "Full-height wardrobes, dressing & kitchen cabinets",
       "Soft-close hinges & smooth drawer channels",
@@ -226,7 +226,7 @@ export const services: Service[] = [
     description:
       "Transform bedrooms, halls, offices, and accent walls in a single day. We offer hundreds of washable European and Korean wallpaper collections—including subtle linen textures, marble effects, geometric designs, and kids' murals—installed bubble-free.",
     icon: "Wallpaper",
-    image: "/working sample/wallpaper-marble-and-fluted-wall.jpeg",
+    image: "/walpaper/IMG-20261231-WA0037.jpg.jpeg",
     features: [
       "Washable vinyl, 3D & textured fabric papers",
       "Custom feature wall & kids' room murals",

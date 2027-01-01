@@ -28,7 +28,7 @@ export const projects: BilingualProject[] = [
     category: "Waterproof Floor SPC",
     location: "Lusail Residence",
     locationAr: "سكن لوسيل",
-    image: "/working sample/spc-light-natural-oak.jpeg",
+    image: "/floor/1798734474135.jpg.jpeg",
     summary:
       "Waterproof click-lock SPC oak flooring with acoustic underlay and matching skirting completed in 2 days.",
     summaryAr:
@@ -41,7 +41,7 @@ export const projects: BilingualProject[] = [
     category: "Floor Carpet",
     location: "Al Waab Villa",
     locationAr: "فيلا الوعب",
-    image: "/working sample/floor-carpet-plush-beige-staircase-wide.jpeg",
+    image: "/home carpet/IMG-20261231-WA0277.jpg.jpeg",
     summary:
       "Soft cream velvet-pile carpet installed across villa staircase and hallway with dense underlay.",
     summaryAr:
@@ -54,7 +54,7 @@ export const projects: BilingualProject[] = [
     category: "Mosjid Carpet",
     location: "Al Wakrah Prayer Hall",
     locationAr: "قاعة صلاة الوكرة",
-    image: "/masjid_carpets/Gemini_Generated12.jpeg",
+    image: "/mosjid carpet/IMG-20261231-WA0483.jpg.jpeg",
     summary:
       "High-density cushioned prayer hall carpet with crisp gold border alignment and thick underlay.",
     summaryAr:
@@ -67,7 +67,7 @@ export const projects: BilingualProject[] = [
     category: "Curtains",
     location: "The Pearl Apartment",
     locationAr: "شقة اللؤلؤة",
-    image: "/working sample/curtains-grey-wave-double-window.jpeg",
+    image: "/curtains/1798734414847.jpg.jpeg",
     summary:
       "Double-track remote control motorized sheer and thermal blackout curtains tailored for wide windows.",
     summaryAr:
@@ -80,7 +80,7 @@ export const projects: BilingualProject[] = [
     category: "Arabic Majlis Sofa",
     location: "West Bay Villa",
     locationAr: "فيلا الخليج الغربي",
-    image: "/working sample/arabic-majlis-tufted-velvet.jpeg",
+    image: "/arabic majlis/arabic-majlis-tufted-velvet.jpeg",
     summary:
       "Custom 14-seater U-shape Arabic Majlis sofa with high-density orthopedic foam and embroidered cushions.",
     summaryAr:
@@ -93,7 +93,7 @@ export const projects: BilingualProject[] = [
     category: "New Modern Sofa",
     location: "Al Duhail",
     locationAr: "الدحيل",
-    image: "/working sample/modern-sofa-sage-green-long.jpeg",
+    image: "/modern sofa/1798734370430.jpg.jpeg",
     summary:
       "Handcrafted contemporary modern sofa in stain-resistant textured upholstery with solid wood frame.",
     summaryAr:
@@ -106,7 +106,7 @@ export const projects: BilingualProject[] = [
     category: "Custom Bed",
     location: "Lusail Villa",
     locationAr: "فيلا لوسيل",
-    image: "/working sample/bed-tall-headboard-grey.jpeg",
+    image: "/bed/IMG-20261231-WA0028.jpg.jpeg",
     summary:
       "Custom king-size upholstered bed with floor-to-ceiling vertical fluted headboard and matching nightstands.",
     summaryAr:
@@ -119,7 +119,7 @@ export const projects: BilingualProject[] = [
     category: "Artificial Grass Carpet",
     location: "Al Wakrah Villa",
     locationAr: "فيلا الوكرة",
-    image: "/working sample/artificial-grass-villa-courtyard.jpeg",
+    image: "/Artificial grass carpet/IMG-20261231-WA0071.jpg.jpeg",
     summary:
       "40mm UV-stabilized natural-look artificial turf installed seamlessly across garden patio and play area.",
     summaryAr:
@@ -132,7 +132,7 @@ export const projects: BilingualProject[] = [
     category: "Cabinet",
     location: "Msheireb Residence",
     locationAr: "سكن مشيرب",
-    image: "/working sample/kitchen-cabinet-matte-white-full-height.jpeg",
+    image: "/wall cabinet/IMG-20261224-WA0043.jpg.jpeg",
     summary:
       "Custom floor-to-ceiling matte white cabinets with soft-close drawers and sleek brushed handles.",
     summaryAr:
@@ -145,7 +145,7 @@ export const projects: BilingualProject[] = [
     category: "Wallpaper",
     location: "Doha Residence",
     locationAr: "سكن الدوحة",
-    image: "/working sample/wallpaper-3d-stone-corner-wall.jpeg",
+    image: "/walpaper/IMG-20261231-WA0039.jpg.jpeg",
     summary:
       "Washable 3D textured stone wallpaper installed seamlessly across full feature walls.",
     summaryAr:

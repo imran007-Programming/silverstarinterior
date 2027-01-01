@@ -23,650 +23,925 @@ export const workingSampleCategories = [
 ] as const;
 
 export const workingSamples: WorkingSample[] = [
-  // Waterproof Floor SPC (8 samples)
+  // Waterproof Floor SPC — public/floor (9 samples)
   {
-    id: "ws-01",
-    title: "Grey Oak Waterproof SPC Living Room",
-    titleAr: "أرضيات SPC بلوط رمادي مقاومة للماء للصالة",
+    id: "ws-spc-1",
+    title: "Waterproof SPC Wood Flooring — Living Hall",
+    titleAr: "أرضيات SPC خشبية مقاومة للماء — الصالة",
     category: "Waterproof Floor SPC",
-    image: "/working sample/spc-grey-oak-living-room.jpeg",
+    image: "/floor/1798734472405.jpg.jpeg",
     caption:
-      "Wide-plank waterproof SPC wood flooring with seamless finish across open living space.",
+      "100% waterproof rigid-core SPC click-lock flooring installed cleanly over existing tiles.",
     captionAr:
-      "أرضيات خشبية SPC عريضة مقاومة للماء بتشطيب متجانس عبر صالة المعيشة المفتوحة.",
+      "أرضيات SPC مقاومة للماء 100% بنظام الكليك لوك تم تركيبها بنظافة فوق البلاط.",
   },
   {
-    id: "ws-02",
-    title: "Light Natural Oak Waterproof SPC",
-    titleAr: "أرضيات SPC بلوط طبيعي فاتح مقاومة للماء",
+    id: "ws-spc-2",
+    title: "Natural Oak SPC Flooring Finish",
+    titleAr: "تشطيب أرضيات SPC بلون البلوط الطبيعي",
     category: "Waterproof Floor SPC",
-    image: "/working sample/spc-light-natural-oak.jpeg",
+    image: "/floor/1798734474135.jpg.jpeg",
     caption:
-      "Warm light-oak SPC click-lock flooring installed cleanly for modern apartments.",
+      "Scratch-resistant natural oak SPC planks with acoustic underlay and matching skirting.",
     captionAr:
-      "أرضيات SPC بلوط فاتح دافئ بنظام الكليك لوك تم تركيبها بنظافة للشقق العصرية.",
+      "ألواح SPC بلوط طبيعي مقاومة للخدش مع عازل صوتي ونعلات مطابقة تماماً.",
   },
   {
-    id: "ws-03",
-    title: "White Oak SPC with Brass Step Trim",
-    titleAr: "أرضيات SPC بلوط أبيض مع حواف درج نحاسية",
+    id: "ws-spc-3",
+    title: "Modern Villa Waterproof SPC Installation",
+    titleAr: "تركيب أرضيات SPC مقاومة للماء لفيلا عصرية",
     category: "Waterproof Floor SPC",
-    image: "/working sample/spc-white-oak-brass-trim.jpeg",
+    image: "/floor/1798734476426.jpg.jpeg",
     caption:
-      "Bright white-washed SPC planks fitted around sunken living area with gold brass edging.",
+      "Seamless wide-plank SPC wood flooring completed with precision edge trims.",
     captionAr:
-      "ألواح SPC باللون الأبيض المشرق تم تركيبها حول جلسة الصالة المنخفضة بحواف نحاسية ذهبية.",
+      "أرضيات SPC خشبية عريضة متجانسة تم إنجازها بحواف وتشطيبات دقيقة.",
   },
   {
-    id: "ws-04",
-    title: "Driftwood Grey Waterproof SPC Planks",
-    titleAr: "ألواح SPC رمادي خشبي مقاومة للماء",
+    id: "ws-spc-4",
+    title: "Herringbone & Parquet Style SPC Floor",
+    titleAr: "أرضيات SPC بنقشة باركيه وهيرنجبون",
     category: "Waterproof Floor SPC",
-    image: "/working sample/spc-driftwood-grey-planks.jpeg",
+    image: "/floor/1798734478304.jpg.jpeg",
     caption:
-      "Scratch-resistant driftwood grey SPC flooring with matching perimeter skirting.",
+      "Designer waterproof SPC flooring tailored for bright living rooms and offices.",
     captionAr:
-      "أرضيات SPC رمادي خشبي مقاومة للخدش مع نعلات محيطية مطابقة تماماً.",
+      "أرضيات SPC مقاومة للماء بتصميم فاخر للصالات المشرقة والمكاتب.",
   },
   {
-    id: "ws-05",
-    title: "Chevron Honey Oak SPC Office Floor",
-    titleAr: "أرضيات SPC بلوط عسلي شيفرون للمكاتب",
+    id: "ws-spc-5",
+    title: "Warm Tone Waterproof SPC Flooring",
+    titleAr: "أرضيات SPC مقاومة للماء بدرجة دافئة",
     category: "Waterproof Floor SPC",
-    image: "/working sample/spc-chevron-honey-oak-office.jpeg",
+    image: "/floor/1798734480957.jpg.jpeg",
     caption:
-      "Luxury chevron-pattern waterproof SPC flooring installed across an open office space.",
+      "Low-maintenance waterproof SPC flooring built for busy family rooms.",
     captionAr:
-      "أرضيات SPC فاخرة بنقشة شيفرون مقاومة للماء تم تركيبها في مساحة مكتبية مفتوحة.",
+      "أرضيات SPC مقاومة للماء وسهلة التنظيف مصممة لغرف العائلة.",
   },
   {
-    id: "ws-06",
-    title: "Rustic Walnut SPC Staircase Fitting",
-    titleAr: "تركيب أرضيات SPC جوز ريفي للدرج",
+    id: "ws-spc-6",
+    title: "Contemporary Ash & Oak SPC Planks",
+    titleAr: "ألواح SPC رمادي وبلوط عصري",
     category: "Waterproof Floor SPC",
-    image: "/working sample/spc-rustic-walnut-staircase.jpeg",
+    image: "/floor/1798734483471.jpg.jpeg",
     caption:
-      "Custom-cut waterproof SPC wood planks fitted step-by-step on villa staircase.",
+      "Crisp interlocking SPC planks with zero-gap joints and durable wear layer.",
     captionAr:
-      "ألواح SPC خشبية مقاومة للماء مقصوصة حسب المقاس ومثبتة درجة بدرجة على درج الفيلا.",
+      "ألواح SPC متشابكة بدقة بدون فواصل مع طبقة حماية علوية متينة.",
   },
   {
-    id: "ws-07",
-    title: "Dark Walnut SPC Floor & Staircase",
-    titleAr: "أرضيات ودرج SPC بلون الجوز الداكن",
+    id: "ws-spc-7",
+    title: "Residential SPC Flooring & Skirting",
+    titleAr: "أرضيات SPC سكنية مع نعلات مطابقة",
     category: "Waterproof Floor SPC",
-    image: "/working sample/spc-dark-walnut-staircase.jpeg",
+    image: "/floor/IMG-20261224-WA0060.jpg.jpeg",
     caption:
-      "Seamless dark walnut SPC flooring extending smoothly up modern staircase risers.",
+      "Complete room SPC flooring installation finished in 1–2 days with zero dust.",
     captionAr:
-      "أرضيات SPC جوز داكن متجانسة تمتد بسلاسة على درجات الدرج العصري.",
+      "تركيب كامل لأرضيات SPC للغرفة خلال يوم إلى يومين بدون غبار أو تكسير.",
   },
   {
-    id: "ws-08",
-    title: "Herringbone Light Grey SPC Room",
-    titleAr: "أرضيات SPC هيرنجبون رمادي فاتح",
+    id: "ws-spc-8",
+    title: "Luxury Wood-Grain SPC Interior Floor",
+    titleAr: "أرضيات SPC داخلية بنقشة الخشب الفاخر",
     category: "Waterproof Floor SPC",
-    image: "/working sample/spc-herringbone-light-grey-room.jpeg",
+    image: "/floor/IMG-20261231-WA0082.jpg.jpeg",
     caption:
-      "Modern herringbone waterproof SPC planks in soft light grey with crisp perimeter trim.",
+      "Moisture-proof wood-grain SPC planks ideal for Qatar apartments and villas.",
     captionAr:
-      "ألواح SPC هيرنجبون عصرية مقاومة للماء باللون الرمادي الفاتح مع تشطيب محيطي دقيق.",
+      "ألواح SPC بنقشة خشبية مقاومة للرطوبة مثالية لشقق وفلل قطر.",
+  },
+  {
+    id: "ws-spc-9",
+    title: "Precision-Fitted SPC Corridor & Hall",
+    titleAr: "تركيب دقيق لأرضيات SPC للممرات والصالات",
+    category: "Waterproof Floor SPC",
+    image: "/floor/IMG-20261231-WA0262.jpg.jpeg",
+    caption:
+      "Clean doorway transitions and waterproof SPC finish across open hallways.",
+    captionAr:
+      "توصيلات أبواب نظيفة وتشطيب SPC مقاوم للماء عبر الممرات المفتوحة.",
   },
 
-  // Floor Carpet (6 samples)
+  // Floor Carpet — public/home carpet (12 samples)
   {
-    id: "ws-09",
+    id: "ws-fc-1",
     title: "Plush Beige Staircase Floor Carpet",
     titleAr: "موكيت درج فاخر ناعم باللون البيج",
     category: "Floor Carpet",
-    image: "/working sample/floor-carpet-plush-beige-staircase-wide.jpeg",
+    image: "/home carpet/IMG-20261231-WA0271.jpg.jpeg",
     caption:
       "Precision wall-to-wall beige plush carpet neatly fitted across full villa staircase.",
     captionAr:
       "موكيت بيج فاخر وناعم تم تركيبه بدقة متناهية على كامل درج الفيلا.",
   },
   {
-    id: "ws-10",
-    title: "Turkish Floor Carpet Sample Catalog",
-    titleAr: "كتالوج عينات السجاد والموكيت التركي",
+    id: "ws-fc-2",
+    title: "Luxury Cream Textured Hall Carpet",
+    titleAr: "سجاد وموكيت كريمي فاخر للصالات",
     category: "Floor Carpet",
-    image: "/working sample/floor-carpet-turkish-swatch-board.jpeg",
+    image: "/home carpet/IMG-20261231-WA0108.jpg.jpeg",
     caption:
-      "Imported Turkish high-density carpet textures and shades brought to your home visit.",
+      "Soft cream textured carpet fitted cleanly across bright marble villa halls.",
     captionAr:
-      "خامات وألوان موكيت تركي مستورد عالي الكثافة نحضرها معك أثناء الزيارة المنزلية.",
+      "موكيت كريمي ناعم بنقشة راقية تم تركيبه بنظافة في صالات الفلل الرخامية.",
   },
   {
-    id: "ws-11",
+    id: "ws-fc-3",
+    title: "Geometric Cream & Beige Majlis Carpet",
+    titleAr: "سجاد وموكيت هندسي كريمي وبيج للمجالس",
+    category: "Floor Carpet",
+    image: "/home carpet/IMG-20261231-WA0137.jpg.jpeg",
+    caption:
+      "Elegant geometric patterned carpet delivering soft comfort and refined style.",
+    captionAr:
+      "سجاد بنقشة هندسية أنيقة يمنح راحة ناعمة ومظهراً راقياً للمجالس.",
+  },
+  {
+    id: "ws-fc-4",
+    title: "Plush Staircase Carpet with Gold Trim",
+    titleAr: "موكيت درج ناعم مع حافة ذهبية أنيقة",
+    category: "Floor Carpet",
+    image: "/home carpet/IMG-20261231-WA0277.jpg.jpeg",
+    caption:
+      "Thick velvet-pile staircase carpeting finished with crisp gold brass edging.",
+    captionAr:
+      "موكيت درج مخملي سميك مع تشطيب حواف نحاسية ذهبية دقيقة.",
+  },
+  {
+    id: "ws-fc-5",
+    title: "Soft Plush Charcoal-Grey Hall Carpet",
+    titleAr: "موكيت رمادي ناعم للصالات والمجالس",
+    category: "Floor Carpet",
+    image: "/home carpet/IMG-20261231-WA0086.jpg.jpeg",
+    caption:
+      "High-density plush grey floor carpet built for family comfort and quiet acoustics.",
+    captionAr:
+      "موكيت رمادي ناعم عالي الكثافة مصمم لراحة العائلة والعزل الصوتي.",
+  },
+  {
+    id: "ws-fc-6",
     title: "Commercial Blue & Grey Carpet Tiles",
     titleAr: "بلاط سجاد تجاري باللون الأزرق والرمادي",
     category: "Floor Carpet",
-    image: "/working sample/floor-carpet-blue-grey-tiles.jpeg",
+    image: "/home carpet/IMG-20261231-WA0044.jpg.jpeg",
     caption:
       "Durable geometric modular office carpet tiles installed with crisp seam alignment.",
     captionAr:
       "بلاط سجاد مكتبي هندسي متين تم تركيبه بمحاذاة دقيقة وفواصل مرتبة.",
   },
   {
-    id: "ws-12",
-    title: "Light Grey Woven Wall-to-Wall Carpet",
-    titleAr: "موكيت رمادي فاتح منسوج من الجدار إلى الجدار",
-    category: "Floor Carpet",
-    image: "/working sample/floor-carpet-light-grey-woven.jpeg",
-    caption:
-      "Clean light-grey patterned residential carpet fitted smoothly across bedroom and hall.",
-    captionAr:
-      "موكيت سكني رمادي فاتح بنقشة هادئة تم تركيبه بسلاسة في الغرفة والصالة.",
-  },
-  {
-    id: "ws-13",
-    title: "Office Carpet Tile Swatch Catalog",
-    titleAr: "كتالوج بلاط السجاد المكتبي التجاري",
-    category: "Floor Carpet",
-    image: "/working sample/floor-carpet-office-tile-catalog.jpeg",
-    caption:
-      "Heavy-duty modular commercial carpet tile collections for corporate offices and halls.",
-    captionAr:
-      "تشكيلات بلاط سجاد تجاري شديد التحمل للمكاتب الإدارية والقاعات.",
-  },
-  {
-    id: "ws-14",
+    id: "ws-fc-7",
     title: "Navy Blue Commercial Hall Carpet",
     titleAr: "موكيت كحلي فاخر للممرات والقاعات التجارية",
     category: "Floor Carpet",
-    image: "/working sample/floor-carpet-navy-blue-commercial-hall.jpeg",
+    image: "/home carpet/IMG-20261231-WA0122.jpg.jpeg",
     caption:
       "Wall-to-wall deep navy commercial corridor carpet built for high foot traffic.",
     captionAr:
       "موكيت كحلي داكن للممرات التجارية مصمم لتحمل الحركة اليومية الكثيفة.",
   },
-
-  // Mosjid Carpet (6 samples)
   {
-    id: "ws-54",
-    title: "Grand Mosque Emerald & Gold Saf Carpet",
-    titleAr: "سجاد مسجد فاخر باللون الأخضر الزمردي والذهبي",
-    category: "Mosjid Carpet",
-    image: "/masjid_carpets/Gemini_Generated_Image_29d663bab266031b.jpeg",
+    id: "ws-fc-8",
+    title: "On-Site Commercial Carpet Installation",
+    titleAr: "تركيب سجاد وموكيت تجاري في الموقع",
+    category: "Floor Carpet",
+    image: "/home carpet/IMG-20261231-WA0115.jpg.jpeg",
     caption:
-      "Full prayer hall emerald-green Turkish mosque carpet with aligned gold saf lines and cushioned underlay.",
+      "Our installation team fitting heavy-duty seamless carpet across a wide hall.",
     captionAr:
-      "سجاد مسجد تركي فاخر باللون الأخضر الزمردي مع خطوط صفوف ذهبية متراصة ولباد مبطن.",
+      "فريق التركيب لدينا يقوم بتثبيت موكيت شديد التحمل بدون فواصل في قاعة واسعة.",
   },
   {
-    id: "ws-55",
-    title: "Aligned Saf & Mihrab Prayer Hall Carpet",
-    titleAr: "سجاد مساجد بصفوف متراصة وإطارات محراب",
-    category: "Mosjid Carpet",
-    image: "/masjid_carpets/Gemini_Generated12.jpeg",
+    id: "ws-fc-9",
+    title: "Abstract Brown & Cream Patterned Carpet",
+    titleAr: "موكيت بنقشة عصرية بالبني والكريمي",
+    category: "Floor Carpet",
+    image: "/home carpet/IMG-20261231-WA0117.jpg.jpeg",
     caption:
-      "Symmetrical prayer hall installation featuring crisp floral gold saf borders facing the mihrab.",
+      "Warm modern abstract patterned carpet roll ideal for bedrooms and hallways.",
     captionAr:
-      "تركيب متناسق لقاعة الصلاة بإطارات صفوف ذهبية مزخرفة باتجاه المحراب.",
+      "رول موكيت بنقشة عصرية دافئة مثالي لغرف النوم والممرات.",
   },
   {
-    id: "ws-56",
-    title: "Emerald, Burgundy & Navy Mosjid Carpet Rolls",
-    titleAr: "تشكيلة رولات سجاد المساجد الأخضر والعنابي والكحلي",
-    category: "Mosjid Carpet",
-    image: "/masjid_carpets/Gemini_Generated_56.jpeg",
+    id: "ws-fc-10",
+    title: "Office Carpet Tile Swatch Catalog",
+    titleAr: "كتالوج بلاط السجاد المكتبي التجاري",
+    category: "Floor Carpet",
+    image: "/home carpet/IMG-20261231-WA0066.jpg.jpeg",
     caption:
-      "Imported anti-static Turkish & Belgian mosque carpet rolls in emerald green, burgundy, and royal blue.",
+      "Heavy-duty modular commercial carpet tile collections for corporate offices.",
     captionAr:
-      "رولات سجاد مساجد تركية وبلجيكية مضادة للكهرباء الساكنة بألوان الأخضر والعنابي والأزرق الملكي.",
+      "تشكيلات بلاط سجاد تجاري شديد التحمل للمكاتب الإدارية والقاعات.",
   },
   {
-    id: "ws-57",
-    title: "Plush Orthopedic Velvet Mosjid Carpet Weave",
-    titleAr: "نسيج سجاد مساجد مخملي مبطن عالي الكثافة",
-    category: "Mosjid Carpet",
-    image: "/masjid_carpets/Gemini_Generated.jpeg",
+    id: "ws-fc-11",
+    title: "European Plush Carpet Swatch Board",
+    titleAr: "لوحة عينات الموكيت الأوروبي الناعم",
+    category: "Floor Carpet",
+    image: "/home carpet/IMG-20261224-WA0007.jpg.jpeg",
     caption:
-      "Close-up of thick orthopedic velvet pile with intricate gold geometric saf border weaving.",
+      "Soft residential carpet shades brought directly to your home during our free visit.",
     captionAr:
-      "لقطة مقربة للوبر المخملي الطبي السميك مع نسج زخرفي ذهبي متقن لخطوط الصفوف.",
+      "درجات الموكيت السكني الناعم نحضرها مباشرة إلى منزلك أثناء الزيارة المجانية.",
   },
   {
-    id: "ws-46",
-    title: "Gold-Border Cushioned Mosjid & Prayer Hall Carpet",
-    titleAr: "سجاد مساجد وقاعات صلاة مبطن بإطار ذهبي",
-    category: "Mosjid Carpet",
-    image: "/working sample/floor-carpet-gold-border-corridor.jpeg",
+    id: "ws-fc-12",
+    title: "Turkish Floor Carpet Sample Catalog",
+    titleAr: "كتالوج عينات السجاد والموكيت التركي",
+    category: "Floor Carpet",
+    image: "/home carpet/IMG-20261224-WA0022.jpg.jpeg",
     caption:
-      "High-density cream prayer hall carpet with crisp gold border alignment and thick underlay.",
+      "Imported Turkish high-density carpet textures and colors for custom fitting.",
     captionAr:
-      "سجاد قاعات صلاة كريمي عالي الكثافة بإطار ذهبي متقن وطبقة لباد سميكة مريحة.",
-  },
-  {
-    id: "ws-47",
-    title: "Classic Burgundy Floral Mosjid Carpet Roll",
-    titleAr: "سجاد مساجد كلاسيكي عنابي بنقشة فاخرة",
-    category: "Mosjid Carpet",
-    image: "/working sample/floor-carpet-red-floral-roll.jpeg",
-    caption:
-      "Heavy-duty Turkish woven mosque carpet roll engineered for daily prayers and easy maintenance.",
-    captionAr:
-      "رول سجاد مساجد تركي منسوج شديد التحمل مصمم للصلوات اليومية وسهولة التنظيف.",
+      "خامات وألوان موكيت تركي مستورد عالي الكثافة للتفصيل والتركيب.",
   },
 
-  // Curtains (8 samples — including Remote Control Motorized Curtains)
+  // Mosjid Carpet — public/mosjid carpet (9 samples)
   {
-    id: "ws-15",
-    title: "Floor-to-Ceiling Warm Beige Wave Curtains",
-    titleAr: "ستائر ويف بيج دافئ من السقف إلى الأرض",
-    category: "Curtains",
-    image: "/working sample/curtains-warm-beige-wave.jpeg",
+    id: "ws-mc-1",
+    title: "Cushioned Mosjid Carpet — Aligned Saf Lines",
+    titleAr: "سجاد مساجد مبطن — صفوف صلاة متراصة",
+    category: "Mosjid Carpet",
+    image: "/mosjid carpet/IMG-20261231-WA0483.jpg.jpeg",
     caption:
-      "Concealed ceiling track with uniform ripple-fold blackout curtains in a modern living room.",
+      "High-density Turkish mosque carpet with crisp saf alignment and thick orthopedic underlay.",
     captionAr:
-      "مسار سقف مخفي مع ستائر بلاك أوت بتموجات ويف متناسقة في صالة معيشة عصرية.",
+      "سجاد مساجد تركي عالي الكثافة بصفوف متراصة بدقة ولباد طبي سميك مريح للسجود.",
   },
   {
-    id: "ws-48",
-    title: "Remote Control Motorized Double-Window Curtains",
-    titleAr: "ستائر كهربائية بالريموت كنترول لنوافذ واسعة",
-    category: "Curtains",
-    image: "/working sample/curtains-grey-wave-double-window.jpeg",
+    id: "ws-mc-2",
+    title: "Premium Prayer Hall Mosjid Carpet",
+    titleAr: "سجاد مساجد فاخر لقاعات الصلاة",
+    category: "Mosjid Carpet",
+    image: "/mosjid carpet/IMG-20261231-WA0484.jpg.jpeg",
     caption:
-      "Silent remote-control motorized ceiling track wave curtains tailored for wide villa halls.",
+      "Anti-static, stain-resistant mosque carpet built for heavy daily prayer traffic.",
     captionAr:
-      "ستائر ويف بمسار سقف كهربائي صامت يعمل بالريموت كنترول مفصلة للصالات الواسعة.",
+      "سجاد مساجد مقاوم للبقع والكهرباء الساكنة مصمم لتحمل الحركة اليومية الكثيفة.",
   },
   {
-    id: "ws-49",
-    title: "Remote Control Smart Motorized Wave Curtains",
-    titleAr: "ستائر ويف ذكية تعمل بالريموت كنترول",
-    category: "Curtains",
-    image: "/working sample/curtains-light-grey-tall-wave.jpeg",
+    id: "ws-mc-3",
+    title: "Mihrab Motif Mosque Carpet Design",
+    titleAr: "تصميم سجاد مساجد بنقوش المحراب",
+    category: "Mosjid Carpet",
+    image: "/mosjid carpet/IMG-20261231-WA0485.jpg.jpeg",
     caption:
-      "Smooth one-touch remote control motorized blackout drapes with hidden ceiling pelmet.",
+      "Classic decorative mihrab arches woven in rich, fade-resistant Turkish yarns.",
     captionAr:
-      "ستائر بلاك أوت كهربائية سلسة تعمل بضغطة زر عبر الريموت كنترول مع مجرى سقف مخفي.",
+      "أقواس محراب زخرفية كلاسيكية منسوجة بخيوط تركية فاخرة ثابتة الألوان.",
   },
   {
-    id: "ws-16",
-    title: "Beige Symmetrical Tieback Blackout Curtains",
-    titleAr: "ستائر بلاك أوت بيج متناظرة مع ربطات جانبية",
-    category: "Curtains",
-    image: "/working sample/curtains-beige-symmetrical-tieback.jpeg",
+    id: "ws-mc-4",
+    title: "Seamless Mosque Carpet Installation",
+    titleAr: "تركيب سجاد مساجد بدون فواصل ظاهرة",
+    category: "Mosjid Carpet",
+    image: "/mosjid carpet/IMG-20261231-WA0486.jpg.jpeg",
     caption:
-      "Double-layer thermal blackout curtain with soft sheer drape and matching tiebacks.",
+      "Precision laser-aligned Qibla fitting neatly trimmed around columns and walls.",
     captionAr:
-      "ستارة بلاك أوت عازلة للحرارة بطبقة مزدوجة مع شيفون ناعم وربطات مطابقة.",
+      "محاذاة دقيقة لاتجاه القبلة بالليزر مع قص متقن حول الأعمدة والجدران.",
   },
   {
-    id: "ws-17",
-    title: "Center-Tieback Cream Blackout & Sheer",
-    titleAr: "ستائر بلاك أوت كريمي وشيفون بربطة وسطية",
-    category: "Curtains",
-    image: "/working sample/curtains-cream-center-tieback.jpeg",
+    id: "ws-mc-5",
+    title: "Orthopedic Cushioned Prayer Room Carpet",
+    titleAr: "سجاد مصلى مبطن بطبقة طبية مريحة",
+    category: "Mosjid Carpet",
+    image: "/mosjid carpet/IMG-20261231-WA0487.jpg.jpeg",
     caption:
-      "Symmetrical pleated cream blackout curtains layered over full-width white sheer.",
+      "12mm–16mm cushioned underlay paired with plush Turkish mosque carpet rolls.",
     captionAr:
-      "ستائر بلاك أوت كريمي بكسرات متناظرة فوق شيفون أبيض بعرض الجدار بالكامل.",
+      "لباد مبطن بسماكة 12–16 مم أسفل رولات سجاد المساجد التركي الفاخر.",
   },
   {
-    id: "ws-18",
-    title: "Silver-Grey Full-Wall Wave Curtains",
-    titleAr: "ستائر ويف رمادي فضي بعرض الجدار بالكامل",
-    category: "Curtains",
-    image: "/working sample/curtains-silver-grey-full-wall-wave.jpeg",
+    id: "ws-mc-6",
+    title: "Emerald & Gold Border Mosjid Carpet",
+    titleAr: "سجاد مساجد باللون الزمردي وإطار ذهبي",
+    category: "Mosjid Carpet",
+    image: "/mosjid carpet/IMG-20261231-WA0488.jpg.jpeg",
     caption:
-      "Hotel-style continuous wave curtains tailored for wide panoramic marble halls.",
+      "Timeless emerald and gold saf border pattern crafted for mosques and villa prayer rooms.",
     captionAr:
-      "ستائر ويف بطراز فندقي مفصلة للصالات الرخامية الواسعة بعرض الجدار.",
+      "نقشة زمردية بإطار ذهبي أنيق للمساجد ومصليات الفلل والمجالس.",
   },
   {
-    id: "ws-19",
-    title: "Dark Brown Wooden Venetian Blinds",
-    titleAr: "ستائر خشبية فينيسية باللون البني الداكن",
-    category: "Curtains",
-    image: "/working sample/curtains-dark-brown-wooden-blinds.jpeg",
+    id: "ws-mc-7",
+    title: "Royal Patterned Mosque Carpet Roll",
+    titleAr: "رول سجاد مساجد بنقشة ملكية فاخرة",
+    category: "Mosjid Carpet",
+    image: "/mosjid carpet/IMG-20261231-WA0490.jpg.jpeg",
     caption:
-      "Moisture-resistant rich walnut wooden slat blinds with smooth light-control tilt.",
+      "Dense, soft pile engineered to keep its height and luster through years of prayers.",
     captionAr:
-      "ستائر شرائح خشبية باللون البني الجوزي مقاومة للرطوبة مع تحكم سلس في الإضاءة.",
+      "وبر كثيف وناعم مصمم للحفاظ على ارتفاعه ورونقه عبر سنوات من الصلاة.",
   },
   {
-    id: "ws-20",
-    title: "Charcoal Blackout & White Sheer Curtains",
-    titleAr: "ستائر بلاك أوت رمادي فحمي مع شيفون أبيض",
-    category: "Curtains",
-    image: "/working sample/curtains-charcoal-blackout-white-sheer.jpeg",
+    id: "ws-mc-8",
+    title: "Custom Prayer Hall Saf Carpet Fitting",
+    titleAr: "تفصيل وتركيب سجاد صفوف قاعة الصلاة",
+    category: "Mosjid Carpet",
+    image: "/mosjid carpet/IMG-20261231-WA0491.jpg.jpeg",
     caption:
-      "Modern contrast charcoal thermal blackout drapes paired with airy white sheer.",
+      "Clean wall-to-wall prayer hall carpet installation completed across Qatar.",
     captionAr:
-      "ستائر بلاك أوت حرارية رمادية فحمية عصرية متناسقة مع شيفون أبيض ناعم.",
+      "تركيب سجاد قاعة صلاة كامل من الجدار إلى الجدار في جميع أنحاء قطر.",
+  },
+  {
+    id: "ws-mc-9",
+    title: "High-Density Belgian & Turkish Mosque Weave",
+    titleAr: "سجاد مساجد بنسج تركي وبلجيكي عالي الكثافة",
+    category: "Mosjid Carpet",
+    image: "/mosjid carpet/IMG-20261231-WA0492.jpg.jpeg",
+    caption:
+      "Easy-vacuum, durable mosque carpeting with free on-site measurement and sample visit.",
+    captionAr:
+      "سجاد مساجد متين وسهل التنظيف مع زيارة معاينة وقياس وعينات مجانية.",
   },
 
-  // Arabic Majlis Sofa (5 samples)
+  // Curtains — public/curtains (7 samples)
   {
-    id: "ws-21",
-    title: "U-Shape Villa Arabic Majlis & Curtains",
-    titleAr: "مجلس عربي حرف U للفيلا مع ستائر متناسقة",
+    id: "ws-cur-1",
+    title: "Floor-to-Ceiling Wave & Blackout Curtains",
+    titleAr: "ستائر ويف وبلاك أوت من السقف إلى الأرض",
+    category: "Curtains",
+    image: "/curtains/1798734407777.jpg.jpeg",
+    caption:
+      "Double-layer sheer and 100% thermal blackout wave curtains custom-stitched for villas.",
+    captionAr:
+      "ستائر مزدوجة من الشيفون والبلاك أوت العازل للحرارة 100% مفصلة للفلل.",
+  },
+  {
+    id: "ws-cur-2",
+    title: "Remote Control Motorized Wave Curtains",
+    titleAr: "ستائر ويف كهربائية بالريموت كنترول",
+    category: "Curtains",
+    image: "/curtains/1798734414847.jpg.jpeg",
+    caption:
+      "Silent motorized curtain tracks letting you open and close wide drapes via remote control.",
+    captionAr:
+      "مسارات ستائر كهربائية صامتة لفتح وإغلاق الستائر الواسعة بضغطة زر عبر الريموت.",
+  },
+  {
+    id: "ws-cur-3",
+    title: "Luxury Living Room Sheer & Drapery",
+    titleAr: "ستائر شيفون ودرابيه فاخرة لغرفة المعيشة",
+    category: "Curtains",
+    image: "/curtains/1798734441793.jpg.jpeg",
+    caption:
+      "Soft daylight-filtering sheer paired with heavy thermal blackout side panels.",
+    captionAr:
+      "شيفون ناعم يفلتر ضوء النهار مع ستائر جانبية سميكة عازلة للحرارة.",
+  },
+  {
+    id: "ws-cur-4",
+    title: "Hotel-Style Recessed Track Curtains",
+    titleAr: "ستائر بمسار سقف مخفي بطراز الفنادق",
+    category: "Curtains",
+    image: "/curtains/1798734445721.jpg.jpeg",
+    caption:
+      "Crisp vertical ripple-fold waves mounted flush to the ceiling for a tall luxury look.",
+    captionAr:
+      "تموجات عمودية أنيقة مثبتة بمحاذاة السقف لمظهر فندقي فخم ومرتفع.",
+  },
+  {
+    id: "ws-cur-5",
+    title: "Custom Bedroom Blackout Curtains",
+    titleAr: "ستائر بلاك أوت تفصيل لغرف النوم",
+    category: "Curtains",
+    image: "/curtains/IMG-20261224-WA0057.jpg.jpeg",
+    caption:
+      "Complete sunlight and heat protection tailored to your exact window dimensions.",
+    captionAr:
+      "حماية كاملة من أشعة الشمس والحرارة مفصلة بدقة وفق مقاسات نافذتك.",
+  },
+  {
+    id: "ws-cur-6",
+    title: "Tailored Double-Layer Majlis Curtains",
+    titleAr: "ستائر مجالس مزدوجة تفصيل حسب الطلب",
+    category: "Curtains",
+    image: "/curtains/IMG-20261224-WA0058.jpg.jpeg",
+    caption:
+      "Elegant tailored drapery designed to match Majlis upholstery and wall tones.",
+    captionAr:
+      "ستائر مفصلة بأناقة لتتناسق مع أقمشة المجلس وألوان الجدران.",
+  },
+  {
+    id: "ws-cur-7",
+    title: "Modern Villa Sheer & Blackout Set",
+    titleAr: "طقم ستائر شيفون وبلاك أوت عصري للفلل",
+    category: "Curtains",
+    image: "/curtains/IMG-20261231-WA0165.jpg.jpeg",
+    caption:
+      "Laser-measured custom curtains with smooth heavy-duty manual or motorized tracks.",
+    captionAr:
+      "ستائر تفصيل بمقاسات الليزر مع مسارات متينة سلسة يدوية أو كهربائية.",
+  },
+
+  // Arabic Majlis Sofa — public/arabic majlis (5 samples)
+  {
+    id: "ws-maj-1",
+    title: "Custom U-Shape Arabic Majlis Villa Hall",
+    titleAr: "مجلس عربي تفصيل حرف U لصالة الفيلا",
     category: "Arabic Majlis Sofa",
-    image: "/working sample/arabic-majlis-u-shape-villa.jpeg",
+    image: "/arabic majlis/arabic-majlis-u-shape-villa.jpeg",
     caption:
-      "Full-room custom U-shape Arabic Majlis seating with wood base and matching wave curtains.",
+      "Regal full-room U-shape Arabic Majlis crafted with high-density orthopedic foam.",
     captionAr:
-      "مجلس عربي تفصيل حرف U لكامل الغرفة بقاعدة خشبية مع ستائر ويف متناسقة.",
+      "مجلس عربي فاخر بتصميم حرف U لكامل الغرفة بإسفنج طبي عالي الكثافة.",
   },
   {
-    id: "ws-22",
-    title: "Tufted Velvet Arabic Majlis Suite",
-    titleAr: "طقم مجلس عربي مخمل كابيتونيه",
+    id: "ws-maj-2",
+    title: "Tufted Luxury Velvet Arabic Majlis",
+    titleAr: "مجلس عربي مخملي فاخر بتنجيد كابتونيه",
     category: "Arabic Majlis Sofa",
-    image: "/working sample/arabic-majlis-tufted-velvet.jpeg",
+    image: "/arabic majlis/arabic-majlis-tufted-velvet.jpeg",
     caption:
-      "Diamond-tufted velvet Majlis sofa set with matching bolsters, center table, and rug.",
+      "Bespoke tufted velvet Majlis seating with matching bolsters and embroidered pillows.",
     captionAr:
-      "طقم مجلس مخملي بتنجيد كابيتونيه مع مساند مطابقة وطاولة وسط وسجادة.",
+      "جلسة مجلس عربي مخملي كابتونيه مع مساند ووسائد مطرزة مطابقة.",
   },
   {
-    id: "ws-23",
+    id: "ws-maj-3",
     title: "Royal Navy Velvet Arabic Majlis",
-    titleAr: "مجلس عربي مخمل كحلي ملكي",
+    titleAr: "مجلس عربي مخملي كحلي ملكي",
     category: "Arabic Majlis Sofa",
-    image: "/working sample/arabic-majlis-royal-navy-velvet.jpeg",
+    image: "/arabic majlis/arabic-majlis-royal-navy-velvet.jpeg",
     caption:
-      "Bespoke royal blue velvet Majlis seating with walnut wood armrests, gold trim, and coffee table.",
+      "Deep royal velvet Majlis tailored to exact room walls for maximum guest seating.",
     captionAr:
-      "جلسة مجلس تفصيل بالمخمل الأزرق الملكي مع مساند خشب جوز وإطارات ذهبية وطاولة ضيافة.",
+      "مجلس عربي مخملي كحلي ملكي مفصل على مقاس الجدران لأكبر سعة للضيوف.",
   },
   {
-    id: "ws-24",
-    title: "Cream Villa Hall Arabic Majlis",
-    titleAr: "مجلس عربي كريمي فاخر لصالة الفيلا",
+    id: "ws-maj-4",
+    title: "Elevated Wooden-Frame Arabic Majlis",
+    titleAr: "مجلس عربي مرتفع بإطار خشبي فاخر",
     category: "Arabic Majlis Sofa",
-    image: "/working sample/arabic-majlis-cream-villa-hall.jpeg",
+    image: "/arabic majlis/arabic-majlis-grey-wooden-frame-set.jpeg",
     caption:
-      "Spacious cream leather and fabric U-shape Majlis with matching corner tables and center ottoman.",
+      "Contemporary elevated Arabic Majlis combining solid carved wood with plush cushions.",
     captionAr:
-      "مجلس عربي واسع باللون الكريمي على شكل حرف U مع طاولات زوايا وطاولة وسط مطابقة.",
+      "مجلس عربي مرتفع عصري يجمع بين الخشب الصلب والوسائد الفاخرة المريحة.",
   },
   {
-    id: "ws-25",
-    title: "Grey Wooden-Frame Majlis Set",
-    titleAr: "طقم مجلس رمادي بإطار خشبي أنيق",
+    id: "ws-maj-5",
+    title: "Cream Heritage Arabic Majlis Suite",
+    titleAr: "مجلس عربي كريمي بتصميم تراثي راقٍ",
     category: "Arabic Majlis Sofa",
-    image: "/working sample/arabic-majlis-grey-wooden-frame-set.jpeg",
+    image: "/arabic majlis/arabic-majlis-cream-villa-hall.jpeg",
     caption:
-      "Contemporary grey upholstered Majlis seating framed in natural wood with matching side tables.",
+      "Warm cream Arabic Majlis seating crafted for bright, welcoming family halls.",
     captionAr:
-      "جلسة مجلس رمادية عصرية بإطار خشبي طبيعي مع طاولات ضيافة وجانبية مطابقة.",
+      "مجلس عربي باللون الكريمي الدافئ مصمم لصالات استقبال عائلية مشرقة.",
   },
 
-  // New Modern Sofa (6 samples)
+  // New Modern Sofa — public/modern sofa (8 samples)
   {
-    id: "ws-26",
-    title: "Sculpted Curved Beige Modern Sofa",
-    titleAr: "كنب مودرن منحني باللون البيج الأنيق",
+    id: "ws-ms-1",
+    title: "Contemporary Bespoke Living Room Sofa",
+    titleAr: "كنب مودرن تفصيل لغرفة المعيشة",
     category: "New Modern Sofa",
-    image: "/working sample/modern-sofa-sculpted-beige-curved.jpeg",
+    image: "/modern sofa/1798734354041.jpg.jpeg",
     caption:
-      "Minimalist curved modern living room sofa with plush neutral upholstery and accent cushions.",
+      "Made-to-order modern sofa handcrafted with solid hardwood frame and easy-clean upholstery.",
     captionAr:
-      "كنب صالة عصري بتصميم منحني هادئ بتنجيد ناعم ووسائد متناسقة.",
+      "كنب مودرن تفصيل مصنوع يدوياً بهيكل خشب صلب وقماش سهل التنظيف.",
   },
   {
-    id: "ws-27",
-    title: "Curved Cream Bouclé Lounge Armchairs",
-    titleAr: "كراسي صالة مودرن منحنية بقماش البوكليه الكريمي",
+    id: "ws-ms-2",
+    title: "Luxury Curved & Sectional Modern Sofa",
+    titleAr: "كنب مودرن منحني وزاوية فاخرة",
     category: "New Modern Sofa",
-    image: "/working sample/modern-sofa-curved-cream-boucle.jpeg",
+    image: "/modern sofa/1798734370430.jpg.jpeg",
     caption:
-      "Pair of contemporary curved cream bouclé accent chairs tailored for luxury lounges.",
+      "Sculpted contemporary seating tailored to your living room dimensions and color palette.",
     captionAr:
-      "زوج من كراسي الصالة العصرية المنحنية بقماش البوكليه الكريمي الدافئ.",
+      "جلسة عصرية بتصميم منحني مفصلة وفق مقاسات صالتك وألوان ديكورك.",
   },
   {
-    id: "ws-28",
-    title: "Sage-Green Textured Modern Sofa",
-    titleAr: "كنب مودرن طويل باللون الأخضر الهادئ",
+    id: "ws-ms-3",
+    title: "Plush Velvet & Bouclé Modern Sofa Set",
+    titleAr: "طقم كنب مودرن مخمل وبوكليه ناعم",
     category: "New Modern Sofa",
-    image: "/working sample/modern-sofa-sage-green-long.jpeg",
+    image: "/modern sofa/1798734371823.jpg.jpeg",
     caption:
-      "Extra-long custom modern sofa with piped contrast cushions in woven sage fabric.",
+      "Deep ergonomic cushions upholstered in stain-resistant bouclé and velvet fabrics.",
     captionAr:
-      "كنب مودرن طويل تفصيل خاص مع وسائد بحواف متباينة من القماش المنسوج الأخضر الهادئ.",
+      "وسائد مريحة عميقة منجدة بأقمشة بوكليه ومخمل مقاومة للبقع.",
   },
   {
-    id: "ws-29",
-    title: "Curved Cream Modern Living Room Set",
-    titleAr: "طقم كنب مودرن منحني باللون الكريمي للصالة",
+    id: "ws-ms-4",
+    title: "Custom L-Shape Family Sectional Sofa",
+    titleAr: "كنب زاوية حرف L تفصيل للعائلة",
     category: "New Modern Sofa",
-    image: "/working sample/modern-sofa-curved-cream-living-set.jpeg",
+    image: "/modern sofa/1798734373293.jpg.jpeg",
     caption:
-      "Complete custom curved cream living room sofa set with matching armchairs and area rug.",
+      "Spacious L-shape sectional built with pocket-spring comfort and kiln-dried wood.",
     captionAr:
-      "طقم صالة كامل بتصميم منحني باللون الكريمي مع كراسي جانبية وسجادة متناسقة.",
+      "كنب زاوية واسع مصمم براحة عالية وهيكل خشب طبيعي معالج.",
   },
   {
-    id: "ws-30",
-    title: "Curved Ivory & Espresso Trim Sofa",
-    titleAr: "كنب مودرن منحني عاجي بإطار بني داكن",
+    id: "ws-ms-5",
+    title: "Designer Lounge Sofa & Accent Chairs",
+    titleAr: "كنب صالة عصري مع كراسي جانبية",
     category: "New Modern Sofa",
-    image: "/working sample/modern-sofa-curved-ivory-espresso.jpeg",
+    image: "/modern sofa/1798734374921.jpg.jpeg",
     caption:
-      "Architectural barrel-back modern sofa finished in ivory fabric with dark wood contrast piping.",
+      "Coordinated modern sofa suite with refined stitching and custom leg finishes.",
     captionAr:
-      "كنب مودرن بتصميم دائري معماري منجد بقماش عاجي مع تحديد خشبي بني داكن متباين.",
+      "طقم كنب مودرن متناسق بخياطة متقنة وتشطيبات أرجل مخصصة.",
   },
   {
-    id: "ws-31",
-    title: "Cream Lounge Sofa & Matching Curtains",
-    titleAr: "طقم كنب صالة كريمي مع ستائر متناسقة",
+    id: "ws-ms-6",
+    title: "Minimalist Neutral Modern Sofa",
+    titleAr: "كنب مودرن بسيط بألوان محايدة",
     category: "New Modern Sofa",
-    image: "/working sample/modern-sofa-cream-lounge-curtains.jpeg",
+    image: "/modern sofa/1798734376880.jpg.jpeg",
     caption:
-      "Bespoke curved cream sectional and round swivel chairs coordinated with beige tieback curtains.",
+      "Calm neutral linen-textured sofa crafted for bright Qatar apartments and villas.",
     captionAr:
-      "كنب زاوية كريمي مفصل مع كراسي دائرية متناسقة مع ستائر بيج أنيقة.",
+      "كنب مودرن بملمس الكتان المحايد مثالي لشقق وفلل قطر العصرية.",
+  },
+  {
+    id: "ws-ms-7",
+    title: "Tailored U-Shape Modern Lounge Sofa",
+    titleAr: "كنب مودرن حرف U تفصيل للصالة",
+    category: "New Modern Sofa",
+    image: "/modern sofa/1798734378513.jpg.jpeg",
+    caption:
+      "Generous modern lounge seating with custom firmness and throw cushions.",
+    captionAr:
+      "جلسة صالة عصرية رحبة بمرونة إسفنج مخصصة ووسائد متناسقة.",
+  },
+  {
+    id: "ws-ms-8",
+    title: "Signature Workshop Modern Sofa",
+    titleAr: "كنب مودرن فاخر من ورشتنا مباشرة",
+    category: "New Modern Sofa",
+    image: "/modern sofa/1798734380660.jpg.jpeg",
+    caption:
+      "Direct workshop craftsmanship delivered and placed neatly in your home.",
+    captionAr:
+      "حرفية مباشرة من ورشتنا مع التوصيل والتركيب النظيف داخل منزلك.",
   },
 
-  // Bed (4 real custom upholstered bed samples)
+  // Custom Bed — public/bed (7 samples)
   {
-    id: "ws-50",
-    title: "Tall Vertical-Fluted Headboard Bed",
+    id: "ws-bed-1",
+    title: "Custom Upholstered Luxury Bed",
+    titleAr: "سرير منجد تفصيل فاخر",
+    category: "Custom Bed",
+    image: "/bed/IMG-20261225-WA0051.jpg.jpeg",
+    caption:
+      "Handcrafted King/Queen upholstered bed built on a reinforced squeak-free hardwood frame.",
+    captionAr:
+      "سرير منجد تفصيل بمقاس كينج أو كوين بهيكل خشب صلب معزز بدون أصوات.",
+  },
+  {
+    id: "ws-bed-2",
+    title: "Tall Fluted Headboard Custom Bed",
     titleAr: "سرير تفصيل بلوح رأسي طويل مضلع",
     category: "Custom Bed",
-    image: "/working sample/bed-tall-headboard-grey.jpeg",
+    image: "/bed/IMG-20261231-WA0028.jpg.jpeg",
     caption:
-      "Custom king-size upholstered bed with floor-to-ceiling vertical fluted headboard and nightstands.",
+      "Hotel-style vertical fluted padded headboard tailored in soft velvet or bouclé.",
     captionAr:
-      "سرير تفصيل مقاس كينج منجد مع لوح رأسي عمودي مضلع وطاولات جانبية مطابقة.",
+      "لوح رأسي مبطن مضلع عمودياً بطراز الفنادق منجد بالمخمل أو البوكليه.",
   },
   {
-    id: "ws-51",
-    title: "Custom Grey Velvet Curved Headboard Bed",
-    titleAr: "سرير منجد تفصيل بالمخمل الرمادي",
+    id: "ws-bed-3",
+    title: "Modern Velvet Bedroom Suite Bed",
+    titleAr: "سرير مخمل عصري لجناح النوم",
     category: "Custom Bed",
-    image: "/working sample/bed-grey-velvet-curved.jpeg",
+    image: "/bed/IMG-20261231-WA0153.jpg.jpeg",
     caption:
-      "Handcrafted upholstered bed frame with piped curved headboard in soft grey velvet.",
+      "Plush cushioned bed frame color-matched to your bedroom curtains and carpet.",
     captionAr:
-      "هيكل سرير منجد يدوياً بلوح رأسي منحني محدد بالمخمل الرمادي الناعم.",
+      "إطار سرير مبطن ناعم متناسق اللون مع ستائر وموكيت غرفة النوم.",
   },
   {
-    id: "ws-52",
-    title: "Modern White Upholstered Bed Frame",
-    titleAr: "سرير عصري منجد باللون الأبيض",
+    id: "ws-bed-4",
+    title: "Curved Soft-Edge Upholstered Bed",
+    titleAr: "سرير منجد بحواف دائرية ناعمة",
     category: "Custom Bed",
-    image: "/working sample/bed-white-upholstered.jpeg",
+    image: "/bed/IMG-20261231-WA0245.jpg.jpeg",
     caption:
-      "Crisp white cushioned platform bed frame built with solid wood base and rounded edges.",
+      "Contemporary rounded upholstered corners for a calm, family-friendly master bedroom.",
     captionAr:
-      "سرير عصري مبطن باللون الأبيض الناصع بقاعدة خشب صلب وحواف دائرية آمنة.",
+      "حواف منجدة دائرية عصرية لغرفة نوم رئيسية هادئة وآمنة للعائلة.",
   },
   {
-    id: "ws-53",
-    title: "Cream Upholstered Bed with LED Headboard",
-    titleAr: "سرير كريمي منجد مع إضاءة LED جانبية",
+    id: "ws-bed-5",
+    title: "Bespoke Padded Headboard & Frame",
+    titleAr: "لوح رأسي مبطن وإطار سرير تفصيل",
     category: "Custom Bed",
-    image: "/working sample/bed-cream-upholstered-led.jpeg",
+    image: "/bed/IMG-20261231-WA0247.jpg.jpeg",
     caption:
-      "Custom cream fabric bed frame featuring integrated vertical ambient LED headboard accents.",
+      "Custom mattress sizing with optional hydraulic under-bed storage and warm LED accents.",
     captionAr:
-      "سرير تفصيل بقماش كريمي فاخر مع إضاءة LED عمودية مدمجة في اللوح الرأسي.",
+      "مقاسات مخصصة للمرتبة مع خيار التخزين الهيدروليكي وإضاءة LED دافئة.",
+  },
+  {
+    id: "ws-bed-6",
+    title: "Designer Neutral Fabric Custom Bed",
+    titleAr: "سرير تفصيل بقماش محايد أنيق",
+    category: "Custom Bed",
+    image: "/bed/IMG-20261231-WA0255.jpg.jpeg",
+    caption:
+      "Clean tailored seams and supportive slatted base assembled right inside your bedroom.",
+    captionAr:
+      "خياطة متقنة وقاعدة قوية يتم تركيبها وتجميعها مباشرة في غرفة نومك.",
+  },
+  {
+    id: "ws-bed-7",
+    title: "Luxury Master Suite Custom Bed",
+    titleAr: "سرير تفصيل فاخر لغرفة النوم الرئيسية",
+    category: "Custom Bed",
+    image: "/bed/IMG-20261231-WA0258.jpg.jpeg",
+    caption:
+      "Statement custom bed design paired with matching upholstered bedside tables.",
+    captionAr:
+      "تصميم سرير تفصيل مميز مع طاولات جانبية منجدة مطابقة.",
   },
 
-  // Artificial Grass Carpet (5 samples)
+  // Artificial Grass Carpet — public/Artificial grass carpet (8 samples)
   {
-    id: "ws-32",
+    id: "ws-ag-1",
     title: "Lush Villa Courtyard Artificial Grass",
-    titleAr: "عشب صناعي أخضر كثيف لساحة الفيلا",
+    titleAr: "عشب صناعي أخضر لساحة وحديقة الفيلا",
     category: "Artificial Grass Carpet",
-    image: "/working sample/artificial-grass-villa-courtyard.jpeg",
+    image: "/Artificial grass carpet/IMG-20261231-WA0068.jpg.jpeg",
     caption:
-      "UV-stabilized natural green artificial grass carpet installed cleanly in villa garden.",
+      "UV-stabilized 40mm natural-look turf installed seamlessly across outdoor villa courtyards.",
     captionAr:
-      "عشب صناعي أخضر طبيعي مقاوم لأشعة الشمس تم تركيبه بنظافة في حديقة الفيلا.",
+      "عشب صناعي مقاوم للشمس بارتفاع 40 مم بمظهر طبيعي تم تركيبه بسلاسة في ساحة الفيلا.",
   },
   {
-    id: "ws-33",
-    title: "Garden Border & Patio Artificial Turf",
-    titleAr: "عشب صناعي لحواف الحديقة والفناء",
+    id: "ws-ag-2",
+    title: "Evergreen Garden & Patio Turf",
+    titleAr: "عشب صناعي أخضر للحدائق والجلسات الخارجية",
     category: "Artificial Grass Carpet",
-    image: "/working sample/artificial-grass-garden-border.jpeg",
+    image: "/Artificial grass carpet/IMG-20261231-WA0071.jpg.jpeg",
     caption:
-      "Seamless artificial grass carpeting wrapped neatly over raised planter curbs and walkways.",
+      "Soft, pet- and kid-friendly artificial grass with perforated drainage backing.",
     captionAr:
-      "عشب صناعي متجانس ملفوف بدقة فوق حواف الأحواض المرتفعة والممرات الخارجية.",
+      "عشب صناعي ناعم وآمن للأطفال والحيوانات مع قاعدة مثقبة لتصريف المياه.",
   },
   {
-    id: "ws-34",
-    title: "Indoor Lounge & Court Artificial Grass",
-    titleAr: "عشب صناعي للجلسات والملاعب المغطاة",
+    id: "ws-ag-3",
+    title: "Balcony & Rooftop Artificial Grass Carpet",
+    titleAr: "عشب صناعي للشرفات وأسطح المنازل",
     category: "Artificial Grass Carpet",
-    image: "/working sample/artificial-grass-indoor-lounge.jpeg",
+    image: "/Artificial grass carpet/IMG-20261231-WA0155.jpg.jpeg",
     caption:
-      "Dense, soft multi-tone artificial grass fitted cleanly inside covered outdoor seating bays.",
+      "Instant evergreen makeover for balconies and terraces with zero watering needed.",
     captionAr:
-      "عشب صناعي كثيف وناعم متعدد الدرجات تم تركيبه بدقة داخل جلسات خارجية مغطاة.",
+      "تجديد أخضر فوري للشرفات والتراسات بدون الحاجة للري أو القص.",
   },
   {
-    id: "ws-35",
-    title: "Large Outdoor Commercial Artificial Turf",
-    titleAr: "تركيب عشب صناعي لمساحات خارجية وتجارية واسعة",
+    id: "ws-ag-4",
+    title: "Poolside & Walkway Synthetic Lawn",
+    titleAr: "عشب صناعي لمحيط المسبح والممرات",
     category: "Artificial Grass Carpet",
-    image: "/working sample/artificial-grass-commercial-lawn.jpeg",
+    image: "/Artificial grass carpet/IMG-20261231-WA0162.jpg.jpeg",
     caption:
-      "Heavy-traffic UV-resistant artificial lawn installed across wide commercial walkways.",
+      "Heat-resistant multi-tone grass blades that stay vibrant under Qatar sunshine.",
     captionAr:
-      "عشب صناعي مقاوم للشمس والحركة الكثيفة تم تركيبه على ممرات وساحات خارجية واسعة.",
+      "ألياف عشب متعددة الدرجات مقاومة للحرارة تحافظ على لونها تحت شمس قطر.",
   },
   {
-    id: "ws-36",
-    title: "Illuminated Artificial Grass Wall & Wood Slats",
-    titleAr: "جدار عشب صناعي مضاء مع شرائح بديل الخشب",
+    id: "ws-ag-5",
+    title: "Precision-Trimmed Villa Lawn Turf",
+    titleAr: "تركيب دقيق للعشب الصناعي لحديقة الفيلا",
     category: "Artificial Grass Carpet",
-    image: "/working sample/artificial-grass-illuminated-wall.jpeg",
+    image: "/Artificial grass carpet/IMG-20261231-WA0167.jpg.jpeg",
     caption:
-      "Evening garden patio combining vertical green turf walls, fluted wood panels, and warm lighting.",
+      "Invisible joint taping and secure perimeter fixing around stone pavers and borders.",
     captionAr:
-      "جلسة حديقة مسائية تجمع بين جدران العشب الصناعي وألواح الخشب المضلعة والإضاءة الدافئة.",
+      "تثبيت مخفي للفواصل وقص دقيق حول الممرات الحجرية وحدود الحديقة.",
+  },
+  {
+    id: "ws-ag-6",
+    title: "Family Play Area Artificial Grass",
+    titleAr: "عشب صناعي لمنطقة لعب الأطفال والعائلة",
+    category: "Artificial Grass Carpet",
+    image: "/Artificial grass carpet/IMG-20261231-WA0170.jpg.jpeg",
+    caption:
+      "Thick cushioned turf surface ideal for outdoor family seating and kids' play zones.",
+    captionAr:
+      "سطح عشب صناعي كثيف ومريح مثالي لجلسات العائلة ومناطق لعب الأطفال.",
+  },
+  {
+    id: "ws-ag-7",
+    title: "Outdoor Lounge & Garden Wall Turf",
+    titleAr: "عشب صناعي للجلسات وجدران الحدائق",
+    category: "Artificial Grass Carpet",
+    image: "/Artificial grass carpet/IMG-20261231-WA0173.jpg.jpeg",
+    caption:
+      "Lush evergreen turf bringing natural greenery to modern outdoor spaces.",
+    captionAr:
+      "عشب صناعي أخضر يمنح المساحات الخارجية لمسة طبيعية منعشة.",
+  },
+  {
+    id: "ws-ag-8",
+    title: "Commercial & Residential Turf Installation",
+    titleAr: "تركيب عشب صناعي للمشاريع السكنية والتجارية",
+    category: "Artificial Grass Carpet",
+    image: "/Artificial grass carpet/IMG-20261231-WA0178.jpg.jpeg",
+    caption:
+      "Clean, fast 1–2 day outdoor artificial grass supply and fitting across Qatar.",
+    captionAr:
+      "توريد وتركيب سريع ونظيف للعشب الصناعي خلال يوم إلى يومين في قطر.",
   },
 
-  // Cabinet (4 samples)
+  // Cabinet — public/wall cabinet (11 samples)
   {
-    id: "ws-37",
-    title: "Full-Height Custom Matte White Cabinets",
-    titleAr: "خزائن بيضاء مطفية تفصيل من الأرض للسقف",
+    id: "ws-cab-1",
+    title: "Full-Height Custom Wall Cabinet",
+    titleAr: "خزانة جدارية تفصيل من الأرض للسقف",
     category: "Cabinet",
-    image: "/working sample/kitchen-cabinet-matte-white-full-height.jpeg",
+    image: "/wall cabinet/IMG-20261224-WA0041.jpg.jpeg",
     caption:
-      "Floor-to-ceiling custom cabinetry with sleek brushed handles and recessed lighting.",
+      "Floor-to-ceiling bespoke cabinet fabricated with soft-close hinges and sleek handles.",
     captionAr:
-      "خزائن تفصيل كاملة من الأرض للسقف بمقابض معدنية أنيقة وإضاءة سقفية مخفية.",
+      "خزانة تفصيل من الأرض للسقف بمفصلات إغلاق هادئ ومقابض عصرية أنيقة.",
   },
   {
-    id: "ws-38",
-    title: "Matte White 5-Door Custom Cabinetry",
-    titleAr: "خزانة بيضاء مطفية 5 أبواب تفصيل مع أدراج",
+    id: "ws-cab-2",
+    title: "Modern Matte Wardrobe & Storage Cabinet",
+    titleAr: "دولاب وخزانة تخزين مطفية عصرية",
     category: "Cabinet",
-    image: "/working sample/kitchen-cabinet-matte-white-5-door.jpeg",
+    image: "/wall cabinet/IMG-20261224-WA0043.jpg.jpeg",
     caption:
-      "Clean modern built-in storage cabinets with center soft-close drawers and silver handles.",
+      "Precision-fitted bedroom wardrobe maximizing every inch of wall storage.",
     captionAr:
-      "خزائن تخزين مدمجة بتصميم عصري مع أدراج وسطية بإغلاق هادئ ومقابض فضية.",
+      "دولاب غرفة نوم مفصل بدقة لاستغلال كل سنتيمتر من مساحة الجدار.",
   },
   {
-    id: "ws-39",
-    title: "Glass-Door Illuminated Cabinet Unit",
-    titleAr: "خزانة بأبواب زجاجية وإضاءة LED داخلية",
+    id: "ws-cab-3",
+    title: "Glass-Door & Warm LED Display Cabinet",
+    titleAr: "خزانة بأبواب زجاجية وإضاءة LED دافئة",
     category: "Cabinet",
-    image: "/working sample/kitchen-cabinet-glass-door-led-wardrobe.jpeg",
+    image: "/wall cabinet/IMG-20261231-WA0132.jpg.jpeg",
     caption:
-      "Custom tinted glass-door wooden shelving cabinet with integrated warm vertical LED strips.",
+      "Luxury tinted glass shutters paired with integrated vertical warm LED strip lighting.",
     captionAr:
-      "خزانة خشبية تفصيل بأبواب زجاجية داكنة وإضاءة LED داخلية عمودية دافئة.",
+      "أبواب زجاجية داكنة فاخرة مزودة بإضاءة شريطية LED دافئة مدمجة.",
   },
   {
-    id: "ws-40",
-    title: "Taupe Matte L-Shape Custom Cabinets",
-    titleAr: "خزائن تفصيل حرف L باللون الرمادي الدافئ المطفي",
+    id: "ws-cab-4",
+    title: "Bespoke Dressing Room Cabinet System",
+    titleAr: "نظام خزائن تفصيل لغرفة الملابس",
     category: "Cabinet",
-    image: "/working sample/kitchen-cabinet-taupe-l-shape-wardrobe.jpeg",
+    image: "/wall cabinet/IMG-20261231-WA0147.jpg.jpeg",
     caption:
-      "Floor-to-ceiling matte taupe corner cabinetry maximizing vertical storage space.",
+      "Custom internal shelving, hanging rails, and smooth soft-close drawer channels.",
     captionAr:
-      "خزائن زاوية مطفية باللون الرمادي الدافئ من الأرض للسقف لأقصى استغلال لمساحة التخزين.",
+      "أرفف داخلية مخصصة وقضبان تعليق وأدراج سلسة بنظام الإغلاق الهادئ.",
+  },
+  {
+    id: "ws-cab-5",
+    title: "Minimalist Built-In Wall Cabinets",
+    titleAr: "خزائن جدارية مدمجة بتصميم بسيط",
+    category: "Cabinet",
+    image: "/wall cabinet/IMG-20261231-WA0163.jpg.jpeg",
+    caption:
+      "Clean flush-mounted cabinet doors crafted from moisture-resistant boards.",
+    captionAr:
+      "أبواب خزائن مدمجة أنيقة مصنوعة من ألواح عالية الجودة مقاومة للرطوبة.",
+  },
+  {
+    id: "ws-cab-6",
+    title: "Custom Kitchen & Utility Cabinets",
+    titleAr: "خزائن مطبخ وخدمات تفصيل حسب الطلب",
+    category: "Cabinet",
+    image: "/wall cabinet/IMG-20261231-WA0244.jpg.jpeg",
+    caption:
+      "Easy-to-wipe durable cabinet finishes engineered for daily kitchen and home use.",
+    captionAr:
+      "تشطيبات خزائن متينة وسهلة التنظيف مصممة للاستخدام اليومي.",
+  },
+  {
+    id: "ws-cab-7",
+    title: "Luxury Wood-Finish Wall Cabinet Unit",
+    titleAr: "وحدة خزائن جدارية بتشطيب خشبي فاخر",
+    category: "Cabinet",
+    image: "/wall cabinet/IMG-20261231-WA0254.jpg.jpeg",
+    caption:
+      "Warm wood-grain cabinet doors with concealed hardware and custom partitioning.",
+    captionAr:
+      "أبواب خزائن بنقشة خشبية دافئة مع مفصلات مخفية وتقسيم داخلي مخصص.",
+  },
+  {
+    id: "ws-cab-8",
+    title: "Full-Wall TV & Storage Cabinet",
+    titleAr: "خزانة جدارية كاملة للتلفزيون والتخزين",
+    category: "Cabinet",
+    image: "/wall cabinet/IMG-20261231-WA0256.jpg.jpeg",
+    caption:
+      "Architectural built-in storage unit tailored cleanly to your living space.",
+    captionAr:
+      "وحدة تخزين مدمجة بتصميم معماري مفصلة بدقة لصالة المعيشة.",
+  },
+  {
+    id: "ws-cab-9",
+    title: "Walk-In Closet Shelving & Drawers",
+    titleAr: "أرفف وأدراج غرفة الملابس المتكاملة",
+    category: "Cabinet",
+    image: "/wall cabinet/IMG-20261231-WA0257.jpg.jpeg",
+    caption:
+      "Organized walk-in wardrobe layout built to exact room measurements.",
+    captionAr:
+      "تصميم منظم لغرفة الملابس مصنوع وفق المقاسات الدقيقة للغرفة.",
+  },
+  {
+    id: "ws-cab-10",
+    title: "Contemporary Multi-Door Wall Cabinet",
+    titleAr: "خزانة جدارية عصرية متعددة الأبواب",
+    category: "Cabinet",
+    image: "/wall cabinet/IMG-20261231-WA0261.jpg.jpeg",
+    caption:
+      "Sleek full-height doors with balanced proportions and silent closing hinges.",
+    captionAr:
+      "أبواب أنيقة كاملة الارتفاع بتناسق دقيق ومفصلات إغلاق صامتة.",
+  },
+  {
+    id: "ws-cab-11",
+    title: "Custom Fitted Bedroom & Hall Cabinet",
+    titleAr: "خزانة تفصيل لغرف النوم والصالات",
+    category: "Cabinet",
+    image: "/wall cabinet/IMG-20261231-WA0264.jpg.jpeg",
+    caption:
+      "Complete custom cabinet fabrication and clean installation across Qatar.",
+    captionAr:
+      "تصنيع وتركيب كامل ونظيف لخزائن التفصيل في جميع أنحاء قطر.",
   },
 
-  // Wallpaper (5 samples)
+  // Wallpaper — public/walpaper (6 samples)
   {
-    id: "ws-41",
-    title: "Marble & Fluted Wall Feature Design",
-    titleAr: "جدار ديكور رخامي مع ألواح بديل الخشب",
+    id: "ws-wp-1",
+    title: "Luxury Feature Wall Wallpaper",
+    titleAr: "ورق جدران فاخر لجدار الديكور",
     category: "Wallpaper",
-    image: "/working sample/wallpaper-marble-and-fluted-wall.jpeg",
+    image: "/walpaper/IMG-20261231-WA0037.jpg.jpeg",
     caption:
-      "Luxury marble-effect center panel framed by symmetrical fluted vertical wall panels.",
+      "Washable European & Korean textured wallpaper installed bubble-free with invisible seams.",
     captionAr:
-      "لوح ديكور مركزي بتأثير الرخام الفاخر محاط بألواح جدارية مضلعة متناظرة.",
+      "ورق جدران أوروبي وكوري قابل للغسل يتم تركيبه بدون فقاعات أو فواصل ظاهرة.",
   },
   {
-    id: "ws-42",
-    title: "3D Natural Stone-Effect Wallpaper",
-    titleAr: "ورق جدران ثلاثي الأبعاد بنقشة الحجر الطبيعي",
+    id: "ws-wp-2",
+    title: "3D & Textured Modern Wallpaper",
+    titleAr: "ورق جدران عصري ثلاثي الأبعاد وبملمس فاخر",
     category: "Wallpaper",
-    image: "/working sample/wallpaper-3d-natural-stone.jpeg",
+    image: "/walpaper/IMG-20261231-WA0039.jpg.jpeg",
     caption:
-      "Realistic rustic stone-brick 3D wallpaper applied seamlessly across full feature walls.",
+      "Architectural 3D wall texture transforming living rooms and bedrooms in a single day.",
     captionAr:
-      "ورق جدران ثلاثي الأبعاد بشكل الحجر الطبيعي الواقعي تم تركيبه بسلاسة على كامل جدران الديكور.",
+      "ورق جدران ثلاثي الأبعاد يجدد مظهر الصالات وغرف النوم خلال يوم واحد فقط.",
   },
   {
-    id: "ws-43",
-    title: "3D Stone Wallpaper Corner Feature Wall",
-    titleAr: "ورق جدران حجري ثلاثي الأبعاد لزاوية الغرفة",
+    id: "ws-wp-3",
+    title: "Elegant Neutral Linen Wallpaper",
+    titleAr: "ورق جدران بملمس الكتان المحايد الأنيق",
     category: "Wallpaper",
-    image: "/working sample/wallpaper-3d-stone-corner-wall.jpeg",
+    image: "/walpaper/IMG-20261231-WA0135.jpg.jpeg",
     caption:
-      "Seamless corner alignment of textured 3D stone wallpaper over bright marble floors.",
+      "Subtle wipeable fabric-look wallpaper ideal for bright halls and villa corridors.",
     captionAr:
-      "محاذاة سلسة لزوايا ورق الجدران الحجري ثلاثي الأبعاد فوق أرضيات الرخام المشرقة.",
+      "ورق جدران بمظهر قماشي ناعم وقابل للمسح مثالي للصالات وممرات الفلل.",
   },
   {
-    id: "ws-44",
-    title: "Kids Room Castle Patterned Wallpaper",
-    titleAr: "ورق جدران بنقشة القلعة لغرفة الأطفال",
+    id: "ws-wp-4",
+    title: "Custom Accent Wall Mural & Paneling",
+    titleAr: "جدارية ورق جدران مخصصة لجدار الديكور",
     category: "Wallpaper",
-    image: "/working sample/wallpaper-kids-castle-full-wall.jpeg",
+    image: "/walpaper/IMG-20261231-WA0145.jpg.jpeg",
     caption:
-      "Washable pastel castle-theme kids bedroom wallpaper installed cleanly around walls.",
+      "Statement mural wallpaper aligned with precision around wall trims and lighting.",
     captionAr:
-      "ورق جدران لغرف الأطفال بنقشة القلعة قابل للغسل تم تركيبه بدقة ونظافة.",
+      "ورق جدران جداري مميز مثبت بدقة حول ديكورات الجدار والإضاءة.",
   },
   {
-    id: "ws-45",
-    title: "Kids Room Cars Patterned Wallpaper",
-    titleAr: "ورق جدران بنقشة السيارات لغرفة الأطفال",
+    id: "ws-wp-5",
+    title: "Bedroom & Living Room Designer Wallpaper",
+    titleAr: "ورق جدران بتصميم راقٍ لغرف النوم والصالات",
     category: "Wallpaper",
-    image: "/working sample/wallpaper-kids-cars-blue-wall.jpeg",
+    image: "/walpaper/IMG-20261231-WA0148.jpg.jpeg",
     caption:
-      "Playful blue cars patterned washable wallpaper neatly trimmed around doors and ceilings.",
+      "Zero-mess 1-day wallpaper installation with complete sample books brought to your home.",
     captionAr:
-      "ورق جدران أزرق مبهج بنقشة السيارات قابل للغسل ومقصوص بدقة حول الأبواب والأسقف.",
+      "تركيب ورق جدران نظيف خلال يوم واحد مع إحضار كتالوجات العينات إلى منزلك.",
+  },
+  {
+    id: "ws-wp-6",
+    title: "Washable Vinyl Interior Wallpaper",
+    titleAr: "ورق جدران فينيل قابل للغسل للديكور الداخلي",
+    category: "Wallpaper",
+    image: "/walpaper/IMG-20261231-WA0174.jpg.jpeg",
+    caption:
+      "Durable moisture-resistant vinyl wallpaper fitted seamlessly from floor to ceiling.",
+    captionAr:
+      "ورق جدران فينيل متين مقاوم للرطوبة مركب بسلاسة من الأرض للسقف.",
   },
 ];

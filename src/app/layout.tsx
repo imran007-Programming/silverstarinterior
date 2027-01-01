@@ -105,9 +105,12 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: "/logo/favicon.png",
-    shortcut: "/logo/favicon.png",
-    apple: "/logo/favicon.png",
+    icon: [
+      { url: "/logo/favicon.png?v=2", type: "image/png", sizes: "512x512" },
+      { url: "/favicon.ico?v=2", sizes: "any" },
+    ],
+    shortcut: "/logo/favicon.png?v=2",
+    apple: "/apple-icon.png?v=2",
   },
 };
 

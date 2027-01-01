@@ -43,7 +43,7 @@ export const journalPosts: BlogPost[] = [
       "Learn how high-density orthopedic foam, solid wood framing, and stain-resistant Turkish velvet keep your Majlis looking regal for years.",
     excerptAr:
       "تعرف على كيفية اختيار الإسفنج الطبي عالي الكثافة والخشب الصلب والمخمل التركي المقاوم للبقع ليبقى مجلسك فخماً لسنوات.",
-    image: "/working sample/arabic-majlis-u-shape-villa.jpeg",
+    image: "/arabic majlis/arabic-majlis-u-shape-villa.jpeg",
     relatedServiceSlug: "arabic-majlis-sofa",
     sections: [
       {
@@ -98,7 +98,7 @@ export const journalPosts: BlogPost[] = [
       "Discover why Stone Plastic Composite (SPC) click-lock planks resist water, scratches, and heat—and install cleanly over existing tiles in 1–2 days.",
     excerptAr:
       "اكتشف لماذا تقاوم ألواح SPC بنظام الكليك لوك الماء والخدوش والحرارة ويتم تركيبها بنظافة فوق البلاط خلال يوم إلى يومين.",
-    image: "/working sample/spc-grey-oak-living-room.jpeg",
+    image: "/floor/1798734476426.jpg.jpeg",
     relatedServiceSlug: "waterproof-floor-spc",
     sections: [
       {
@@ -153,7 +153,7 @@ export const journalPosts: BlogPost[] = [
       "How thermal blackout linings, sheer wave drapes, and silent motorized tracks block harsh sun and elevate floor-to-ceiling windows.",
     excerptAr:
       "كيف تحجب بطانات البلاك أوت الحرارية وشيفون الويف والمسارات الكهربائية الصامتة حرارة الشمس وترتقي بنوافذ الفيلا.",
-    image: "/working sample/curtains-warm-beige-wave.jpeg",
+    image: "/curtains/1798734441793.jpg.jpeg",
     relatedServiceSlug: "curtains",
     sections: [
       {
@@ -263,7 +263,7 @@ export const journalPosts: BlogPost[] = [
       "How a custom-made velvet bed frame, vertical fluted headboard, and warm LED accents turn any bedroom into a calm luxury suite.",
     excerptAr:
       "كيف يحول السرير المنجد بالمخمل واللوح الرأسي المضلع وإضاءة LED الدافئة غرفة نومك إلى جناح فندقي هادئ وفاخر.",
-    image: "/working sample/bed-tall-headboard-grey.jpeg",
+    image: "/bed/IMG-20261231-WA0153.jpg.jpeg",
     relatedServiceSlug: "bed",
     sections: [
       {
@@ -318,7 +318,7 @@ export const journalPosts: BlogPost[] = [
       "Two high-impact upgrades for Qatar villas: evergreen UV-stabilized garden turf with zero watering, and sleek floor-to-ceiling soft-close cabinets.",
     excerptAr:
       "تحديثان عمليان لفلل قطر: عشب صناعي أخضر مقاوم للشمس بدون ري، وخزائن تفصيل من الأرض للسقف بأدراج إغلاق هادئ.",
-    image: "/working sample/artificial-grass-villa-courtyard.jpeg",
+    image: "/Artificial grass carpet/IMG-20261231-WA0155.jpg.jpeg",
     relatedServiceSlug: "artificial-grass-carpet",
     sections: [
       {

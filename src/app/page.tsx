@@ -18,20 +18,20 @@ export default function HomePage() {
       <HighlightsStrip />
       <CollectionsBentoSection />
       <VisualBreakBanner
-        src="/banner_images/curtains_banner.jpeg"
-        alt="Custom luxury curtains banner showcase"
+        src="/banner_images/modern-curtains-banner.jpeg"
+        alt="Modern luxury floor-to-ceiling wave curtains in a Qatar villa"
       />
       <ProcessSection />
       <VisualBreakBanner
-        src="/banner_images/mojlis_sofa.jpeg"
-        alt="Custom Arabic Majlis and luxury sofa banner showcase"
+        src="/banner_images/modern-majlis-sofa-banner.jpeg"
+        alt="Contemporary luxury Arabic Majlis and curved modern sofa lounge"
       />
       <ShowroomSplitSection />
       <CustomWorkSplitSection />
       <ChooseServicesSection />
       <VisualBreakBanner
-        src="/banner_images/Gemini_Generated_Image_23f07e0e4e3bc294.jpeg"
-        alt="Waterproof Floor SPC planks installation banner showcase"
+        src="/banner_images/modern-spc-flooring-banner.jpeg"
+        alt="Modern herringbone waterproof SPC wood flooring in a luxury hall"
       />
       <PortfolioSection
         showFilter={false}
