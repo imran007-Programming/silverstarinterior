@@ -41,6 +41,13 @@ export function ZoomableLightboxModal({
   const [stageSize, setStageSize] = useState({ width: 900, height: 520 });
   const [naturalSize, setNaturalSize] = useState({ width: 1200, height: 800 });
   const didDragRef = useRef(false);
+  const zoomRef = useRef(1);
+  const pinchRef = useRef<{ startDist: number; startZoom: number } | null>(null);
+  const [isPinching, setIsPinching] = useState(false);
+
+  useEffect(() => {
+    zoomRef.current = zoomLevel;
+  }, [zoomLevel]);
 
   const isOpen = currentIndex !== null && images[currentIndex] !== undefined;
   const activeImage = isOpen ? images[currentIndex] : null;
@@ -76,8 +83,87 @@ export function ZoomableLightboxModal({
     onChangeIndex((currentIndex + 1) % images.length);
   };
 
+  // Desktop mouse-wheel zoom + Mobile two-finger pinch-to-zoom
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!isOpen || !stage) return;
+
+    function getTouchDistance(touches: TouchList) {
+      const dx = touches[0].clientX - touches[1].clientX;
+      const dy = touches[0].clientY - touches[1].clientY;
+      return Math.hypot(dx, dy);
+    }
+
+    function onWheel(e: WheelEvent) {
+      e.preventDefault();
+      e.stopPropagation();
+      const delta = -e.deltaY * 0.0022;
+      setZoomLevel((prev) => {
+        const next = Math.min(3.5, Math.max(1, prev + delta));
+        if (next <= 1.02) {
+          setPan({ x: 0, y: 0 });
+          return 1;
+        }
+        return Number(next.toFixed(3));
+      });
+    }
+
+    function onTouchStart(e: TouchEvent) {
+      if (e.touches.length === 2) {
+        e.preventDefault();
+        pinchRef.current = {
+          startDist: getTouchDistance(e.touches),
+          startZoom: zoomRef.current,
+        };
+        setIsPinching(true);
+        didDragRef.current = true;
+      }
+    }
+
+    function onTouchMove(e: TouchEvent) {
+      if (e.touches.length === 2 && pinchRef.current) {
+        e.preventDefault();
+        const dist = getTouchDistance(e.touches);
+        if (pinchRef.current.startDist > 0) {
+          const ratio = dist / pinchRef.current.startDist;
+          const next = Math.min(3.5, Math.max(1, pinchRef.current.startZoom * ratio));
+          if (next <= 1.02) {
+            setZoomLevel(1);
+            setPan({ x: 0, y: 0 });
+          } else {
+            setZoomLevel(Number(next.toFixed(3)));
+          }
+        }
+      }
+    }
+
+    function onTouchEnd(e: TouchEvent) {
+      if (e.touches.length < 2 && pinchRef.current) {
+        pinchRef.current = null;
+        setIsPinching(false);
+        window.setTimeout(() => {
+          didDragRef.current = false;
+        }, 80);
+      }
+    }
+
+    stage.addEventListener("wheel", onWheel, { passive: false });
+    stage.addEventListener("touchstart", onTouchStart, { passive: false });
+    stage.addEventListener("touchmove", onTouchMove, { passive: false });
+    stage.addEventListener("touchend", onTouchEnd);
+    stage.addEventListener("touchcancel", onTouchEnd);
+
+    return () => {
+      stage.removeEventListener("wheel", onWheel);
+      stage.removeEventListener("touchstart", onTouchStart);
+      stage.removeEventListener("touchmove", onTouchMove);
+      stage.removeEventListener("touchend", onTouchEnd);
+      stage.removeEventListener("touchcancel", onTouchEnd);
+    };
+  }, [isOpen]);
+
   const handleZoomIn = () => {
-    setZoomLevel((z) => Math.min(3, Number((z + 0.5).toFixed(1))));
+    setZoomLevel((z) => Math.min(3.5, Number((z + 0.5).toFixed(1))));
   };
 
   const handleZoomOut = () => {
@@ -163,6 +249,7 @@ export function ZoomableLightboxModal({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
+          data-lenis-prevent
           onClick={() => {
             resetZoomAndPan();
             onClose();
@@ -205,7 +292,7 @@ export function ZoomableLightboxModal({
                 <button
                   type="button"
                   onClick={handleZoomIn}
-                  disabled={zoomLevel >= 3}
+                  disabled={zoomLevel >= 3.5}
                   aria-label="Zoom in"
                   className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-white/15 text-[#fffaf4] transition-colors hover:border-[#d7b57d] hover:text-[#d7b57d] disabled:cursor-not-allowed disabled:opacity-40"
                 >
@@ -244,7 +331,15 @@ export function ZoomableLightboxModal({
             >
               <motion.div
                 key={`${currentIndex}-${zoomLevel > 1 ? "zoomed" : "fit"}`}
-                drag={zoomLevel > 1 ? true : images.length > 1 ? "x" : false}
+                drag={
+                  isPinching
+                    ? false
+                    : zoomLevel > 1
+                      ? true
+                      : images.length > 1
+                        ? "x"
+                        : false
+                }
                 dragConstraints={
                   zoomLevel > 1
                     ? {
@@ -267,7 +362,11 @@ export function ZoomableLightboxModal({
                   x: zoomLevel > 1 ? clampedPanX : 0,
                   y: zoomLevel > 1 ? clampedPanY : 0,
                 }}
-                transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                transition={
+                  isPinching
+                    ? { duration: 0 }
+                    : { duration: 0.16, ease: [0.22, 1, 0.36, 1] }
+                }
                 className={`relative h-full w-full origin-center ${
                   zoomLevel > 1
                     ? "cursor-grab active:cursor-grabbing"
@@ -300,11 +399,11 @@ export function ZoomableLightboxModal({
                   <span>
                     {zoomLevel > 1
                       ? lang === "ar"
-                        ? "اسحب لتحريك الصورة المكبرة"
-                        : "Drag or swipe to pan around"
+                        ? "اسحب للتحريك • مرّر أو قرّب بأصبعين للتكبير"
+                        : "Drag to pan • Scroll / pinch to zoom"
                       : lang === "ar"
-                        ? "اضغط للتكبير • اسحب للتنقل"
-                        : "Click to zoom • Swipe to browse"}
+                        ? "مرّر أو قرّب بأصبعين للتكبير • اسحب للتنقل"
+                        : "Scroll / pinch to zoom • Swipe to browse"}
                   </span>
                 </span>
               </div>
