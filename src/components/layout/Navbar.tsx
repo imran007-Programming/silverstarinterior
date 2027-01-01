@@ -92,8 +92,8 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        "pointer-events-none sticky top-0 z-50 -mb-[74px] h-[74px] transition-all duration-500 ease-out sm:-mb-[78px] sm:h-[78px]",
-        isScrolled ? "px-3 pt-2.5 sm:px-6 sm:pt-3" : "px-0 pt-0"
+        "pointer-events-none sticky top-0 z-50 -mb-[66px] h-[66px] transition-all duration-500 ease-out sm:-mb-[78px] sm:h-[78px]",
+        isScrolled ? "px-2.5 pt-2 sm:px-6 sm:pt-3" : "px-0 pt-0"
       )}
     >
       <div
@@ -106,24 +106,24 @@ export function Navbar() {
       >
         <div
           className={cn(
-            "mx-auto flex w-full max-w-7xl items-center justify-between gap-3 px-4 transition-all duration-500 ease-out sm:px-6 lg:px-8",
-            isScrolled ? "h-[62px] sm:h-[66px]" : "h-[74px] sm:h-[78px]"
+            "mx-auto flex w-full max-w-7xl items-center justify-between gap-2 px-3 transition-all duration-500 ease-out sm:gap-3 sm:px-6 lg:px-8",
+            isScrolled ? "h-[56px] sm:h-[66px]" : "h-[66px] sm:h-[78px]"
           )}
         >
         {/* Brand Lockup with Custom Logo */}
-        <Link href="/" className="group flex shrink-0 items-center gap-3">
-          <div className="relative h-11 w-11 shrink-0 transition-transform duration-300 group-hover:scale-105 sm:h-12 sm:w-12">
+        <Link href="/" className="group flex min-w-0 items-center gap-2 sm:shrink-0 sm:gap-3">
+          <div className="relative h-8 w-8 shrink-0 transition-transform duration-300 group-hover:scale-105 sm:h-11 sm:w-11 lg:h-12 lg:w-12">
             <Image
               src="/logo/Gemini_Generated_Image_dca4e560f5e45ef7.png"
               alt={t.brandName}
               fill
-              sizes="48px"
+              sizes="(max-width: 640px) 32px, 48px"
               className="object-contain"
               priority
             />
           </div>
-          <div className="leading-none">
-            <span className="block text-[14px] font-semibold uppercase tracking-[0.04em] text-[#fffaf4] sm:text-[15.5px]">
+          <div className="min-w-0 leading-none">
+            <span className="block truncate text-[11.5px] font-semibold uppercase tracking-[0.02em] text-[#fffaf4] sm:text-[15.5px] sm:tracking-[0.04em]">
               {t.brandName}
             </span>
             <span className="mt-1 hidden text-[9px] font-medium uppercase tracking-[0.18em] text-[#d7b57d]/85 sm:block">
@@ -224,7 +224,7 @@ export function Navbar() {
         </nav>
 
         {/* Right Actions: Dual-Flag Pill Toggle + Gold Book Free Visit */}
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <button
             type="button"
             dir="ltr"
@@ -239,28 +239,28 @@ export function Navbar() {
                 ? "Switch language to English"
                 : "Switch language to Arabic"
             }
-            className="inline-flex shrink-0 cursor-pointer items-center rounded-full border border-[#d7b57d]/35 bg-black/30 p-0.5 text-[11px] font-semibold transition-colors hover:border-[#d7b57d]/70"
+            className="inline-flex shrink-0 cursor-pointer items-center rounded-full border border-[#d7b57d]/35 bg-black/30 p-0.5 text-[10px] font-semibold transition-colors hover:border-[#d7b57d]/70 sm:text-[11px]"
           >
             <span
               className={cn(
-                "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 transition-colors duration-200",
+                "inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 transition-colors duration-200 sm:gap-1.5 sm:px-2.5 sm:py-1",
                 lang === "ar"
                   ? "bg-[#d7b57d] text-[#1c1610]"
                   : "text-[#f8f5ef]/70"
               )}
             >
-              <QatarFlag className="h-3.5 w-5" />
+              <QatarFlag className="h-3 w-4 sm:h-3.5 sm:w-5" />
               <span>AR</span>
             </span>
             <span
               className={cn(
-                "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 transition-colors duration-200",
+                "inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 transition-colors duration-200 sm:gap-1.5 sm:px-2.5 sm:py-1",
                 lang === "en"
                   ? "bg-[#d7b57d] text-[#1c1610]"
                   : "text-[#f8f5ef]/70"
               )}
             >
-              <UsaFlag className="h-3.5 w-5" />
+              <UsaFlag className="h-3 w-4 sm:h-3.5 sm:w-5" />
               <span>EN</span>
             </span>
           </button>
@@ -289,15 +289,15 @@ export function Navbar() {
             aria-label="Toggle navigation menu"
             aria-expanded={mobileOpen}
             className={cn(
-              "inline-flex h-10 w-10 cursor-pointer flex-col items-center justify-center gap-[5px] border border-[#d7b57d]/35 text-[#fffaf4] transition-all duration-500 hover:border-[#d7b57d] lg:hidden",
+              "inline-flex h-8 w-8 shrink-0 cursor-pointer flex-col items-center justify-center gap-[4.5px] border border-[#d7b57d]/35 text-[#fffaf4] transition-all duration-500 hover:border-[#d7b57d] sm:h-10 sm:w-10 sm:gap-[5px] lg:hidden",
               isScrolled ? "rounded-full" : "rounded-xl"
             )}
           >
             <motion.span
               animate={
                 mobileOpen
-                  ? { rotate: 45, y: 6.5, width: 18 }
-                  : { rotate: 0, y: 0, width: 18 }
+                  ? { rotate: 45, y: 6, width: 16 }
+                  : { rotate: 0, y: 0, width: 16 }
               }
               transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
               className="block h-[1.5px] rounded-full bg-[#fffaf4]"
@@ -309,13 +309,13 @@ export function Navbar() {
                   : { opacity: 1, scaleX: 1 }
               }
               transition={{ duration: 0.2, ease: "easeOut" }}
-              className="block h-[1.5px] w-[14px] rounded-full bg-[#d7b57d]"
+              className="block h-[1.5px] w-[12px] rounded-full bg-[#d7b57d]"
             />
             <motion.span
               animate={
                 mobileOpen
-                  ? { rotate: -45, y: -6.5, width: 18 }
-                  : { rotate: 0, y: 0, width: 18 }
+                  ? { rotate: -45, y: -6, width: 16 }
+                  : { rotate: 0, y: 0, width: 16 }
               }
               transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
               className="block h-[1.5px] rounded-full bg-[#fffaf4]"
