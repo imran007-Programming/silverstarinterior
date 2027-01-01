@@ -40,6 +40,7 @@ function ServiceBentoCard({
         src={service.image}
         alt={loc.title}
         fill
+        loading="eager"
         sizes={
           featured
             ? "(max-width: 1024px) 100vw, 34vw"

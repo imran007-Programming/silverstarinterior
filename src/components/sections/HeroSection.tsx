@@ -113,7 +113,7 @@ export function HeroSection() {
               autoPlay={isActive && !isPaused}
               muted
               playsInline
-              preload="auto"
+              preload={isActive ? "metadata" : "none"}
               onTimeUpdate={() => handleTimeUpdate(idx)}
               onEnded={() => handleVideoEnded(idx)}
               className={cn(
