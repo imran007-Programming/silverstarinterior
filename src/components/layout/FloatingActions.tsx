@@ -6,7 +6,7 @@ import { useSmoothScroll } from "@/components/animations/SmoothScrollProvider";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { getWhatsAppUrl, siteConfig } from "@/data/site";
 
-function WhatsAppIcon({ className }: { className?: string }) {
+function WhatsAppGlyph({ className }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -89,11 +89,11 @@ export function FloatingActions() {
           </span>
 
           <div className="relative flex h-14 w-14 items-center justify-center">
-            {/* Wave Ring 1 */}
+            {/* Green Wave Ring 1 */}
             <motion.span
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 rounded-full border-2 border-brand"
-              initial={{ scale: 1, opacity: 0.7 }}
+              className="pointer-events-none absolute inset-0 rounded-full border-2 border-[#25D366]"
+              initial={{ scale: 1, opacity: 0.75 }}
               animate={{ scale: 1.85, opacity: 0 }}
               transition={{
                 duration: 2.2,
@@ -102,11 +102,11 @@ export function FloatingActions() {
               }}
             />
 
-            {/* Wave Ring 2 (Staggered) */}
+            {/* Green Wave Ring 2 (Staggered) */}
             <motion.span
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 rounded-full bg-brand/35"
-              initial={{ scale: 1, opacity: 0.55 }}
+              className="pointer-events-none absolute inset-0 rounded-full bg-[#25D366]/35"
+              initial={{ scale: 1, opacity: 0.6 }}
               animate={{ scale: 1.65, opacity: 0 }}
               transition={{
                 duration: 2.2,
@@ -116,7 +116,7 @@ export function FloatingActions() {
               }}
             />
 
-            {/* Core Luxury Button */}
+            {/* Full-Rounded Green WhatsApp Button */}
             <motion.a
               href={getWhatsAppUrl()}
               target="_blank"
@@ -124,9 +124,9 @@ export function FloatingActions() {
               aria-label="Chat on WhatsApp"
               whileHover={{ scale: 1.08 }}
               whileTap={{ scale: 0.94 }}
-              className="relative z-10 flex h-14 w-14 items-center justify-center rounded-full border-2 border-primary bg-brand text-primary shadow-xl shadow-primary/35 ring-2 ring-brand/50 transition-colors hover:bg-highlight-bright"
+              className="relative z-10 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-xl shadow-[#25D366]/35 transition-colors hover:bg-[#20bd5a]"
             >
-              <WhatsAppIcon className="h-6 w-6" />
+              <WhatsAppGlyph className="h-7 w-7" />
             </motion.a>
           </div>
         </div>
