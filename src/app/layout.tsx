@@ -93,9 +93,9 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     images: [
       {
-        url: "/masjid_carpets/Gemini_Generated_Image_29d663bab266031b.jpeg",
-        width: 1200,
-        height: 630,
+        url: "/banner_images/modern-majlis-sofa-banner.jpeg",
+        width: 1600,
+        height: 900,
         alt: `${siteConfig.name} — Interior & Decor Services in Qatar`,
       },
     ],
@@ -104,7 +104,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${siteConfig.name} | ${siteConfig.tagline}`,
     description: siteConfig.description,
-    images: ["/masjid_carpets/Gemini_Generated_Image_29d663bab266031b.jpeg"],
+    images: ["/banner_images/modern-majlis-sofa-banner.jpeg"],
   },
   robots: {
     index: true,

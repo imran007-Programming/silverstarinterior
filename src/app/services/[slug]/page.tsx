@@ -18,8 +18,24 @@ export async function generateMetadata({
   if (!service) return { title: "Service Not Found" };
 
   return {
-    title: service.title,
+    title: `${service.title} in Qatar`,
     description: service.shortDescription,
+    alternates: {
+      canonical: `/services/${service.slug}/`,
+    },
+    openGraph: {
+      title: `${service.title} | Silver Star Interior Qatar`,
+      description: service.shortDescription,
+      url: `/services/${service.slug}/`,
+      images: [
+        {
+          url: service.image,
+          width: 1200,
+          height: 800,
+          alt: `${service.title} — Silver Star Interior Qatar`,
+        },
+      ],
+    },
   };
 }
 

@@ -64,12 +64,12 @@ export function Footer() {
         className="mx-auto h-[1px] w-full max-w-7xl bg-gradient-to-r from-transparent via-[#d7b57d]/60 to-transparent"
       />
 
-      <Container className="pb-12 pt-16 lg:pb-16 lg:pt-20">
-        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-12 lg:gap-10">
-          {/* Col 1: Brand Lockup + Glowing WhatsApp Pill + Instagram Pill */}
-          <div className="lg:col-span-3">
+      <Container className="pb-10 pt-12 sm:pb-12 sm:pt-16 lg:pb-16 lg:pt-20">
+        <div className="grid grid-cols-2 gap-x-5 gap-y-10 sm:gap-10 lg:grid-cols-12">
+          {/* Col 1: Brand Lockup + Social Icons */}
+          <div className="min-w-0 lg:col-span-3">
             <Link href="/" className="group inline-block">
-              <div className="relative h-20 w-20 transition-transform duration-300 group-hover:scale-105">
+              <div className="relative h-14 w-14 transition-transform duration-300 group-hover:scale-105 sm:h-20 sm:w-20">
                 <Image
                   src="/logo/favicon.png"
                   alt={t.brandName}
@@ -78,19 +78,19 @@ export function Footer() {
                   className="object-contain"
                 />
               </div>
-              <span className="mt-3 block font-serif text-2xl font-semibold tracking-[-0.02em] text-[#fffaf4]">
+              <span className="mt-2.5 block font-serif text-lg font-semibold leading-snug tracking-[-0.02em] text-[#fffaf4] sm:mt-3 sm:text-2xl">
                 {t.brandName}
               </span>
-              <span className="mt-1 block text-[10px] font-medium uppercase tracking-[0.2em] text-[#d7b57d]/80">
+              <span className="mt-1 block text-[9px] font-medium uppercase tracking-[0.14em] text-[#d7b57d]/80 sm:text-[10px] sm:tracking-[0.2em]">
                 {t.brandSub}
               </span>
             </Link>
 
-            <p className="mt-4 max-w-xs text-xs leading-relaxed text-[#f8f5ef]/70">
+            <p className="mt-3 max-w-xs text-[11.5px] leading-relaxed text-[#f8f5ef]/70 sm:mt-4 sm:text-xs">
               {t.footer.description}
             </p>
 
-            <div className="mt-6 flex items-center gap-2.5">
+            <div className="mt-5 flex items-center gap-2.5 sm:mt-6">
               {/* Full-Rounded Green WhatsApp Icon */}
               <a
                 href={getWhatsAppUrl()}
@@ -124,8 +124,8 @@ export function Footer() {
           </div>
 
           {/* Col 2: Explore */}
-          <div className="lg:col-span-2">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#d7b57d]">
+          <div className="min-w-0 lg:col-span-2">
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#d7b57d] sm:text-xs">
               {t.footer.exploreHeading}
             </h3>
             <div
@@ -136,7 +136,7 @@ export function Footer() {
                   : "bg-gradient-to-r from-[#d7b57d]/35 to-transparent"
               )}
             />
-            <ul className="mt-5 space-y-3 text-sm text-[#f8f5ef]/80">
+            <ul className="mt-4 space-y-2.5 text-xs text-[#f8f5ef]/80 sm:mt-5 sm:space-y-3 sm:text-sm">
               {navItems.map((item) => (
                 <li key={item.href}>
                   <Link
@@ -150,9 +150,9 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Col 3: Our Services (2-column grid) */}
-          <div className="lg:col-span-4">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#d7b57d]">
+          {/* Col 3: Our Services */}
+          <div className="min-w-0 lg:col-span-4">
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#d7b57d] sm:text-xs">
               {footerExtra.servicesHeading}
             </h3>
             <div
@@ -163,7 +163,7 @@ export function Footer() {
                   : "bg-gradient-to-r from-[#d7b57d]/35 to-transparent"
               )}
             />
-            <div className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 text-sm text-[#f8f5ef]/80">
+            <div className="mt-4 grid grid-cols-1 gap-x-6 gap-y-2.5 text-xs text-[#f8f5ef]/80 sm:mt-5 sm:grid-cols-2 sm:gap-y-3 sm:text-sm">
               {services.map((service) => {
                 const loc = getLocalizedService(service, lang);
                 return (
@@ -180,8 +180,8 @@ export function Footer() {
           </div>
 
           {/* Col 4: Contact & Visit + Book Free Visit Card */}
-          <div className="lg:col-span-3">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#d7b57d]">
+          <div className="min-w-0 lg:col-span-3">
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#d7b57d] sm:text-xs">
               {footerExtra.contactHeading}
             </h3>
             <div
@@ -193,18 +193,18 @@ export function Footer() {
               )}
             />
 
-            <ul className="mt-5 space-y-3 text-sm text-[#f8f5ef]/80">
-              <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#d7b57d]" />
+            <ul className="mt-4 space-y-2.5 text-xs text-[#f8f5ef]/80 sm:mt-5 sm:space-y-3 sm:text-sm">
+              <li className="flex items-start gap-2">
+                <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#d7b57d] sm:h-4 sm:w-4" />
                 <span>{t.location}</span>
               </li>
               <li>
                 <a
                   href={siteConfig.phoneHref}
                   dir="ltr"
-                  className="inline-flex items-center gap-2.5 font-bold text-[#fffdf9] transition-colors hover:text-[#d7b57d]"
+                  className="inline-flex items-center gap-2 font-bold text-[#fffdf9] transition-colors hover:text-[#d7b57d]"
                 >
-                  <Phone className="h-4 w-4 shrink-0 text-[#d7b57d]" />
+                  <Phone className="h-3.5 w-3.5 shrink-0 text-[#d7b57d] sm:h-4 sm:w-4" />
                   <span>{siteConfig.phoneDisplay}</span>
                 </a>
               </li>
@@ -212,9 +212,9 @@ export function Footer() {
                 <a
                   href={siteConfig.secondaryPhoneHref}
                   dir="ltr"
-                  className="inline-flex items-center gap-2.5 transition-colors hover:text-[#d7b57d]"
+                  className="inline-flex items-center gap-2 transition-colors hover:text-[#d7b57d]"
                 >
-                  <Phone className="h-4 w-4 shrink-0 text-[#d7b57d]" />
+                  <Phone className="h-3.5 w-3.5 shrink-0 text-[#d7b57d] sm:h-4 sm:w-4" />
                   <span>{siteConfig.secondaryPhoneDisplay}</span>
                 </a>
               </li>
@@ -222,33 +222,33 @@ export function Footer() {
                 <a
                   href={`mailto:${siteConfig.email}`}
                   dir="ltr"
-                  className="inline-flex items-center gap-2.5 transition-colors hover:text-[#d7b57d]"
+                  className="inline-flex items-start gap-2 break-all text-[11px] transition-colors hover:text-[#d7b57d] sm:items-center sm:text-sm"
                 >
-                  <Mail className="h-4 w-4 shrink-0 text-[#d7b57d]" />
+                  <Mail className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#d7b57d] sm:mt-0 sm:h-4 sm:w-4" />
                   <span>{siteConfig.email}</span>
                 </a>
               </li>
             </ul>
 
             {/* Book Free Visit Luxury Card */}
-            <div className="mt-6 rounded-2xl border border-[#d7b57d]/25 bg-[#241c14]/85 p-5 shadow-lg shadow-black/25">
-              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#d7b57d]">
+            <div className="mt-5 rounded-2xl border border-[#d7b57d]/25 bg-[#241c14]/85 p-3.5 shadow-lg shadow-black/25 sm:mt-6 sm:p-5">
+              <p className="text-[10.5px] font-semibold uppercase tracking-[0.1em] text-[#d7b57d] sm:text-xs sm:tracking-[0.12em]">
                 {footerExtra.bookCardTitle}
               </p>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#f8f5ef]/75">
+              <p className="mt-1 text-[11px] leading-relaxed text-[#f8f5ef]/75 sm:mt-1.5 sm:text-xs">
                 {footerExtra.bookCardDesc}
               </p>
               <button
                 type="button"
                 onClick={() => openModal()}
-                className="relative mt-4 inline-flex cursor-pointer items-center gap-2 overflow-hidden rounded-full bg-[#d7b57d] px-4 py-2 text-xs font-semibold text-[#18120c] shadow-sm transition-colors hover:bg-[#e5c795]"
+                className="relative mt-3 inline-flex cursor-pointer items-center gap-1.5 overflow-hidden rounded-full bg-[#d7b57d] px-3 py-1.5 text-[11px] font-semibold text-[#18120c] shadow-sm transition-colors hover:bg-[#e5c795] sm:mt-4 sm:gap-2 sm:px-4 sm:py-2 sm:text-xs"
               >
                 <AnimateShine tone="light" />
                 <span className="relative z-10">{footerExtra.bookCardCta}</span>
                 {isRTL ? (
-                  <ArrowLeft className="relative z-10 h-3.5 w-3.5" />
+                  <ArrowLeft className="relative z-10 h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" />
                 ) : (
-                  <ArrowRight className="relative z-10 h-3.5 w-3.5" />
+                  <ArrowRight className="relative z-10 h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" />
                 )}
               </button>
             </div>

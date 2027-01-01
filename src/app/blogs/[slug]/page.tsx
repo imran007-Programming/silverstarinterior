@@ -19,6 +19,23 @@ export async function generateMetadata({
   return {
     title: post.title,
     description: post.excerpt,
+    alternates: {
+      canonical: `/blogs/${post.slug}/`,
+    },
+    openGraph: {
+      type: "article",
+      title: `${post.title} | Silver Star Interior`,
+      description: post.excerpt,
+      url: `/blogs/${post.slug}/`,
+      images: [
+        {
+          url: post.image,
+          width: 1200,
+          height: 800,
+          alt: post.title,
+        },
+      ],
+    },
   };
 }
 

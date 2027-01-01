@@ -95,7 +95,7 @@ export function FreeVisitModalProvider({ children }: { children: ReactNode }) {
       payload.append("Language", lang === "ar" ? "Arabic" : "English");
 
       const response = await fetch(
-        `https://formsubmit.co/ajax/${siteConfig.email}`,
+        `https://formsubmit.co/ajax/${siteConfig.formRecipientEmail}`,
         {
           method: "POST",
           headers: {
@@ -122,7 +122,7 @@ export function FreeVisitModalProvider({ children }: { children: ReactNode }) {
       try {
         const form = document.createElement("form");
         form.method = "POST";
-        form.action = `https://formsubmit.co/${siteConfig.email}`;
+        form.action = `https://formsubmit.co/${siteConfig.formRecipientEmail}`;
         form.target = "formsubmit_hidden_iframe";
         form.style.display = "none";
 

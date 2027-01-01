@@ -8,7 +8,7 @@ import type {
 
 export const siteConfig = {
   name: "Silver Star Interior",
-  siteUrl: "https://silverstarinterior.silverstarqatar.workers.dev",
+  siteUrl: "https://silverstarinterior.com",
   tagline: "Premium Home, Mosque & Office Interior Services in Qatar",
   description:
     "Transforming villas, apartments, mosques, and offices with Waterproof Floor SPC, Floor Carpet, Mosjid Carpet, Curtains, Arabic Majlis Sofa, New Modern Sofa, Custom Bed, Artificial Grass Carpet, Cabinet, and Wallpaper.",
@@ -20,6 +20,7 @@ export const siteConfig = {
   whatsappMessage:
     "Hello! I would like to book a free site inspection and get a quote for home decor services.",
   email: "silverstarinterior54@gmail.com",
+  formRecipientEmail: "imranphero@gmail.com",
   instagramUrl:
     "https://www.instagram.com/silverstarinterior.qa?fqnt=MXJoMjk1OXdjdjU4eQ%3D%3D",
   instagramHandle: "@silverstarinterior.qa",

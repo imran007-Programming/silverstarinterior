@@ -4,7 +4,10 @@ import { WorkingSamplePageClient } from "@/components/pages/WorkingSamplePageCli
 export const metadata: Metadata = {
   title: "Working Sample | نماذج أعمالنا",
   description:
-    "Browse real working sample photos of our Waterproof Floor SPC, Floor Carpet, Curtains, Arabic Majlis Sofa, New Modern Sofa, Artificial Grass Carpet, Kitchen Cabinet, and Wallpaper installations.",
+    "Browse real working sample photos of our Waterproof Floor SPC, Floor Carpet, Mosjid Carpet, Curtains, Arabic Majlis Sofa, New Modern Sofa, Custom Bed, Artificial Grass Carpet, Cabinet, and Wallpaper installations in Qatar.",
+  alternates: {
+    canonical: "/working-sample/",
+  },
 };
 
 export default function WorkingSamplePage() {
