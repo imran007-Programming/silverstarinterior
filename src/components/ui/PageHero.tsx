@@ -29,7 +29,7 @@ export function PageHero({
   const t = uiText[lang];
 
   return (
-    <section className="relative overflow-hidden bg-dark py-16 text-white sm:py-20 lg:py-24">
+    <section className="relative overflow-hidden bg-dark pb-16 pt-28 text-white sm:pb-20 sm:pt-32 lg:pb-24 lg:pt-36">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-brand/15 blur-3xl"

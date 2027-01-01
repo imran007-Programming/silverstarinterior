@@ -39,6 +39,7 @@ export interface Service {
 
 export interface Project {
   id: string;
+  slug?: string;
   title: string;
   category: string;
   location: string;

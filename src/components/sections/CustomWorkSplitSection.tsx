@@ -5,6 +5,7 @@ import Link from "next/link";
 import { FadeIn } from "@/components/animations/FadeIn";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { Container } from "@/components/ui/Container";
+import { AccentTitle } from "@/components/ui/AccentTitle";
 import { uiText } from "@/data/translations";
 
 export function CustomWorkSplitSection() {
@@ -17,7 +18,7 @@ export function CustomWorkSplitSection() {
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
           <FadeIn>
             <h2 className="text-2xl font-bold tracking-[-0.02em] text-primary sm:text-[34px] sm:leading-[1.2]">
-              {t.title}
+              <AccentTitle text={t.title} />
             </h2>
 
             <div className="mt-5 space-y-4 text-sm leading-relaxed text-muted sm:text-[15px]">

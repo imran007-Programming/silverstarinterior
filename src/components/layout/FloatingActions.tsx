@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { ArrowUp, Phone } from "lucide-react";
 import { useSmoothScroll } from "@/components/animations/SmoothScrollProvider";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
@@ -22,11 +22,17 @@ function WhatsAppIcon({ className }: { className?: string }) {
 export function FloatingActions() {
   const { scrollTo, scrollProgress } = useSmoothScroll();
   const { lang } = useLanguage();
-  const showBackToTop = scrollProgress > 0.08;
+  const { scrollYProgress } = useScroll();
+  const smoothFill = useSpring(scrollYProgress, {
+    stiffness: 110,
+    damping: 24,
+    restDelta: 0.001,
+  });
+  const showBackToTop = scrollProgress > 0.03;
 
   return (
     <>
-      {/* Bottom-Left Scroll-to-Top FAB */}
+      {/* Bottom-Left Square Scroll-to-Top FAB with Scroll-Driven Primary Fill */}
       <AnimatePresence>
         {showBackToTop && (
           <motion.button
@@ -36,17 +42,31 @@ export function FloatingActions() {
             initial={{ opacity: 0, scale: 0.85, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.85, y: 12 }}
-            whileHover={{ scale: 1.08 }}
+            whileHover={{ scale: 1.07 }}
             whileTap={{ scale: 0.94 }}
-            className="fixed bottom-6 left-6 z-40 flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-brand/50 bg-primary text-brand shadow-lg shadow-primary/25 transition-colors hover:bg-brand hover:text-primary"
+            className="fixed bottom-6 left-6 z-40 flex h-12 w-12 cursor-pointer items-center justify-center overflow-hidden rounded-xl border border-brand/60 bg-[#fffdf9]/95 shadow-lg shadow-primary/20 backdrop-blur-sm transition-colors hover:border-brand"
           >
-            <ArrowUp className="h-5 w-5" />
+            {/* GPU-Accelerated Smooth Rising Primary Fill */}
+            <motion.span
+              aria-hidden="true"
+              style={{ scaleY: smoothFill }}
+              className="pointer-events-none absolute inset-0 origin-bottom bg-primary"
+            />
+            <ArrowUp
+              strokeWidth={1.75}
+              className={`relative z-10 h-5 w-5 transition-colors duration-300 ${
+                scrollProgress > 0.48 ? "text-brand" : "text-primary"
+              }`}
+            />
           </motion.button>
         )}
       </AnimatePresence>
 
-      {/* Bottom-Right Floating Contact Stack */}
-      <div className="fixed bottom-6 right-6 z-40 flex flex-col items-end gap-4">
+      {/* Bottom-Right Floating Contact Stack (locked LTR so buttons always stay pinned right in AR & EN) */}
+      <div
+        dir="ltr"
+        className="fixed bottom-6 right-6 z-40 flex flex-col items-end gap-4"
+      >
         {/* Call Button */}
         <motion.a
           href={siteConfig.phoneHref}
@@ -61,7 +81,10 @@ export function FloatingActions() {
         {/* Redesigned WhatsApp Widget with Continuous Dual-Ring Wave Animation */}
         <div className="group relative flex items-center">
           {/* Hover Label Pill */}
-          <span className="pointer-events-none mr-3 hidden translate-x-2 rounded-full border border-brand/40 bg-primary/95 px-3.5 py-1.5 text-xs font-semibold text-brand opacity-0 shadow-lg backdrop-blur-md transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100 sm:inline-block">
+          <span
+            dir={lang === "ar" ? "rtl" : "ltr"}
+            className="pointer-events-none mr-3 hidden translate-x-2 rounded-full border border-brand/40 bg-primary/95 px-3.5 py-1.5 text-xs font-semibold text-brand opacity-0 shadow-lg backdrop-blur-md transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100 sm:inline-block"
+          >
             {lang === "ar" ? "تحدث معنا واتساب" : "Chat on WhatsApp"}
           </span>
 

@@ -19,13 +19,16 @@ export const siteConfig = {
   whatsappNumber: "97477585837",
   whatsappMessage:
     "Hello! I would like to book a free site inspection and get a quote for home decor services.",
-  email: "contact@silverstoredecor.com",
+  email: "silverstarinterior54@gmail.com",
+  instagramUrl:
+    "https://www.instagram.com/silverstarinterior.qa?fqnt=MXJoMjk1OXdjdjU4eQ%3D%3D",
+  instagramHandle: "@silverstarinterior.qa",
   location: "993 Umm Bishr Street, Al Wakrah, Qatar",
   mapUrl:
     "https://www.google.com/maps?q=25.210263664325897,51.573708071163615",
   mapEmbedUrl:
-    "https://www.google.com/maps?q=25.210263664325897,51.573708071163615&z=17&output=embed",
-  workingHours: "Sat – Thu: 8:00 AM – 9:00 PM",
+    "https://www.google.com/maps?q=25.210263664325897,51.573708071163615&t=k&z=17&output=embed",
+  workingHours: "Open 24 Hours",
 };
 
 export function getWhatsAppUrl(customMessage?: string) {

@@ -2,10 +2,12 @@
 
 import Image from "next/image";
 import { ArrowUpRight, MapPin } from "lucide-react";
+import { AnimateShine } from "@/components/animations/AnimateShine";
 import { FadeIn } from "@/components/animations/FadeIn";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { useFreeVisitModal } from "@/components/modals/FreeVisitModalProvider";
 import { Container } from "@/components/ui/Container";
+import { AccentTitle } from "@/components/ui/AccentTitle";
 import { siteConfig } from "@/data/site";
 import { uiText } from "@/data/translations";
 
@@ -53,7 +55,7 @@ export function ShowroomSplitSection() {
               {t.showroom.eyebrow}
             </p>
             <h2 className="mt-3 text-3xl font-semibold leading-[1.1] tracking-[-0.03em] text-primary sm:text-5xl lg:text-[52px]">
-              {t.showroom.title}
+              <AccentTitle text={t.showroom.title} />
             </h2>
             <p className="mt-5 max-w-lg text-sm leading-relaxed text-muted sm:text-base">
               {t.showroom.description}
@@ -71,22 +73,21 @@ export function ShowroomSplitSection() {
               <button
                 type="button"
                 onClick={() => openModal()}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-[11px] bg-primary px-6 py-3.5 text-xs font-semibold tracking-[0.06em] text-[#fffdf9] transition-colors hover:bg-primary-hover"
+                className="relative inline-flex cursor-pointer items-center gap-2 overflow-hidden rounded-[11px] bg-primary px-6 py-3.5 text-xs font-semibold tracking-[0.06em] text-[#fffdf9] transition-colors hover:bg-primary-hover"
               >
-                <span>{t.showroom.cta}</span>
-                <ArrowUpRight className="h-4 w-4" />
+                <AnimateShine tone="gold" />
+                <span className="relative z-10">{t.showroom.cta}</span>
+                <ArrowUpRight className="relative z-10 h-4 w-4" />
               </button>
 
               <a
                 href={siteConfig.phoneHref}
                 dir="ltr"
-                className="border-b border-primary/40 pb-1 text-sm font-semibold text-primary transition-colors hover:border-brand hover:text-secondary"
+                className="border-b border-primary/40 pb-1 text-sm font-bold text-primary transition-colors hover:border-brand hover:text-secondary"
               >
                 {siteConfig.phoneDisplay}
               </a>
             </div>
-
-            <p className="mt-4 text-xs text-muted">{t.workingHours}</p>
           </FadeIn>
         </div>
       </Container>

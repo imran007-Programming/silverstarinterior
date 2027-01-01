@@ -4,6 +4,7 @@ import { MapPin, MessageCircle, Phone } from "lucide-react";
 import { FadeIn } from "@/components/animations/FadeIn";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { Container } from "@/components/ui/Container";
+import { AccentTitle } from "@/components/ui/AccentTitle";
 import { EditorialLink } from "@/components/ui/EditorialLink";
 import { getWhatsAppUrl, siteConfig } from "@/data/site";
 import { uiText } from "@/data/translations";
@@ -22,7 +23,7 @@ export function LocationMapSection() {
               {loc.eyebrow}
             </p>
             <h2 className="mt-2 text-3xl font-semibold tracking-[-0.035em] text-primary sm:text-5xl lg:text-[52px]">
-              {loc.title}
+              <AccentTitle text={loc.title} />
             </h2>
             <p className="mt-2 text-sm text-muted sm:text-base">
               {loc.subtitle}
@@ -43,9 +44,10 @@ export function LocationMapSection() {
           <div className="grid overflow-hidden rounded-2xl border border-border bg-white shadow-xs lg:grid-cols-12">
             <div className="min-h-[320px] bg-surface-sand lg:col-span-7 lg:min-h-[420px]">
               <iframe
-                title="993 Umm Bishr Street, Al Wakrah, Qatar - Google Maps"
+                title="993 Umm Bishr Street, Al Wakrah, Qatar - Google Maps Satellite View"
                 src={siteConfig.mapEmbedUrl}
                 loading="lazy"
+                allowFullScreen
                 referrerPolicy="no-referrer-when-downgrade"
                 className="h-full min-h-[320px] w-full border-0 lg:min-h-[420px]"
               />
@@ -77,7 +79,7 @@ export function LocationMapSection() {
                     <a
                       href={siteConfig.phoneHref}
                       dir="ltr"
-                      className="inline-flex items-center gap-2 font-semibold text-primary hover:text-secondary"
+                      className="inline-flex items-center gap-2 font-bold text-primary hover:text-secondary"
                     >
                       <Phone className="h-4 w-4 text-brand" />
                       <span>{siteConfig.phoneDisplay}</span>
@@ -85,13 +87,12 @@ export function LocationMapSection() {
                     <a
                       href={siteConfig.secondaryPhoneHref}
                       dir="ltr"
-                      className="inline-flex items-center gap-2 font-semibold text-primary/85 hover:text-secondary"
+                      className="inline-flex items-center gap-2 font-medium text-primary/80 hover:text-secondary"
                     >
                       <Phone className="h-4 w-4 text-brand" />
                       <span>{siteConfig.secondaryPhoneDisplay}</span>
                     </a>
                   </div>
-                  <p className="text-xs text-muted">{t.workingHours}</p>
                 </div>
 
                 <div className="mt-6">

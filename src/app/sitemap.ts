@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { journalPosts } from "@/data/blogs";
+import { projects } from "@/data/projects";
 import { services } from "@/data/services";
 import { siteConfig } from "@/data/site";
 
@@ -31,6 +32,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.9,
   }));
 
+  const portfolioRoutes = projects.map((project) => ({
+    url: `${baseUrl}/portfolio/${project.slug}/`,
+    lastModified,
+    changeFrequency: "monthly" as const,
+    priority: 0.8,
+  }));
+
   const blogRoutes = journalPosts.map((post) => ({
     url: `${baseUrl}/blogs/${post.slug}/`,
     lastModified,
@@ -38,5 +46,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.75,
   }));
 
-  return [...staticRoutes, ...serviceRoutes, ...blogRoutes];
+  return [...staticRoutes, ...serviceRoutes, ...portfolioRoutes, ...blogRoutes];
 }

@@ -10,7 +10,8 @@ import {
   type ReactNode,
 } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { CheckCircle2, MessageCircle, Phone, Send, Sparkles, X } from "lucide-react";
+import { CheckCircle2, Loader2, MessageCircle, Phone, Send, Sparkles, X } from "lucide-react";
+import { AnimateShine } from "@/components/animations/AnimateShine";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { services } from "@/data/services";
 import { getWhatsAppUrl, siteConfig } from "@/data/site";
@@ -35,6 +36,8 @@ export function FreeVisitModalProvider({ children }: { children: ReactNode }) {
   const t = uiText[lang].modal;
   const [isOpen, setIsOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
@@ -45,6 +48,7 @@ export function FreeVisitModalProvider({ children }: { children: ReactNode }) {
 
   const openModal = useCallback((preselectedService?: string) => {
     setSubmitted(false);
+    setErrorMsg("");
     if (preselectedService) {
       setFormData((prev) => ({ ...prev, service: preselectedService }));
     }
@@ -64,15 +68,55 @@ export function FreeVisitModalProvider({ children }: { children: ReactNode }) {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isOpen, closeModal]);
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    setSubmitted(true);
-  }
-
   const selectedServiceObj = services.find((s) => s.slug === formData.service);
   const selectedServiceLabel = selectedServiceObj
     ? getLocalizedService(selectedServiceObj, lang).title
     : t.multipleServices;
+
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setIsSubmitting(true);
+    setErrorMsg("");
+
+    try {
+      const response = await fetch(
+        `https://formsubmit.co/ajax/${siteConfig.email}`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            _subject: `New Free Visit Request — ${selectedServiceLabel} (${formData.name})`,
+            _template: "table",
+            _captcha: "false",
+            Source: "Book Free Visit Modal",
+            Name: formData.name,
+            Phone: formData.phone,
+            Service: selectedServiceLabel,
+            Location: formData.location || "Qatar",
+            Details: formData.details || "N/A",
+            Language: lang === "ar" ? "Arabic" : "English",
+          }),
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error("Failed to send");
+      }
+
+      setSubmitted(true);
+    } catch {
+      setErrorMsg(
+        lang === "ar"
+          ? "حدث خطأ أثناء إرسال الطلب. يرجى المحاولة مرة أخرى أو التواصل عبر واتساب."
+          : "Could not send request right now. Please try again or reach us on WhatsApp."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
+  }
 
   const whatsappPrefill =
     lang === "ar"
@@ -286,19 +330,37 @@ export function FreeVisitModalProvider({ children }: { children: ReactNode }) {
                       />
                     </div>
 
+                    {errorMsg && (
+                      <p className="rounded-xl border border-brand/40 bg-surface-muted px-3.5 py-2.5 text-xs font-medium text-primary">
+                        {errorMsg}
+                      </p>
+                    )}
+
                     <div className="flex flex-col gap-3 pt-2 sm:flex-row">
                       <button
                         type="submit"
-                        className="inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-[10px] bg-primary px-5 py-3 text-xs font-semibold text-[#fffdf9] transition-colors hover:bg-primary-hover"
+                        disabled={isSubmitting}
+                        className="relative inline-flex flex-1 cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-[10px] bg-primary px-5 py-3 text-xs font-semibold text-[#fffdf9] transition-colors hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-70"
                       >
-                        <Send className="h-3.5 w-3.5" />
-                        <span>{t.submit}</span>
+                        <AnimateShine tone="gold" />
+                        {isSubmitting ? (
+                          <Loader2 className="relative z-10 h-3.5 w-3.5 animate-spin" />
+                        ) : (
+                          <Send className="relative z-10 h-3.5 w-3.5" />
+                        )}
+                        <span className="relative z-10">
+                          {isSubmitting
+                            ? lang === "ar"
+                              ? "جاري الإرسال..."
+                              : "Sending..."
+                            : t.submit}
+                        </span>
                       </button>
 
                       <a
                         href={siteConfig.phoneHref}
                         dir="ltr"
-                        className="inline-flex items-center justify-center gap-2 rounded-[10px] border border-border bg-background px-4 py-3 text-xs font-semibold text-primary transition-colors hover:border-primary"
+                        className="inline-flex items-center justify-center gap-2 rounded-[10px] border border-border bg-background px-4 py-3 text-xs font-bold text-primary transition-colors hover:border-primary"
                       >
                         <Phone className="h-3.5 w-3.5 text-brand" />
                         <span>{siteConfig.phoneDisplay}</span>

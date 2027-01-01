@@ -1,6 +1,6 @@
 "use client";
 
-import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { FadeIn } from "@/components/animations/FadeIn";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { ContactForm } from "@/components/sections/ContactForm";
@@ -47,14 +47,14 @@ export function ContactPageClient() {
                         <a
                           href={siteConfig.phoneHref}
                           dir="ltr"
-                          className="font-semibold text-foreground hover:text-brand-dark"
+                          className="font-bold text-foreground hover:text-brand-dark"
                         >
                           {siteConfig.phoneDisplay}
                         </a>
                         <a
                           href={siteConfig.secondaryPhoneHref}
                           dir="ltr"
-                          className="font-semibold text-foreground/85 hover:text-brand-dark"
+                          className="font-medium text-foreground/80 hover:text-brand-dark"
                         >
                           {siteConfig.secondaryPhoneDisplay}
                         </a>
@@ -88,18 +88,6 @@ export function ContactPageClient() {
                       </p>
                       <p className="font-semibold text-foreground">
                         {t.location}
-                      </p>
-                    </div>
-                  </li>
-
-                  <li className="flex items-start gap-3">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand-dark">
-                      <Clock className="h-5 w-5" />
-                    </span>
-                    <div>
-                      <p className="text-xs text-muted">{t.pages.hoursLabel}</p>
-                      <p className="font-semibold text-foreground">
-                        {t.workingHours}
                       </p>
                     </div>
                   </li>

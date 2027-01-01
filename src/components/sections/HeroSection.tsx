@@ -7,6 +7,7 @@ import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { useFreeVisitModal } from "@/components/modals/FreeVisitModalProvider";
 import { Container } from "@/components/ui/Container";
+import { AccentTitle } from "@/components/ui/AccentTitle";
 import { getWhatsAppUrl } from "@/data/site";
 import { uiText } from "@/data/translations";
 import { cn } from "@/lib/cn";
@@ -98,7 +99,7 @@ export function HeroSection() {
   }
 
   return (
-    <section className="relative h-[620px] w-full overflow-hidden bg-dark text-[#fffaf4] sm:h-[680px]">
+    <section className="relative h-[680px] w-full overflow-hidden bg-dark text-[#fffaf4] sm:h-[740px]">
       {/* All 3 Videos Stay Mounted & Preloaded — Zero Image Flash / Zero Flicker */}
       <div className="absolute inset-0 bg-dark">
         {slideMeta.map((slide, idx) => {
@@ -135,7 +136,7 @@ export function HeroSection() {
         <div className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-t from-[#21180f]/75 via-transparent to-[#21180f]/20" />
       </div>
 
-      <Container className="relative z-10 flex h-full flex-col justify-between py-12 sm:py-16">
+      <Container className="relative z-10 flex h-full flex-col justify-between pb-12 pt-24 sm:pb-16 sm:pt-28">
         <div className="my-auto max-w-3xl">
           <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-brand-light/75">
             {t.brandName} &bull; {t.brandSub}
@@ -162,8 +163,18 @@ export function HeroSection() {
                   !isRTL && "leading-[1.04] tracking-[-0.045em]"
                 )}
               >
-                <span className="block">{copy.line1}</span>
-                <span className="block text-brand-light">{copy.line2}</span>
+                <span className="block">
+                  <AccentTitle
+                    text={copy.line1}
+                    accentClassName="text-highlight"
+                  />
+                </span>
+                <span className="block">
+                  <AccentTitle
+                    text={copy.line2}
+                    accentClassName="text-highlight"
+                  />
+                </span>
               </h1>
 
               <p className="mt-5 max-w-xl text-sm leading-relaxed text-[#f8f5ef]/85 sm:text-base">

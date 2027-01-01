@@ -6,6 +6,7 @@ import { ArrowUpRight } from "lucide-react";
 import { FadeIn } from "@/components/animations/FadeIn";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { Container } from "@/components/ui/Container";
+import { AccentTitle } from "@/components/ui/AccentTitle";
 import { EditorialLink } from "@/components/ui/EditorialLink";
 import { services } from "@/data/services";
 import { getLocalizedService, uiText } from "@/data/translations";
@@ -102,7 +103,7 @@ export function CollectionsBentoSection() {
               {t.eyebrow}
             </p>
             <h2 className="mt-2 text-3xl font-semibold tracking-[-0.03em] text-primary sm:text-5xl">
-              {t.title}
+              <AccentTitle text={t.title} />
             </h2>
           </div>
           <EditorialLink href="/services">{t.viewAllLink}</EditorialLink>

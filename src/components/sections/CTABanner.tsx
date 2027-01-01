@@ -63,7 +63,9 @@ export function CTABanner({
                   size="lg"
                 >
                   <Phone className="h-4 w-4" />
-                  <span dir="ltr">{siteConfig.phoneDisplay}</span>
+                  <span dir="ltr" className="font-bold">
+                    {siteConfig.phoneDisplay}
+                  </span>
                 </Button>
               </div>
             </div>

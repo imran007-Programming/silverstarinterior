@@ -7,6 +7,7 @@ import { FadeIn } from "@/components/animations/FadeIn";
 import { StaggerContainer, StaggerItem } from "@/components/animations/StaggerGroup";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { Container } from "@/components/ui/Container";
+import { AccentTitle } from "@/components/ui/AccentTitle";
 import { EditorialLink } from "@/components/ui/EditorialLink";
 import { journalPosts } from "@/data/blogs";
 import { uiText } from "@/data/translations";
@@ -34,7 +35,7 @@ export function LatestJournalSection({
           </p>
           <div className="mt-2 flex flex-col justify-between gap-4 sm:flex-row sm:items-baseline">
             <h2 className="text-3xl font-semibold tracking-[-0.03em] text-primary sm:text-5xl">
-              {t.title}
+              <AccentTitle text={t.title} />
             </h2>
             {showViewAll && (
               <div className="shrink-0">

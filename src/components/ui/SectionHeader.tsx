@@ -1,4 +1,5 @@
 import { FadeIn } from "@/components/animations/FadeIn";
+import { AccentTitle } from "@/components/ui/AccentTitle";
 import { cn } from "@/lib/cn";
 
 interface SectionHeaderProps {
@@ -48,7 +49,10 @@ export function SectionHeader({
           isDark ? "text-white" : "text-foreground"
         )}
       >
-        {title}
+        <AccentTitle
+          text={title}
+          accentClassName={isDark ? "text-highlight" : "text-secondary"}
+        />
       </h2>
       {description && (
         <p

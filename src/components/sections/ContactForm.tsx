@@ -2,11 +2,11 @@
 
 import { useState, type FormEvent } from "react";
 import { motion } from "framer-motion";
-import { CheckCircle2, MessageCircle, Send } from "lucide-react";
+import { CheckCircle2, Loader2, MessageCircle, Send } from "lucide-react";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { Button } from "@/components/ui/Button";
 import { services } from "@/data/services";
-import { getWhatsAppUrl } from "@/data/site";
+import { getWhatsAppUrl, siteConfig } from "@/data/site";
 import { getLocalizedService, uiText } from "@/data/translations";
 
 export function ContactForm() {
@@ -14,6 +14,8 @@ export function ContactForm() {
   const tModal = uiText[lang].modal;
   const tPage = uiText[lang].pages;
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
@@ -22,15 +24,55 @@ export function ContactForm() {
     details: "",
   });
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    setSubmitted(true);
-  }
-
   const selectedServiceObj = services.find((s) => s.slug === formData.service);
   const selectedServiceLabel = selectedServiceObj
     ? getLocalizedService(selectedServiceObj, lang).title
     : tModal.multipleServices;
+
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setIsSubmitting(true);
+    setErrorMsg("");
+
+    try {
+      const response = await fetch(
+        `https://formsubmit.co/ajax/${siteConfig.email}`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            _subject: `New Contact Form Inquiry — ${selectedServiceLabel} (${formData.name})`,
+            _template: "table",
+            _captcha: "false",
+            Source: "Contact Page Form",
+            Name: formData.name,
+            Phone: formData.phone,
+            Service: selectedServiceLabel,
+            Location: formData.location || "Qatar",
+            Details: formData.details || "N/A",
+            Language: lang === "ar" ? "Arabic" : "English",
+          }),
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error("Failed to send");
+      }
+
+      setSubmitted(true);
+    } catch {
+      setErrorMsg(
+        lang === "ar"
+          ? "حدث خطأ أثناء إرسال الطلب. يرجى المحاولة مرة أخرى أو التواصل عبر واتساب."
+          : "Could not send request right now. Please try again or reach us on WhatsApp."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
+  }
 
   if (submitted) {
     const whatsappPrefill =
@@ -190,10 +232,32 @@ export function ContactForm() {
         />
       </div>
 
+      {errorMsg && (
+        <p className="mt-4 rounded-xl border border-brand/40 bg-surface-muted px-4 py-3 text-xs font-medium text-primary">
+          {errorMsg}
+        </p>
+      )}
+
       <div className="mt-6">
-        <Button type="submit" variant="primary" size="lg" className="w-full sm:w-auto">
-          <Send className="h-4 w-4" />
-          <span>{tPage.formSubmit}</span>
+        <Button
+          type="submit"
+          variant="primary"
+          size="lg"
+          className="w-full sm:w-auto"
+          disabled={isSubmitting}
+        >
+          {isSubmitting ? (
+            <Loader2 className="h-4 w-4 animate-spin" />
+          ) : (
+            <Send className="h-4 w-4" />
+          )}
+          <span>
+            {isSubmitting
+              ? lang === "ar"
+                ? "جاري الإرسال..."
+                : "Sending..."
+              : tPage.formSubmit}
+          </span>
         </Button>
       </div>
     </form>

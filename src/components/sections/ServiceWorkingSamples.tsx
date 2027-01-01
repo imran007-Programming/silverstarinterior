@@ -2,9 +2,10 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, Expand, MessageCircle, X } from "lucide-react";
+import { motion } from "framer-motion";
+import { Expand, MessageCircle } from "lucide-react";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
+import { ZoomableLightboxModal } from "@/components/modals/ZoomableLightboxModal";
 import { Container } from "@/components/ui/Container";
 import { EditorialLink } from "@/components/ui/EditorialLink";
 import { workingSamples } from "@/data/workingSamples";
@@ -26,16 +27,6 @@ export function ServiceWorkingSamples({ category }: ServiceWorkingSamplesProps) 
 
   const selectedSample =
     selectedIndex !== null ? samples[selectedIndex] ?? null : null;
-
-  function handlePrev() {
-    if (selectedIndex === null) return;
-    setSelectedIndex((selectedIndex - 1 + samples.length) % samples.length);
-  }
-
-  function handleNext() {
-    if (selectedIndex === null) return;
-    setSelectedIndex((selectedIndex + 1) % samples.length);
-  }
 
   return (
     <section className="border-t border-border bg-surface py-16 sm:py-20">
@@ -91,95 +82,47 @@ export function ServiceWorkingSamples({ category }: ServiceWorkingSamplesProps) 
         </div>
       </Container>
 
-      <AnimatePresence>
-        {selectedSample && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setSelectedIndex(null)}
-            className="fixed inset-0 z-[70] flex items-center justify-center bg-[#16110c]/90 p-4 backdrop-blur-sm sm:p-8"
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.94 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.94 }}
-              transition={{ duration: 0.22 }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-4xl overflow-hidden rounded-2xl border border-white/15 bg-primary text-[#fffaf4] shadow-2xl"
-            >
-              <button
-                type="button"
-                onClick={() => setSelectedIndex(null)}
-                aria-label="Close preview"
-                className="absolute end-4 top-4 z-10 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-black/55 text-white backdrop-blur-sm transition-colors hover:bg-highlight hover:text-primary"
-              >
-                <X className="h-5 w-5" />
-              </button>
+      <ZoomableLightboxModal
+        images={samples.map((item) => ({
+          src: item.image,
+          alt: lang === "ar" ? item.titleAr : item.title,
+        }))}
+        currentIndex={selectedIndex}
+        onClose={() => setSelectedIndex(null)}
+        onChangeIndex={setSelectedIndex}
+        footer={
+          selectedSample ? (
+            <div className="flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center sm:p-6">
+              <div>
+                <h3 className="text-lg font-semibold text-[#fffaf4]">
+                  {lang === "ar"
+                    ? selectedSample.titleAr
+                    : selectedSample.title}
+                </h3>
+                <p className="mt-1 text-xs text-brand-light/80 sm:text-sm">
+                  {lang === "ar"
+                    ? selectedSample.captionAr
+                    : selectedSample.caption}
+                </p>
+              </div>
 
-              <div className="relative aspect-[16/10] w-full bg-[#16110c]">
-                <Image
-                  src={selectedSample.image}
-                  alt={selectedSample.title}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 900px"
-                  className="object-contain"
-                />
-
-                {samples.length > 1 && (
-                  <div dir="ltr">
-                    <button
-                      type="button"
-                      onClick={handlePrev}
-                      aria-label="Previous image"
-                      className="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/55 text-white backdrop-blur-sm transition-colors hover:bg-highlight hover:text-primary"
-                    >
-                      <ChevronLeft className="h-5 w-5" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={handleNext}
-                      aria-label="Next image"
-                      className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/55 text-white backdrop-blur-sm transition-colors hover:bg-highlight hover:text-primary"
-                    >
-                      <ChevronRight className="h-5 w-5" />
-                    </button>
-                  </div>
+              <a
+                href={getWhatsAppUrl(
+                  lang === "ar"
+                    ? `مرحباً! شاهدت نموذج العمل "${selectedSample.title}" (${localizedCat}) وأرغب بعرض سعر لعمل مشابه.`
+                    : `Hello! I saw your working sample "${selectedSample.title}" (${selectedSample.category}) and would like a quote for similar work.`
                 )}
-              </div>
-
-              <div className="flex flex-col justify-between gap-4 border-t border-white/10 p-5 sm:flex-row sm:items-center sm:p-6">
-                <div>
-                  <h3 className="text-lg font-semibold text-[#fffaf4]">
-                    {lang === "ar"
-                      ? selectedSample.titleAr
-                      : selectedSample.title}
-                  </h3>
-                  <p className="mt-1 text-xs text-brand-light/80 sm:text-sm">
-                    {lang === "ar"
-                      ? selectedSample.captionAr
-                      : selectedSample.caption}
-                  </p>
-                </div>
-
-                <a
-                  href={getWhatsAppUrl(
-                    lang === "ar"
-                      ? `مرحباً! شاهدت نموذج العمل "${selectedSample.title}" (${localizedCat}) وأرغب بعرض سعر لعمل مشابه.`
-                      : `Hello! I saw your working sample "${selectedSample.title}" (${selectedSample.category}) and would like a quote for similar work.`
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-brand px-5 py-2.5 text-xs font-semibold text-primary transition-colors hover:bg-highlight-bright"
-                >
-                  <MessageCircle className="h-4 w-4" />
-                  <span>{t.requestSimilar}</span>
-                </a>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-brand px-5 py-2.5 text-xs font-semibold text-primary transition-colors hover:bg-highlight-bright"
+              >
+                <MessageCircle className="h-4 w-4" />
+                <span>{t.requestSimilar}</span>
+              </a>
+            </div>
+          ) : null
+        }
+      />
     </section>
   );
 }

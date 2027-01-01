@@ -68,7 +68,11 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
   }, [pathname]);
 
   function scrollTo(target: string | number | HTMLElement) {
-    lenisRef.current?.scrollTo(target, { duration: 1.2 });
+    lenisRef.current?.scrollTo(target, {
+      duration: 2.2,
+      easing: (t) =>
+        t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2,
+    });
   }
 
   return (

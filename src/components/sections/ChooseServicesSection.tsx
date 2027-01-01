@@ -5,6 +5,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { StaggerContainer, StaggerItem } from "@/components/animations/StaggerGroup";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { Container } from "@/components/ui/Container";
+import { AccentTitle } from "@/components/ui/AccentTitle";
 import { DynamicIcon } from "@/components/ui/DynamicIcon";
 import { getWhatsAppUrl, whyChooseUs } from "@/data/site";
 import { uiText } from "@/data/translations";
@@ -18,7 +19,7 @@ export function ChooseServicesSection() {
       <Container>
         <div className="mx-auto mb-12 max-w-2xl text-center">
           <h2 className="text-2xl font-semibold tracking-[-0.02em] text-primary sm:text-[34px]">
-            {t.title}
+            <AccentTitle text={t.title} />
           </h2>
           <p className="mt-2.5 text-sm text-muted sm:text-base">{t.subtitle}</p>
         </div>

@@ -3,6 +3,7 @@
 import { StaggerContainer, StaggerItem } from "@/components/animations/StaggerGroup";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { Container } from "@/components/ui/Container";
+import { AccentTitle } from "@/components/ui/AccentTitle";
 import { DynamicIcon } from "@/components/ui/DynamicIcon";
 import { EditorialLink } from "@/components/ui/EditorialLink";
 import { getWhatsAppUrl, processSteps } from "@/data/site";
@@ -21,7 +22,7 @@ export function ProcessSection() {
               {t.eyebrow}
             </p>
             <h2 className="mt-2 text-3xl font-semibold tracking-[-0.035em] text-primary sm:text-5xl lg:text-[54px]">
-              {t.title}
+              <AccentTitle text={t.title} />
             </h2>
           </div>
           <EditorialLink href={getWhatsAppUrl()} external>

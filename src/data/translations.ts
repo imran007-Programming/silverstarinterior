@@ -322,8 +322,8 @@ export const uiText = {
     ],
     trustPillars: [
       {
-        badge: "5 سنوات",
-        title: "5 سنوات جودة تنفيذ",
+        badge: "10 سنوات",
+        title: "10 سنوات خبرة وجودة تنفيذ",
         description:
           "تركيبات متينة ومواد مفحوصة الجودة مدعومة بخدمة ما بعد التركيب الموثوقة.",
       },
@@ -670,8 +670,8 @@ export const uiText = {
     ],
     trustPillars: [
       {
-        badge: "5Y",
-        title: "5 Years Workmanship",
+        badge: "10Y",
+        title: "10 Years Experience & Workmanship",
         description:
           "Durable installations and quality-checked materials backed by dependable after-service support.",
       },

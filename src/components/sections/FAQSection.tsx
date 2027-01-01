@@ -6,6 +6,7 @@ import { Plus } from "lucide-react";
 import { FadeIn } from "@/components/animations/FadeIn";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { Container } from "@/components/ui/Container";
+import { AccentTitle } from "@/components/ui/AccentTitle";
 import { EditorialLink } from "@/components/ui/EditorialLink";
 import { getWhatsAppUrl } from "@/data/site";
 import { uiText } from "@/data/translations";
@@ -25,7 +26,7 @@ export function FAQSection() {
               {t.eyebrow}
             </p>
             <h2 className="mt-3 text-3xl font-semibold leading-[1.1] tracking-[-0.03em] text-primary sm:text-5xl lg:text-[52px]">
-              {t.title}
+              <AccentTitle text={t.title} />
             </h2>
             <div className="mt-8">
               <EditorialLink href={getWhatsAppUrl()} external>

@@ -34,7 +34,7 @@ export const services: Service[] = [
     description:
       "Bring warmth, comfort, and sound insulation to every step. We supply and install soft wall-to-wall bedroom carpets, luxury Majlis carpets, and durable office carpet tiles with high-density acoustic underlay.",
     icon: "LayoutGrid",
-    image: "/home carpet/IMG-20261231-WA0271.jpg.jpeg",
+    image: "/home carpet/IMG-20261231-WA0137.jpg.jpeg",
     features: [
       "Wall-to-wall plush & loop-pile carpets",
       "Commercial & office modular carpet tiles",

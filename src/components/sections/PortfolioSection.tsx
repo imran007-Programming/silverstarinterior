@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { FadeIn } from "@/components/animations/FadeIn";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { Container } from "@/components/ui/Container";
+import { AccentTitle } from "@/components/ui/AccentTitle";
 import { EditorialLink } from "@/components/ui/EditorialLink";
 import { ProjectCard } from "@/components/ui/ProjectCard";
 import { Section } from "@/components/ui/Section";
@@ -45,7 +46,7 @@ export function PortfolioSection({
           </p>
           <div className="mt-2 flex flex-col justify-between gap-4 sm:flex-row sm:items-baseline">
             <h2 className="text-3xl font-semibold tracking-[-0.03em] text-primary sm:text-5xl">
-              {t.title}
+              <AccentTitle text={t.title} />
             </h2>
             {showViewAll && (
               <div className="shrink-0">

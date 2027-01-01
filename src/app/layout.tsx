@@ -1,5 +1,11 @@
 import type { Metadata } from "next";
-import { Cairo, Cinzel, Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import {
+  Cairo,
+  Cinzel,
+  Cormorant_Garamond,
+  Geist_Mono,
+  Plus_Jakarta_Sans,
+} from "next/font/google";
 import { SmoothScrollProvider } from "@/components/animations/SmoothScrollProvider";
 import { LanguageProvider } from "@/components/i18n/LanguageProvider";
 import { FloatingActions } from "@/components/layout/FloatingActions";
@@ -19,6 +25,12 @@ const plusJakarta = Plus_Jakarta_Sans({
 
 const cinzel = Cinzel({
   variable: "--font-cinzel",
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+});
+
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
   subsets: ["latin"],
   weight: ["500", "600", "700"],
 });
@@ -106,11 +118,11 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/logo/favicon.png?v=2", type: "image/png", sizes: "512x512" },
-      { url: "/favicon.ico?v=2", sizes: "any" },
+      { url: "/logo/favicon.png?v=4", type: "image/png", sizes: "512x512" },
+      { url: "/favicon.ico?v=4", sizes: "any" },
     ],
-    shortcut: "/logo/favicon.png?v=2",
-    apple: "/apple-icon.png?v=2",
+    shortcut: "/logo/favicon.png?v=4",
+    apple: "/apple-icon.png?v=4",
   },
 };
 
@@ -120,9 +132,11 @@ const localBusinessJsonLd = {
   name: siteConfig.name,
   alternateName: "سيلفر ستار إنتيريور",
   url: siteConfig.siteUrl,
+  sameAs: [siteConfig.instagramUrl],
   logo: `${siteConfig.siteUrl}/logo/Gemini_Generated_Image_dca4e560f5e45ef7.png`,
   image: `${siteConfig.siteUrl}/masjid_carpets/Gemini_Generated_Image_29d663bab266031b.jpeg`,
   description: siteConfig.description,
+  email: siteConfig.email,
   telephone: siteConfig.phoneDisplay,
   contactPoint: [
     {
@@ -159,15 +173,16 @@ const localBusinessJsonLd = {
     {
       "@type": "OpeningHoursSpecification",
       dayOfWeek: [
-        "Saturday",
-        "Sunday",
         "Monday",
         "Tuesday",
         "Wednesday",
         "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday",
       ],
-      opens: "08:00",
-      closes: "21:00",
+      opens: "00:00",
+      closes: "23:59",
     },
   ],
   hasOfferCatalog: {
@@ -190,7 +205,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="ar"
       dir="rtl"
-      className={`${plusJakarta.variable} ${cinzel.variable} ${cairo.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${plusJakarta.variable} ${cinzel.variable} ${cormorant.variable} ${cairo.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-background text-foreground">
         <script

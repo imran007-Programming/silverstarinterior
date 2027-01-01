@@ -23,7 +23,7 @@ export function TopBar() {
           <a
             href={siteConfig.phoneHref}
             dir="ltr"
-            className="inline-flex items-center gap-1.5 font-medium text-[#e8dac9] transition-colors hover:text-[#d7b57d]"
+            className="inline-flex items-center gap-1.5 font-bold text-[#fffaf4] transition-colors hover:text-[#d7b57d]"
           >
             <Phone className="h-3 w-3 text-[#d7b57d]" />
             <span>{siteConfig.phoneDisplay}</span>
@@ -32,7 +32,7 @@ export function TopBar() {
           <a
             href={siteConfig.secondaryPhoneHref}
             dir="ltr"
-            className="font-medium text-[#e8dac9]/85 transition-colors hover:text-[#d7b57d]"
+            className="font-medium text-[#e8dac9]/80 transition-colors hover:text-[#d7b57d]"
           >
             {siteConfig.secondaryPhoneDisplay}
           </a>

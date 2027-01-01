@@ -106,7 +106,7 @@ export function ServiceDetailClient({ service }: { service: Service }) {
           <div className="absolute inset-0 bg-gradient-to-t from-[#16110c] via-transparent to-[#16110c]/40" />
         </div>
 
-        <Container className="relative py-16 sm:py-24 lg:py-28">
+        <Container className="relative pb-16 pt-28 sm:pb-24 sm:pt-36 lg:pb-28 lg:pt-40">
           <div className="max-w-2xl">
             {/* Breadcrumb */}
             <nav
@@ -302,7 +302,7 @@ export function ServiceDetailClient({ service }: { service: Service }) {
             <a
               href={siteConfig.phoneHref}
               dir="ltr"
-              className="inline-flex items-center gap-2 rounded-xl border border-white/20 px-5 py-3.5 text-xs font-semibold text-[#fffaf4] transition-colors hover:border-[#d7b57d]"
+              className="inline-flex items-center gap-2 rounded-xl border border-white/20 px-5 py-3.5 text-xs font-bold text-[#fffaf4] transition-colors hover:border-[#d7b57d]"
             >
               <Phone className="h-4 w-4 text-[#d7b57d]" />
               <span>{siteConfig.phoneDisplay}</span>
