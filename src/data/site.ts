@@ -20,7 +20,7 @@ export const siteConfig = {
   whatsappMessage:
     "Hello! I would like to book a free site inspection and get a quote for home decor services.",
   email: "silverstarinterior54@gmail.com",
-  formRecipientEmail: "imranphero@gmail.com",
+  web3FormsAccessKey: "06d7a996-b438-40b2-b6ea-13a6626ade68",
   instagramUrl:
     "https://www.instagram.com/silverstarinterior.qa?fqnt=MXJoMjk1OXdjdjU4eQ%3D%3D",
   instagramHandle: "@silverstarinterior.qa",

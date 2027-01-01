@@ -35,67 +35,16 @@ export function ContactForm() {
     setErrorMsg("");
 
     try {
-      const payload = new FormData();
-      payload.append(
-        "_subject",
-        `New Contact Form Inquiry — ${selectedServiceLabel} (${formData.name})`
-      );
-      payload.append("_template", "table");
-      payload.append("_captcha", "false");
-      payload.append("Source", "Contact Page Form");
-      payload.append("Name", formData.name);
-      payload.append("Phone", formData.phone);
-      payload.append("Service", selectedServiceLabel);
-      payload.append("Location", formData.location || "Qatar");
-      payload.append("Details", formData.details || "N/A");
-      payload.append("Language", lang === "ar" ? "Arabic" : "English");
-
-      const response = await fetch(
-        `https://formsubmit.co/ajax/${siteConfig.formRecipientEmail}`,
-        {
-          method: "POST",
-          headers: {
-            Accept: "application/json",
-          },
-          body: payload,
-        }
-      );
-
-      const data = await response.json().catch(() => ({}));
-      const msg = typeof data?.message === "string" ? data.message : "";
-      const isSuccess =
-        data?.success === "true" ||
-        data?.success === true ||
-        (response.ok && !msg.toLowerCase().includes("error"));
-
-      if (isSuccess || msg.toLowerCase().includes("activat")) {
-        setSubmitted(true);
-      } else {
-        throw new Error(msg || "Failed to send");
-      }
-    } catch {
-      try {
-        const form = document.createElement("form");
-        form.method = "POST";
-        form.action = `https://formsubmit.co/${siteConfig.formRecipientEmail}`;
-        form.target = "formsubmit_hidden_iframe";
-        form.style.display = "none";
-
-        let iframe = document.getElementById(
-          "formsubmit_hidden_iframe"
-        ) as HTMLIFrameElement | null;
-        if (!iframe) {
-          iframe = document.createElement("iframe");
-          iframe.id = "formsubmit_hidden_iframe";
-          iframe.name = "formsubmit_hidden_iframe";
-          iframe.style.display = "none";
-          document.body.appendChild(iframe);
-        }
-
-        const fields: Record<string, string> = {
-          _subject: `New Contact Form Inquiry — ${selectedServiceLabel} (${formData.name})`,
-          _template: "table",
-          _captcha: "false",
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: siteConfig.web3FormsAccessKey,
+          from_name: "Silver Star Interior Website",
+          subject: `New Contact Form Inquiry — ${selectedServiceLabel} (${formData.name})`,
           Source: "Contact Page Form",
           Name: formData.name,
           Phone: formData.phone,
@@ -103,27 +52,21 @@ export function ContactForm() {
           Location: formData.location || "Qatar",
           Details: formData.details || "N/A",
           Language: lang === "ar" ? "Arabic" : "English",
-        };
+        }),
+      });
 
-        Object.entries(fields).forEach(([key, value]) => {
-          const input = document.createElement("input");
-          input.type = "hidden";
-          input.name = key;
-          input.value = value;
-          form.appendChild(input);
-        });
-
-        document.body.appendChild(form);
-        form.submit();
-        document.body.removeChild(form);
+      const data = await response.json();
+      if (data?.success) {
         setSubmitted(true);
-      } catch {
-        setErrorMsg(
-          lang === "ar"
-            ? "حدث خطأ أثناء إرسال الطلب. يرجى المحاولة مرة أخرى أو التواصل عبر واتساب."
-            : "Could not send request right now. Please try again or reach us on WhatsApp."
-        );
+      } else {
+        throw new Error(data?.message || "Failed to send");
       }
+    } catch {
+      setErrorMsg(
+        lang === "ar"
+          ? "حدث خطأ أثناء إرسال الطلب. يرجى المحاولة مرة أخرى أو التواصل عبر واتساب."
+          : "Could not send request right now. Please try again or reach us on WhatsApp."
+      );
     } finally {
       setIsSubmitting(false);
     }
