@@ -105,9 +105,9 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: "/logo/Gemini_Generated_Image_dca4e560f5e45ef7.png",
-    shortcut: "/logo/Gemini_Generated_Image_dca4e560f5e45ef7.png",
-    apple: "/logo/Gemini_Generated_Image_dca4e560f5e45ef7.png",
+    icon: "/logo/favicon.png",
+    shortcut: "/logo/favicon.png",
+    apple: "/logo/favicon.png",
   },
 };
 
