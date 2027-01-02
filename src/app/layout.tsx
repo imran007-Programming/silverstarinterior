@@ -48,13 +48,18 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
+  applicationName: siteConfig.name,
   title: {
     default: `${siteConfig.name} | سيلفر ستار للديكور | ${siteConfig.tagline}`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
   keywords: [
+    "Silver Star Interior",
     "Silver Star Interior Qatar",
+    "Silver Star Interior Doha",
+    "Silver Star Interior Al Wakrah",
+    "سيلفر ستار إنتيريور",
     "Waterproof Floor SPC Qatar",
     "SPC Flooring Doha",
     "Mosjid Carpet Qatar",
@@ -137,10 +142,22 @@ const websiteJsonLd = {
 const localBusinessJsonLd = {
   "@context": "https://schema.org",
   "@type": "HomeAndConstructionBusiness",
+  "@id": `${siteConfig.siteUrl}/#organization`,
   name: siteConfig.name,
-  alternateName: "سيلفر ستار إنتيريور",
+  alternateName: ["سيلفر ستار إنتيريور", "سيلفر ستار للديكور", "Silver Star Interior Qatar"],
   url: siteConfig.siteUrl,
-  sameAs: [siteConfig.instagramUrl],
+  hasMap: siteConfig.mapUrl,
+  sameAs: [
+    siteConfig.instagramUrl,
+    "https://g.page/r/CZbYAJzibFa6EAI",
+  ],
+  aggregateRating: {
+    "@type": "AggregateRating",
+    ratingValue: "5.0",
+    reviewCount: "1",
+    bestRating: "5",
+    worstRating: "1",
+  },
   logo: `${siteConfig.siteUrl}/logo/Gemini_Generated_Image_dca4e560f5e45ef7.png`,
   image: `${siteConfig.siteUrl}/masjid_carpets/Gemini_Generated_Image_29d663bab266031b.jpeg`,
   description: siteConfig.description,

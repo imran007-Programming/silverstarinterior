@@ -11,7 +11,7 @@ export const siteConfig = {
   siteUrl: "https://silverstarinterior.com",
   tagline: "Premium Home, Mosque & Office Interior Services in Qatar",
   description:
-    "Transforming villas, apartments, mosques, and offices with Waterproof Floor SPC, Floor Carpet, Mosjid Carpet, Curtains, Arabic Majlis Sofa, New Modern Sofa, Custom Bed, Artificial Grass Carpet, Cabinet, and Wallpaper.",
+    "Silver Star Interior (سيلفر ستار إنتيريور) — Qatar's trusted interior & decor specialist transforming villas, apartments, mosques, and offices in Doha & Al Wakrah with Waterproof Floor SPC, Floor Carpet, Mosjid Carpet, Curtains, Arabic Majlis Sofa, New Modern Sofa, Custom Bed, Artificial Grass Carpet, Cabinet, and Wallpaper.",
   phoneDisplay: "+974 7758 5837",
   phoneHref: "tel:+97477585837",
   secondaryPhoneDisplay: "+974 6663 1614",
