@@ -118,12 +118,20 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/logo/favicon.png?v=4", type: "image/png", sizes: "512x512" },
-      { url: "/favicon.ico?v=4", sizes: "any" },
+      { url: "/favicon.ico", sizes: "48x48", type: "image/x-icon" },
+      { url: "/logo/favicon-192.png", sizes: "192x192", type: "image/png" },
     ],
-    shortcut: "/logo/favicon.png?v=4",
-    apple: "/apple-icon.png?v=4",
+    shortcut: "/favicon.ico",
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
   },
+};
+
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: siteConfig.name,
+  alternateName: ["سيلفر ستار إنتيريور", "Silver Star Interior Qatar"],
+  url: `${siteConfig.siteUrl}/`,
 };
 
 const localBusinessJsonLd = {
@@ -211,7 +219,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(localBusinessJsonLd),
+            __html: JSON.stringify([websiteJsonLd, localBusinessJsonLd]),
           }}
         />
         <LanguageProvider>
