@@ -2,6 +2,7 @@ import { ChooseServicesSection } from "@/components/sections/ChooseServicesSecti
 import { CollectionsBentoSection } from "@/components/sections/CollectionsBentoSection";
 import { CustomWorkSplitSection } from "@/components/sections/CustomWorkSplitSection";
 import { FAQSection } from "@/components/sections/FAQSection";
+import { GoogleReviewsSection } from "@/components/sections/GoogleReviewsSection";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { HighlightsStrip } from "@/components/sections/HighlightsStrip";
 import { LatestJournalSection } from "@/components/sections/LatestJournalSection";
@@ -39,6 +40,7 @@ export default function HomePage() {
         showViewAll
         variant="muted"
       />
+      <GoogleReviewsSection />
       <LocationMapSection />
       <LatestJournalSection />
       <FAQSection />
