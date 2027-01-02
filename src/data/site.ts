@@ -18,7 +18,7 @@ export const siteConfig = {
   secondaryPhoneHref: "tel:+97466631614",
   whatsappNumber: "97477585837",
   whatsappMessage:
-    "Hello! I would like to book a free site inspection and get a quote for home decor services.",
+    "السلام عليكم، أهلاً وسهلاً بكم في سيلفر ستار إنتيريور. ما نوع الخدمة التي ترغبون بها؟",
   email: "silverstarinterior54@gmail.com",
   web3FormsAccessKey: "06d7a996-b438-40b2-b6ea-13a6626ade68",
   featurableWidgetId: "08b77ca3-fb40-49cf-b290-61f517dd4d87",
