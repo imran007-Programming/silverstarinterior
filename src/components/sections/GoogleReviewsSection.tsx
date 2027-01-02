@@ -159,7 +159,7 @@ export function GoogleReviewsSection() {
         if (typeof data.totalReviewCount === "number") {
           setTotalCount(data.totalReviewCount);
         }
-        if (data.profileUrl) {
+        if (data.profileUrl && !siteConfig.googleWriteReviewUrl) {
           setWriteReviewUrl(data.profileUrl);
         }
 

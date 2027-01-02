@@ -22,8 +22,7 @@ export const siteConfig = {
   email: "silverstarinterior54@gmail.com",
   web3FormsAccessKey: "06d7a996-b438-40b2-b6ea-13a6626ade68",
   featurableWidgetId: "08b77ca3-fb40-49cf-b290-61f517dd4d87",
-  googleWriteReviewUrl:
-    "https://search.google.com/local/writereview?placeid=ChIJb_lrgbMoMCoRltgAnOJsVro",
+  googleWriteReviewUrl: "https://g.page/r/CZbYAJzibFa6EAI/review",
   instagramUrl:
     "https://www.instagram.com/silverstarinterior.qa?fqnt=MXJoMjk1OXdjdjU4eQ%3D%3D",
   instagramHandle: "@silverstarinterior.qa",
